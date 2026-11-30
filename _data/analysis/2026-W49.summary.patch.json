@@ -1,0 +1,23 @@
+{
+  "week_id": "2026-W49",
+  "papers": {},
+  "week_summary": {
+    "headline_ko": "TradingAgents·Harness²가 7주 연속으로 수집 이래 최장 기록과 같아지고, 신작은 산업용 코드 모델 InCoder-32B(▲171, 이번 주 최다) 한 편 — PagedAttention이 7주 공백 뒤 돌아와 Unlimited OCR와 함께 KV 캐시 논문 두 편",
+    "clusters": [
+      {
+        "category": "LLM/Agents",
+        "paper_ranks": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "theme_ko": "LLM·에이전트 4편 — 신작 코드 모델 InCoder-32B와 3주째 PaperOrchestra, 7주 연속 Harness²·TradingAgents"
+      }
+    ],
+    "emerging_keywords": [],
+    "narrative_ko": "이번 주 6편 중 신작은 3월 논문 InCoder-32B 한 편으로, 칩 설계·GPU 커널·임베디드 같은 산업 영역 코드를 겨냥해 처음부터 학습한 32B 코드 모델이며 이번 주 최다 업보트(▲171)를 받았다. TradingAgents(▲169)와 Harness²(▲74)는 W43부터 7주 연속 올라 수집 이래 최장인 TradingAgents의 W25~W31 7주와 같아졌고, PaperOrchestra가 3주째(GitHub 스타 약 6.9천), Unlimited OCR Works가 2주째 이어졌다. 2023년 논문 PagedAttention은 W41 이후 수집 7주 공백 뒤 돌아와(▲78), Unlimited OCR Works와 함께 KV 캐시를 다루는 논문 두 편이 같은 주에 올랐다. 관심도 합계 627은 23회 관측 중 9위다.",
+    "recent_trend_ko": "누적 23회 관측 기준, LLM·에이전트는 3주 연속 6편 중 4편이고 23회 관측 내내 빠진 적이 없다. self-refinement는 W42부터 8회 연속이지만 W44~W49는 Harness² 한 편이고, agent-harness의 W43~W49 등장도 모두 Harness²다. 효율·추론최적화 1차 카테고리는 W48 한 주 비었다가 PagedAttention으로 다시 나왔고, kv-cache 키워드는 W48·W49 2주 연속이지만 Unlimited OCR Works와 PagedAttention 모두 재등장 논문이다. autonomous-research·scientific-writing의 W47~W49 연속은 모두 PaperOrchestra이고, W47·W48에 나온 vision-language-action은 이번 주 없다. 데이터(Data) 1차 카테고리는 3주 연속 0편이고, financial-ai는 23회 중 22회 등장이다. 연속 등장 배지는 TradingAgents·Harness²(7주), PaperOrchestra(3주), Unlimited OCR Works(2주)에 붙는다.",
+    "caveats_ko": "주 6편의 HuggingFace 트렌딩 표본은 인기·최신성 편향을 강하게 받으며, 업보트와 GitHub 스타는 연구 중요도가 아닌 관심도 지표이고, W37·W39 미수집으로 추세 판정은 수집된 23회 관측끼리의 비교다. 이번 주 6편 중 5편이 재등장이라 '지속' 판정 대부분이 같은 논문의 반복에서 나온다. InCoder-32B와 PagedAttention은 심층 분석으로 원문과 저장소를 확인했다. InCoder-32B의 '효율적 아키텍처'는 표준 dense GQA 구조이고, 실행 검증은 RL이 아니라 SFT 데이터 선별이며, 산업 벤치마크 일부(VeriScope·EmbedCGen 등)에서는 다른 오픈 모델에 지고 오염 분석은 없다. PagedAttention의 비교 대상 Orca는 공개되지 않아 저자가 재구현한 것이고, 처리량 이득은 수치가 제시된 설정 기준 1.3배(Orca(Oracle) 대비)에서 22배(FasterTransformer 대비)까지 다르고, OPT-175B Alpaca에서는 우위가 덜 두드러진다고만 적혀 배수가 없다. HF 메타데이터의 PagedAttention 스타 수는 W40부터 같은 약 8.6만으로 갱신되지 않은 값이다(실제 저장소는 약 9.8만). 재등장한 나머지 4편은 기존 심층 분석의 조건을 따른다. PaperOrchestra는 인간 원본에 전체 품질 5% 대 81%로 뒤졌고(W47), Unlimited OCR Works의 '약 35% 빠름'은 이론 상한이며 실측 처리량 이득은 +12.7%이고(W45), Harness²의 이득은 Opus 4.8 편집기와 추가 실행을 쓰는 test-time 계산의 대가이며(W43), TradingAgents의 수익 지표는 3종목·약 5개월 백테스트 결과다(W31)."
+  }
+}

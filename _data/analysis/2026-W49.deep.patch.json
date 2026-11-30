@@ -1,0 +1,263 @@
+{
+  "week_id": "2026-W49",
+  "papers": {
+    "2603.16790": {
+      "tier2": {
+        "method_detail": "저자는 28명이고 소속은 Beihang University(제1 소속, 교신 jiayang@buaa.edu.cn), IQuest Research(8명), Shanghai Jiao Tong University, ELLIS, University of Manchester, Shanghai AI Laboratory, Sichuan University, Renmin University Gaoling School of AI, Langboat다. 2022년 Meta의 InCoder(arXiv 2204.05999, infilling 모델)와는 이름만 같은 별개 모델이다. 본문은 그 논문을 인용하지 않는다(참고문헌에서 'infilling'과 'InCoder:'를 검색해 확인). HF 저장소 이름은 IndustrialCoder다.\n\n아키텍처는 MoE나 loop가 없는 dense decoder-only Transformer다. Table 6과 HF config 기준으로 64층, hidden 5120, FFN 27648(activation SiLU, gate_proj가 있는 SwiGLU 형태), attention head 40, KV head 8(GQA), head dim 128, vocab 76800(tokenizer.model 기반 SentencePiece), RoPE theta 500000, 최대 131072 토큰이고 embedding tie는 없다. Base의 config는 LlamaForCausalLM이고, Instruct와 Thinking은 커스텀 IQuestCoderForCausalLM이다. 파라미터는 31,992,714,240개다. 서론의 'efficient recurrent architecture' 문구는 v1-v3 모두에 있다. 그러나 3.1의 'standard decoder-only Transformer', 부록 Table 6, config와 모순된다. v2에서 IQuest-Coder-V1(2603.16733)과 같은 model config를 쓴다는 문장이 추가됐다. recurrent 표현은 그 보고서의 Loop 변형에서 넘어온 것으로 보인다(추정). IQuest 보고서 표의 모델들은 hidden, FFN, head, vocab이 같고 층 수만 14/28/80이다. 따라서 64층인 InCoder가 '같은 config'를 쓴다는 말은 층당 구성이 같다는 뜻으로 읽힌다.\n\nStage 1에서는 공개 저장소를 3단계 recall로 훑는다. 규칙(확장자, endmodule/posedge, __global__, #pragma HLS) -> 수작업 라벨 seed로 학습한 FastText 분류기 -> 도메인 semantic encoder 순서다. 여기에 기술서·매뉴얼 OCR과 포럼·벤더 문서를 더한다. 이어 라이선스·PII 필터와 4단계 dedup(exact hash, MinHash LSH, fork 통합, cross-source)을 거친다. 정규화와 주석 추가 뒤에는 AST 비교와 재컴파일로 검증한다. 학습은 4,096 GPU에서 AR+FIM으로 진행한다. 상수 LR 3e-4, global batch 2048, 총 15T 토큰이고 curriculum은 함수 단위 -> 프로젝트 단위다. 부록 A.3에 따르면 매 batch에 일반 코드와 텍스트를 일정 비율 남긴다. 또 held-out 산업 벤치마크를 주기적으로 평가해 데이터 sampling 가중치를 조정했는데, 어느 벤치마크인지는 적혀 있지 않다. 다음 정보는 본문과 부록에서 확인되지 않는다: 산업 데이터의 양과 도메인별 비율, annealing 단계의 토큰 수와 스케줄, GPU 종류, 총 GPU 시간.\n\nStage 2는 두 단계다. 8K -> 32K 구간은 위치 보간 없이 cosine decay로 학습한다. 32K -> 128K 구간에서는 32K 초과 샘플 비율을 첫 1/4 step 동안 10%에서 50%로 선형으로 올린다. 앞 단계 데이터를 5~10% replay하고, LR을 재시작해 두 번째 cosine decay를 쓴다. 혼합 비율은 앞 단계가 QA 40, 궤적 20, commit 15, artefact 15, FIM 10%다. 뒷 단계는 궤적 30, FIM 25, QA 25, 나머지 각 10%다. Figure 7의 가로축은 Stage 2.1이 약 250B, Stage 2.2가 약 280B 토큰까지다(그림 판독). 합성 QA는 엔지니어 자문으로 만든 시나리오 -> seed 코드 -> CoT QA 순으로 생성하고 실행, 정적 분석, 논리 검사로 거른다. 생성에 쓴 모델과 QA의 양은 명시되지 않았다.\n\nStage 3는 실행 기반 SFT다. InCoder 자체에 대한 RL은 기술되지 않았고, RL은 관련 연구 서술에만 나온다('reinforcement', 'reward' 검색). 각 과제를 요구사항, 인터페이스, 툴체인, 검증 스크립트로 정규화한다. 그 뒤 다섯 경로(참조 재작성, 템플릿 변형, 언어 이식, RAG, 이름 없는 frontier 모델)로 후보를 만들고 실제 툴체인을 통과한 것만 남긴다. 실패한 후보에는 오류 로그, 반례, 파형 차이, 프로파일링 병목을 붙여 수정하게 한다. 실패 -> 피드백 -> 수정 궤적 자체도 SFT에 넣는다. 최종 샘플은 실행성, 안정성, 정보 밀도로 거른 뒤 직접 해답, 결함 수리, 성능·구조 최적화의 세 종류로 나눈다. 데이터는 2.5M 샘플이고 약 4.9k step, batch 512로 학습하므로 대략 1 epoch다(계산). 검증 환경은 Icarus Verilog·Verilator·Yosys, A100 위의 nvcc·Triton, CadQuery(OpenCascade) 부피 비교, arm-none-eabi-gcc+Renode(STM32F407), x86-64 하네스다.",
+        "experiment_setup": [
+          "버전: arXiv에 v1(2026-03-17), v2(03-29), v3(03-31)이 있고 v3를 1차로 읽었다. v1->v2에서는 3.1에 IQuest-Coder-V1 [127]과 같은 model config를 쓴다는 문장이 추가됐다(v1 텍스트에는 없음). v2->v3에서 바뀐 곳은 두 군데다. 첫째, 서론의 Code-Flow 3단계 설명 문장 끝에서 instruction-tuned 변형과 thinking 변형을 함께 낸다는 구절이 삭제됐다. 둘째, 기여 목록 3번째 항목과 결론의 'thinking paths가 emergent 능력을 연다'는 문구가 '다중 턴, 실행 피드백 조건 궤적'으로 바뀌었다. v1, v2, v3 텍스트에서 소수 숫자를 추출해 비교한 결과 표 수치는 바뀌지 않았다.",
+          "일반 평가는 14개다(4.2.1, Table 1-3): EvalPlus(HumanEval/MBPP), BigCodeBench, FullStackBench, CRUXEval, LiveCodeBench, Mercury, Spider, BIRD, Terminal-Bench(v1/v2), SWE-bench Verified, Mind2Web, BFCL V3, tau2-bench. 비교 대상은 다음과 같다: DeepSeek-Coder-V2-Lite-Instruct, DeepSeek-V3.2, Qwen2.5-Coder 7/14/32B, Qwen3-235B-A22B(Instruct/Thinking), Qwen3-Coder 30B-A3B/480B-A35B, Seed-Coder-8B, Kimi-Dev-72B, Kimi-K2(Instruct/Thinking), KAT-Dev, KAT-Dev-72B-Exp, GLM-4.7. 일반 표에는 closed 모델이 없다.",
+          "산업 평가는 4개 영역의 9개다(4.3, Table 4-5): Chip Design(VeriScope, VeriRepair, RealBench, ArchXBench), GPU Optimization(KernelBench, TritonBench), Code Optimization(EmbedCGen, SuperCoder), 3D Modeling(CAD-Coder). 저자가 내세우는 5개 영역 가운데 embedded와 compiler가 Code Optimization 하나로 묶여 4개가 됐다. 따라서 벤치마크가 아예 없는 영역은 없다. 다만 compiler 쪽 평가는 x86-64 어셈블리 superoptimization(SuperCoder)뿐이다. README와 HF 카드는 Compiler Optimization 범위에 LLVM(HF 카드는 LLVM-IR)을 적지만, 논문의 LLVM 언급은 2.4의 x86-64 환경 설명('LLVM and GCC regression suites' 방법론)과 관련 연구뿐이고 LLVM 평가 과제는 없다. 비교 대상은 다음과 같다: Qwen3.5 9B/27B/397B, GPT-OSS 20B/120B, Seed-OSS-36B, MiniMax-M2.5, GLM-4.7/5, Kimi-K2.5, Kimi-K2(Instruct/Thinking), DeepSeek-V3.2, Qwen3-Coder 30B/480B. closed 모델은 Claude-Sonnet-4.6 하나다. 4.1에는 Qwen3.5 0.8B와 Qwen3-Next도 나열되어 있지만 표에는 없다.",
+          "평가 프로토콜: 원문에 temperature, 프롬프트, SWE-bench용 agent scaffold가 없고, 기준선 수치를 직접 돌렸는지 인용했는지도 적혀 있지 않다('temperature', 'greedy', 'scaffold', 'OpenHands', 'reported', 'official', 'zero-shot'으로 v3 전체를 검색). 샘플 수는 일부 벤치마크에만 있다. RealBench는 Syn@1/@5와 Func@1/@5를 보고하고, ArchXBench는 과제당 후보 5개를 생성하며, VeriScope는 0/50/100점 채점을 쓴다. 나머지 벤치마크의 샘플 수는 없다. GitHub README에는 권장 sampling 값(일반 temperature 0.6/top_p 0.85/top_k 20, 산업 0.2/0.95)이 있지만 논문 평가 설정이라고 적혀 있지는 않다. seed나 반복 실행 분산도 없고 셀마다 단일 수치만 있다.",
+          "오염: contamination 또는 decontamination 분석은 없다('contamin', 'decontam', 'leak'를 본문과 부록 전체에서 검색했고 LiveCodeBench 관련 인용만 나왔다). 부록 A.3에 따르면 사전학습 중 held-out 산업 벤치마크를 주기적으로 평가해 데이터 sampling 가중치를 조정했다. 그런데 어느 벤치마크인지 밝히지 않아, Table 4-5의 평가 세트가 학습 데이터 선택에 간접적으로 쓰였는지 판단할 수 없다. VeriScope, VeriRepair, EmbedCGen은 저자 자체 벤치마크다. VeriRepair는 약 22,000 train/300 test로 구성되는데 train 분할을 SFT에 썼는지는 적혀 있지 않다.",
+          "Ablation(6.2, Figure 6): 실제로 보고된 것은 하나뿐이다. 산업 SFT 데이터를 83M/167M/250M 토큰으로 늘린 3개 체크포인트를 비교한 것이다. 6.2의 제목은 'Effects of different Stages'이지만 내용은 SFT 데이터 양 비교다. 대부분 지표가 오른다. 저자는 RealBench와 TritonBench의 일부 하위 지표가 250M에서 소폭 하락했지만 83M 수준 이상이거나 그에 가깝다고 쓴다. annealing, mid-training, 실행 검증, repo transition 데이터에 대한 ablation 실험은 없다.",
+          "주장과 근거의 불일치: 기여 목록과 결론은 3개의 'ablation 발견'을 내세운다. repo transition이 static snapshot보다 낫다, mid-training 궤적이 분포 이동에 대한 견고성을 높인다, 피드백 궤적이 SFT에 없는 능력을 연다는 것이다. 이 셋은 IQuest-Coder-V1 보고서의 Finding 1-3과 거의 같은 문장이다(두 보고서를 직접 대조). 이를 뒷받침하는 표나 그림은 InCoder 본문에 없다('ablat', 'transition', 'snapshot'을 검색하면 서론 기여 목록과 결론 두 곳만 나온다).",
+          "오류 분석(6.1, Figure 5): 저자는 9개 산업 벤치마크의 실패 1,882건을 수작업으로 분류했다. PDF 그림의 벡터 텍스트 기준 건수는 VeriScope 65, VeriRepair 181, RealBench 508, ArchXBench 226, CAD-Coder 29, EmbedCGen 397, SuperCoder 6, TritonBench 285, KernelBench 185이고, 합계는 1,882로 일치한다. KernelBench 185건은 250문항에서 L1-L3 통과 약 22+36+7=65건을 뺀 값과 대략 맞는다(계산). 반면 세 벤치마크는 표와 바로 맞지 않는다. EmbedCGen은 500문항 중 397건 실패라서 단순 통과율로 보면 약 20.6%인데, Table 5의 Main은 35.2다. VeriRepair도 test 300문항에 Fix 80.0이면 실패는 약 60건이어야 하지만 그림은 181건이다. VeriScope는 568문항에 실패 65건이므로, 실패가 모두 0점이어도 평균 점수가 약 88.6 이상이어야 한다. 그런데 Table 4의 값은 80.7이다(계산). SuperCoder는 실패 6건과 Acc 91.0을 맞추면 평가 문항이 약 67개로 계산되지만, 원문에 평가 문항 수는 없다(계산). 가능한 설명은 두 가지다. Main이 문항 안의 테스트를 부분적으로 통과한 비율의 평균일 수 있고, 실패 수의 집계 단위가 표와 다를 수 있다. 하지만 원문에 설명이 없어 어느 쪽인지 판단할 수 없다.",
+          "변형: 논문 표에는 'InCoder-32B' 하나만 있고 instruct인지 명시하지 않는다. 다만 수치가 HF Instruct 카드와 일치한다. Base 평가는 없다. Thinking 수치는 논문에 없고 HF 카드와 별도 논문 arXiv 2604.03144(abstract만 확인)에만 있다.",
+          "학습 설정(부록 A.3, C.1, D.1): pretrain은 4,096 GPU, 15T 토큰, LR 3e-4 상수, batch 2048이다. mid-train 손실 곡선(Figure 7)의 가로축은 Stage 2.1이 약 250B, Stage 2.2가 약 280B 토큰까지다. 이는 그림을 읽은 값이고 본문에 토큰 수 서술은 없다. SFT는 2.5M 샘플, 약 4.9k step, batch 512다. 6.2의 SFT 스케일링 최대치는 250M 토큰이다. 이것이 2.5M 샘플 전체라면 샘플당 평균이 약 100토큰이 되는데, 두 수치가 같은 데이터를 가리키는지는 원문으로 확인되지 않는다(계산). 사전학습 GPU의 종류와 총 compute는 원문에서 확인되지 않는다(A100은 데이터 합성 환경에만 언급된다). 6ND 근사로 15T 토큰 pretrain만 계산하면 약 2.9e24 FLOPs다(추정).",
+          "공개 상태(2026-11-30 확인): HF에 Base, Instruct, Thinking(BF16, 각 63.99GB)이 있다. FP8은 2종(32.79GB)이고, AWQ-INT4와 GPTQ-INT4는 Instruct·Thinking용 4종(각 약 17.66GB)이다. 양자화본 config.json에는 표준 키 quantization_config 대신 compression_config가 있다. INT4 쪽 값은 compressed-tensors, pack-quantized, 4bit 대칭 정수, group_size 128, lm_head 제외이고, 텐서 이름은 weight_packed/weight_scale이다. AWQ와 GPTQ 저장소의 이 설정은 같아서 config만으로는 두 방식을 구분할 수 없다. FP8은 compressed-tensors float-quantized 형식으로, 가중치는 채널별 FP8이고 활성값은 토큰별 동적 FP8이다. 라이선스 태그는 Base·Instruct·Thinking·Thinking-FP8이 apache-2.0, FP8·AWQ가 other이고, GPTQ와 Thinking AWQ/GPTQ에는 태그가 없다. HF와 GitHub 모두 LICENSE 파일이 없다. GitHub에는 README, sft/(ZeRO-3, max len 16384, LR 1e-5 cosine, 1 epoch 설정), evaluation/EmbedCGen만 있다. 학습 데이터와 recall·합성·검증 파이프라인은 공개되지 않았다. GitHub README의 산업 비교표는 논문 Table 4-5와 다른 값이 많다. 특히 Qwen3.5-397B 열은 10행 중 6행이 다르다: VeriScope 73.1 vs 44.8, RealBench Func@1(Mod) 28.3 vs 16.4(28.3은 Func@5), CAD Compile 79.0 vs 36.0, IoU 88.0* vs 14.2, EmbedCGen 34.0 vs 17.8, SuperCoder 81.0 vs 34.0. Claude 열도 EmbedCGen이 81.0 vs 79.0이고, RealBench Func@1(Mod) 37.2는 논문의 Func@5 값이다(논문 Func@1은 33.5). 논문 Figure 4의 막대 값은 Table 4-5와 같으므로 오류는 README 쪽에 있다. AWQ 카드의 VeriScope 73.1도 같은 오류다.",
+          "로컬 실행: KV cache는 64층 x 8 KV head x 128 dim x 2(K,V) x 2바이트로 토큰당 0.25MiB다. 따라서 32K는 약 8GiB, 128K는 약 32GiB를 더 쓴다(계산). INT4 가중치 17.66GB에 8K 컨텍스트(약 2GiB)를 더하면 약 20GB가 된다. 이는 README의 '~20 GB VRAM' 주장과 맞고, 런타임 여유까지 생각하면 24GB GPU가 필요하다. 제3자 GGUF(mradermacher: Q4_K_M 19.31GB, Q3_K_M 15.45GB, Q2_K 11.86GB)도 있지만 llama.cpp나 Ollama에서 동작하는지는 직접 검증하지 않았다. vLLM은 Linux 전용이라 Windows에서는 WSL2가 필요하다(추론). 커스텀 아키텍처 IQuestCoderForCausalLM과 trust_remote_code 요구 때문에 vLLM이 기본 지원하는지도 미검증이다."
+        ],
+        "datasets": [
+          {
+            "name": "Pre-training corpus (일반 코드 + 산업 코드 recall, OCR, 웹)",
+            "domain": "코드/텍스트 사전학습",
+            "scale": "총 15T 토큰(부록 A.3). 산업 데이터 양과 언어 수는 원문에서 확인되지 않음"
+          },
+          {
+            "name": "Mid-training 혼합(합성 산업 QA, agent 궤적, commit, artefact, FIM)",
+            "domain": "산업 코드 추론 및 긴 컨텍스트",
+            "scale": "비율만 공개(Stage 2.1: 40/20/15/15/10%, Stage 2.2: 궤적 30, FIM 25, QA 25, 나머지 각 10%). 절대량은 미기재. Figure 7 가로축은 Stage 2.1 약 250B, Stage 2.2 약 280B 토큰까지(그림 판독)"
+          },
+          {
+            "name": "Execution-grounded SFT set",
+            "domain": "칩 설계, GPU 커널, 시스템, 임베디드",
+            "scale": "2.5M 샘플(3.3, D.1). 6.2의 산업 SFT 스케일링은 83M/167M/250M 토큰이며 2.5M 샘플과의 관계는 원문에서 확인되지 않음. 미공개"
+          },
+          {
+            "name": "VeriScope",
+            "domain": "Verilog 생성(저자 제안)",
+            "scale": "568문제, L1-L5, 0/50/100 채점. HF 공개본 L1 233, L2 134, L3 106, L4 92, L5 3, CC BY 4.0"
+          },
+          {
+            "name": "VeriRepair",
+            "domain": "Verilog 오류 진단·수리(저자 제안)",
+            "scale": "약 22,000 train / 300 test, 4대분류 20개 오류 유형, 분류·위치·수리 3과제. HF 조직 데이터셋 목록에서 공개본은 확인되지 않음"
+          },
+          {
+            "name": "RealBench",
+            "domain": "IP 수준 Verilog",
+            "scale": "module 60개 + system 4개 하위 과제"
+          },
+          {
+            "name": "ArchXBench",
+            "domain": "복합 디지털 시스템 RTL",
+            "scale": "51개 설계, 6개 난이도, 과제당 후보 5개"
+          },
+          {
+            "name": "KernelBench",
+            "domain": "CUDA 커널 최적화",
+            "scale": "250개 PyTorch 워크로드, L1-L3"
+          },
+          {
+            "name": "TritonBench",
+            "domain": "Triton 연산자 생성",
+            "scale": "G 트랙 184개 연산자 + T 트랙(문항 수는 논문에 미기재)"
+          },
+          {
+            "name": "EmbedCGen",
+            "domain": "STM32 bare-metal C(저자 제안)",
+            "scale": "논문 기준 500문제, 5개 난이도. 공개된 EC-Coder-Core600은 600문제(ID 790001-790600)이고 Part A 기준 모두 L5라서 논문 세트와 구성이 다름"
+          },
+          {
+            "name": "SuperCoder",
+            "domain": "x86-64 어셈블리 superoptimization",
+            "scale": "8,072개 프로그램(벤치마크 원 규모). 논문 평가에 쓴 문항 수는 미기재"
+          },
+          {
+            "name": "CAD-Coder",
+            "domain": "Text-to-CadQuery 3D 모델링",
+            "scale": "110K 삼중쌍(8K/70K/32K) + 1.5K CoT. 논문 평가에 쓴 문항 수는 미기재"
+          }
+        ],
+        "limitations": {
+          "by_authors": [
+            "[6.1 Error Analysis, Figure 5] 저자는 9개 산업 벤치마크의 실패 1,882건을 직접 분류했다. 가장 흔한 실패는 컴파일·문법 오류다(RealBench 실패의 71%, ArchXBench 51%). EmbedCGen 실패의 47%는 HAL/CMSIS 함수를 잘못 참조한 링크 오류이고, TritonBench는 NameError 33%와 TypeError 24%, VeriScope는 실패의 46%가 형식 미준수다. 저자는 이를 두고 모델이 도메인 어휘는 익혔지만 산업 언어의 정확한 문법과 라이브러리 제약은 아직 내재화하지 못했다고 결론짓는다.",
+            "[6.1] 저자는 컴파일이 된 뒤에는 기능 정확성이 병목이라고 쓴다. VeriRepair 실패의 79%는 컴파일은 되지만 테스트에서 떨어지고, ArchXBench 실패의 49%는 시뮬레이션 결과가 틀린다. CAD-Coder 실패의 93%는 형상 오류이며 Euler 각 규약을 잘못 해석해 엉뚱한 축으로 extrude한 경우가 대부분이라고 한다.",
+            "[6.1] 최적화 과제에서는 정답 코드를 내는 것만으로 부족하다고 저자가 인정한다. KernelBench 실패의 33%는 결과는 맞지만 느린 커널이고, SuperCoder 실패의 83%는 입력 x86-64 어셈블리를 수정 없이 그대로 복사한 출력이다.",
+            "[6.1 마지막 문단] 저자는 이 실패 양상을 종합해 산업 코드 지능에는 일반 코드 학습 이상이 필요하다고 쓴다. 격차를 좁히려면 세 가지가 필요하다고 한다: 드문 API와 하드웨어 의미를 겨냥한 데이터 정제, 검증 신호를 학습 루프에 넣는 방식, 저수준 성능에 대한 명시적 추론. 또 LLM을 실제 산업 현장에 적용하기까지 아직 갈 길이 멀다고 인정한다.",
+            "[4.4 Main Results] 저자는 'EmbedCGen과 SuperCoder는 여전히 어렵다'고 쓴다. 일반 벤치마크에 대해서도 가장 큰 MoE 모델과 비교하면 일부 추론·효율 벤치마크에서 격차가 남는다고 적는다. VeriScope와 VeriRepair는 'competitive'라고만 표현해 1위를 주장하지 않는다.",
+            "[6.2, Figure 6] 산업 SFT 데이터를 83M -> 167M -> 250M 토큰으로 늘리면 대부분 지표가 오른다. 그러나 RealBench와 TritonBench의 일부 하위 지표는 250M에서 소폭 하락한다고 저자가 직접 적었다. 저자는 검증 관련 이해가 작은 고품질 SFT 데이터만으로도 일찍 포화될 수 있다고 해석한다. 참고로 v3 전문에서 'limitation'을 검색했지만 별도의 Limitations 절은 없었다. 위 한계는 모두 6.1, 6.2, 4.4의 서술에서 가져왔다."
+          ],
+          "by_claude": [
+            "주장된 ablation에 근거가 없다. 기여 목록(서론)과 결론은 세 가지 ablation 발견을 내세운다. repo transition 데이터가 static snapshot보다 낫다, mid-training 궤적이 분포 이동에 대한 견고성을 높인다, 실행 피드백 다중 턴 궤적이 표준 SFT에 없는 능력을 연다는 것이다. 그런데 v3 전문에서 'ablat', 'snapshot', 'transition'을 검색하면 이 두 위치만 나온다. 실제 실험은 6.2의 SFT 데이터 규모 비교 하나뿐이고, annealing, mid-training, 실행 검증을 각각 뺀 실험은 없다. 세 문장은 같은 그룹의 IQuest-Coder-V1 보고서(2603.16733) Finding 1-3과 거의 같다(직접 대조). 따라서 이 셋을 InCoder-32B의 결과로 인용하면 안 된다.",
+            "헤드라인은 표에 비해 넓게 쓰였다. abstract는 산업 전반에서 강한 오픈소스 기준선이라고 쓰고, 서론은 한 걸음 더 나아가 평가한 모든 도메인(embedded, compiler 포함)에서 가장 강한 오픈소스 결과라고 쓴다. Table 4-5에서 확실히 앞서는 곳은 다음과 같다: RealBench module(Func@1 62.7, 오픈 차순위 Kimi-K2.5 23.1), CAD-Coder(IoU 53.5 vs 오픈 차순위 20.0), KernelBench(L1/L2/L3 22.2/36.0/14.0), SuperCoder 정확도(91.0, 오픈 차순위 Qwen3-Coder-480B 64.0, Claude 88.0). 다만 SuperCoder speedup은 1.3x로 GLM-4.7 8.6x, Claude 4.6x보다 낮다. 6.1도 SuperCoder 실패의 83%가 입력 어셈블리를 그대로 복사한 출력이라고 쓴다. 반면 여러 벤치마크에서는 진다. VeriScope 80.7은 GLM-5 83.2, Kimi-K2-Instruct 82.4, GPT-OSS-120B 82.2, GLM-4.7 81.2, Qwen3-Coder-480B 80.8보다 낮다. VeriRepair 80.0은 GLM-5 90.0, GPT-OSS-20B와 Qwen3.5-397B의 86.7보다 낮다. EmbedCGen 35.2는 GLM-5 90.2보다 낮고, RealBench system Syn@1 10.0은 MiniMax-M2.5 23.8보다 낮다. 일반 쪽도 엇갈린다. Table 3에서 SWE-bench Verified 74.8은 표의 오픈 모델 중 최고다(KAT-Dev-72B-Exp 74.6, GLM-4.7 73.8). Mind2Web 55.8(Kimi-K2-Thinking 55.7), tau2-bench Airline 70.0(DeepSeek-V3.2 63.8), Retail 85.1(81.1)도 오픈 1위다. 다만 SWE-bench와 Mind2Web은 차이가 0.1-0.2점이고 scaffold도 공개되지 않아 우위의 크기를 단정하기 어렵다. 4.4는 tau2-bench 오픈 1위를 주장하지만 Telecom 86.8은 DeepSeek-V3.2 96.2보다 낮다. LiveCodeBench V6 49.1은 GLM-4.7 84.9, DeepSeek-V3.2 83.3보다, Terminal-Bench v2 22.5는 DeepSeek-V3.2 46.4보다 낮다. 강점은 RTL module, CAD, CUDA 커널, 어셈블리 정확도, 그리고 일부 agentic 벤치마크에 몰려 있다고 읽는 편이 공정하다.",
+            "평가 프로토콜과 오염 통제가 공개되지 않았다. v3 전문에서 'temperature', 'greedy', 'contamin', 'decontam'을 검색했지만 샘플링 설정이나 오염 분석은 나오지 않았다('contamination-free' 벤치마크 인용 1건만 있다). 샘플 수는 RealBench(@1/@5)와 ArchXBench(후보 5개)에만 있다. 기준선 수치를 직접 돌렸는지 인용했는지, SWE-bench용 scaffold, 반복 실행 분산도 없고 셀은 모두 단일 수치다. 부록 A.3은 사전학습 중 held-out 산업 벤치마크 결과로 데이터 sampling 가중치를 조정했다고 하는데, 어느 벤치마크인지 밝히지 않았다. 9개 산업 벤치마크 중 VeriScope, VeriRepair, EmbedCGen 3개는 저자 자체 벤치마크다. VeriRepair에는 22,000개 train 분할이 있는데 그것을 SFT에 썼는지는 적혀 있지 않다. 따라서 TritonBench G-call 18.5 vs 20.1 같은 작은 차이는 우열로 해석하기 어렵다.",
+            "논문 안의 수치가 서로 바로 대응하지 않는 곳이 있다. (1) Figure 5의 실패 수를 표와 비교했다. KernelBench 185건은 표와 대략 맞는다(250문항 중 통과 약 65건). 그러나 EmbedCGen은 500문항 중 397건 실패라서 단순 통과율로는 약 20.6%인데 Table 5의 Main은 35.2다. VeriRepair도 test 300문항에 Fix 80.0이면 실패가 약 60건이어야 하지만 그림은 181건이다. VeriScope는 568문항에 실패 65건이라 모두 0점이어도 평균 약 88.6 이상이어야 하는데, 표의 값은 80.7이다(계산). Main의 정의(부분 통과 평균인지)와 실패 집계 단위가 원문에 없어 오류인지 정의 차이인지 판단할 수 없다. (2) Table 1의 InCoder-32B 행에서 HumanEval 94.5, HE+ 89.6, MBPP 91.8, BCB Full 49.8 네 값이 모두 Kimi-K2-Instruct-0905 행과 같다(직접 확인, 원인 미상). (3) 서론은 'efficient recurrent architecture'라고 쓰지만 3.1, 부록 Table 6, HF config는 dense GQA Transformer다. (4) GitHub README의 비교표 일부가 논문 표와 다르다. Qwen3.5-397B 열은 10행 중 6행이 다르다(예: VeriScope README 73.1 vs 논문 44.8, CAD Compile 79.0 vs 36.0, SuperCoder 81.0 vs 34.0). Claude의 EmbedCGen도 README 81.0, 논문 79.0이다. 논문 Figure 4는 표와 일치한다. README의 73.1과 81.0은 논문의 Kimi-K2.5 값과 같아서 행이나 열을 잘못 옮겼을 가능성이 있지만 이는 추정이다. (5) Table 5 TritonBench에서는 exe 값이 call보다 큰 셀이 대부분이다(InCoder G-call 18.5 / G-exe 100.0). 4.3.2의 정의대로라면 exe는 call 이하여야 한다. exe가 call 통과분 안의 조건부 비율일 가능성이 있지만 원문에 그런 설명은 없다. 그런데도 README는 이 G-exe 100.0을 강점처럼 굵게 표시한다.",
+            "'from scratch' 학습은 재현할 수 없다. 원문에서 확인되지 않는 정보는 다음과 같다: 산업 데이터의 양과 도메인별 비율, annealing 단계의 토큰 수와 LR 스케줄(부록 A.3은 상수 LR 3e-4만 기재), 합성 QA 생성 모델, SFT 후보를 만든 frontier 모델의 이름, 사전학습 GPU 종류와 총 compute. 저장소에도 SFT 코드와 EmbedCGen 평가 코드만 있다. 따라서 성능에 기여한 요인이 산업 데이터인지, 아니면 IQuest-Coder-V1과 공유하는 config와 일반 학습 레시피인지를 외부에서 분리할 수 없다."
+          ]
+        },
+        "reproducibility": {
+          "code": "부분 공개. GitHub CSJianYang/Industrial-Coder의 tree를 2026-11-30에 확인했다. sft/에는 train.py, binarize_data.py, DeepSpeed ZeRO2/ZeRO3/ZeRO3-offload 설정, sft_32b.yaml(max len 16384, LR 1e-5 cosine, warmup 50 step, 1 epoch)이 있다. evaluation/EmbedCGen에는 core600 벤치 러너, STM32F407 링커 스크립트와 startup 템플릿, 테스트가 있고 2026-11-27에 추가됐다(Part A 기준). 마지막 push는 2026-11-28이다. pre-training과 mid-training 코드, 3단계 recall·합성 QA·실행 검증 파이프라인, 일반 벤치마크 평가 코드는 이 저장소에 없다. 산업 벤치마크 중 EmbedCGen 말고는 이 저장소에 평가 코드가 없다. 다만 VeriScope 평가 코드와 재현 안내는 HF 데이터셋 카드가 링크하는 별도 저장소 github.com/zwpride/VeriScope에 있다(REPRODUCIBILITY.md, scripts, prompts, results 포함, license 'other'). VeriRepair 평가 코드는 HF 조직과 두 GitHub 사용자의 저장소 목록에서 찾지 못했다.",
+          "weights": "공개. HF Multilingual-Multimodal-NLP 조직에 Base, Instruct(IndustrialCoder), Thinking이 BF16(각 63.99GB)으로 올라 있다. FP8 2종(32.79GB)과 AWQ-INT4·GPTQ-INT4 4종(각 약 17.66GB)도 있다. 양자화 형식은 config.json의 compression_config에 적혀 있다. INT4는 compressed-tensors pack-quantized 형식이다(4bit 대칭 정수, group_size 128, lm_head 제외, 텐서 weight_packed/weight_scale). AWQ와 GPTQ 저장소의 설정은 같다. FP8은 compressed-tensors float-quantized 형식이다(가중치 채널별, 활성값 토큰별 동적). 표준 키 quantization_config가 아닌 compression_config를 쓰기 때문에 로더별 호환성은 이번에 검증하지 않았다. Instruct·Thinking은 커스텀 아키텍처라 trust_remote_code=True가 필요하다(README 예시 코드로 확인). Base만 config가 LlamaForCausalLM이다. 제3자 GGUF(mradermacher/IndustrialCoder-GGUF)도 있지만 공식 배포가 아니다.",
+          "data": "학습 데이터는 미공개다. 사전학습 코퍼스, mid-training 혼합, 2.5M SFT 세트는 GitHub tree와 HF 조직 데이터셋 목록에서 찾을 수 없었다(Part A 확인). 평가 데이터 중 VeriScope(568문제, CC BY 4.0)와 EC-Coder-Core600(600문제, 모두 L5)은 HF에 있다. 다만 Core600은 논문 EmbedCGen(500문제, 5개 난이도)과 구성이 다르다. VeriRepair 공개본은 확인되지 않았다.",
+          "license": "HF 모델 카드 태그 기준(2026-11-30 API 조회)으로 Base·Instruct·Thinking·Thinking-32B-FP8은 apache-2.0이다. 32B-FP8과 32B-AWQ-INT4는 'other'이고, 32B-GPTQ-INT4와 Thinking의 AWQ-INT4·GPTQ-INT4에는 태그가 없다. HF 저장소 파일 목록에는 LICENSE 파일이 없다. GitHub 저장소에도 LICENSE 파일이 없고 API의 license 값은 null이어서 SFT와 평가 코드의 라이선스는 명시되지 않았다. 평가 데이터 중 VeriScope는 CC BY 4.0이고, EC-Coder-Core600에는 라이선스 태그가 없다.",
+          "note": "로컬 실행 조건을 계산하면 다음과 같다. KV cache는 토큰당 0.25MiB다(64층 x 8 KV head x 128 dim x K·V 2개 x 2바이트). 따라서 INT4 가중치 17.66GB에 8K 컨텍스트를 붙이면 약 2GiB가 더해져 약 20GB다. 이는 README의 '~20 GB VRAM' 주장과 맞고, 24GB급 GPU가 필요하다. 128K를 쓰면 KV만 약 32GiB가 필요하다. 16GB GPU라면 제3자 GGUF Q2_K(11.86GB)는 8K KV를 더해도 들어간다. 반면 Q3_K_M(15.45GB)은 KV를 더하면 16GB를 넘으므로 컨텍스트를 크게 줄이거나 CPU offload를 써야 한다. llama.cpp와 Ollama에서의 동작은 검증하지 않았다. vLLM은 README가 권장하지만 Windows에서는 WSL2가 필요할 것으로 추론되고, 커스텀 아키텍처 지원 여부도 미검증이다. 학습을 재현하려면 4,096 GPU급 자원이 필요하고 데이터도 공개되지 않아 사실상 불가능하다."
+        },
+        "my_learning_points": [
+          "실행 기반 필터와 '실패 -> 피드백 -> 수정' 궤적(3.3, 부록 D)을 카드 검증에 옮길 수 있다. 논문은 실제 툴체인을 통과한 후보만 남긴다. 실패한 후보에는 오류 로그를 붙여 고치게 하고, 그 궤적까지 SFT에 넣는다. 이 패턴을 Claude Code에서 흉내 낼 수 있다. 서브에이전트가 카드 JSON을 쓰면 PostToolUse 또는 Stop hook이 Python 검증 스크립트를 돌린다. 스크립트는 스키마와 금지 문자(화살표, 그리스 문자, 스마트 따옴표 등)를 검사하고, 카드의 숫자가 원문 텍스트 파일에 실제로 있는지를 grep으로 확인한다. 실패하면 오류 메시지를 그대로 되돌려 수정하게 하고, 실패한 원본과 고친 결과의 쌍을 파일로 쌓아 SKILL.md 개선의 예시로 쓴다. 논문 Figure 5에서 VeriScope 실패의 46%가 단순한 형식 오류였다. 이처럼 결정적 규칙으로 잡히는 오류는 LLM 검증자를 부르지 않고 스크립트로 0토큰에 걸러내는 편이 싸다. 다만 우리 쪽 검증은 규칙 검사일 뿐이다. 논문의 시뮬레이터나 컴파일러처럼 실행으로 정답을 증명하는 수준은 아니므로 비유로만 받아들여야 한다.",
+          "실패 분류표와 고정 회귀 세트로 skill 개선을 측정할 수 있다. 저자는 실패 1,882건을 5개 주제로 나눠 벤치마크별 분포를 냈다(6.1). 또 SFT 데이터를 83M/167M/250M 토큰으로 늘리며 같은 9개 벤치마크로 체크포인트를 비교했는데, 일부 하위 지표는 250M에서 오히려 소폭 떨어졌다(6.2). 독자도 같은 방식을 쓸 수 있다. 적대적 검증 서브에이전트가 카드를 반려한 사유를 '숫자 불일치', '근거 없는 부재 주장', '형식 위반', '과장' 같은 고정 범주로 JSON 로그에 기록한다. SKILL.md나 프롬프트를 고칠 때마다 과거 카드 5-10편으로 만든 고정 세트에 다시 돌려 범주별 건수를 비교한다. 규칙을 계속 늘려도 어느 시점부터는 개선이 멈추거나 다른 항목이 나빠질 수 있다. 그래서 변경 전후를 수치로 확인하는 편이 토큰 낭비를 줄인다. GPU가 필요 없다. 한 가지 더 배울 점이 있다. 이 논문의 Figure 5 실패 수와 표의 점수를 대조해 보면 일부 벤치마크에서 바로 맞지 않는다. 이런 집계 단위 불일치를 피하려면 로그에 분모(검사한 카드 수)를 함께 남겨야 한다.",
+          "이 모델을 로컬에서 돌리는 것은 조건부이고, 독자의 용도와는 거리가 있다. INT4 가중치는 17.66GB이고 KV cache가 토큰당 0.25MiB라서 8K 컨텍스트에 약 2GiB가 더 든다. 따라서 먼저 nvidia-smi로 VRAM이 24GB 이상인지 확인해야 한다. 16GB라면 제3자 GGUF Q2_K(11.86GB)만 8K 컨텍스트와 함께 들어간다. Q3_K_M(15.45GB)은 컨텍스트를 크게 줄이거나 CPU offload를 써야 한다. 어느 경우든 llama.cpp나 Ollama에서 이 커스텀 아키텍처가 실제로 도는지는 검증되지 않았다. vLLM은 WSL2가 필요할 것으로 추론된다. 더 중요한 점은 이 모델의 강점이 RTL module, CadQuery, CUDA 커널, 어셈블리 정확도(Table 4-5)에 몰려 있다는 것이다. 한국어 논문 요약에 대한 평가는 원문에 없다. 일반 도구 사용과 SQL은 BFCL 61.0, Bird 55.4로 Qwen2.5-Coder-32B보다도 낮다. 카드 생성 파이프라인에 넣을 이유는 약하다. 넣더라도 Claude Code가 로컬 모델을 직접 쓰는 방식은 확인되지 않았으므로, Bash로 호출하는 별도 스크립트로 분리해야 한다."
+        ],
+        "related_work": {
+          "prior": [
+            {
+              "title": "IQuest-Coder-V1 Technical Report",
+              "id": "arXiv 2603.16733",
+              "relation": "같은 그룹(Jian Yang 등)의 직전 코드 모델이다. v2부터 같은 model config를 쓴다고 명시했고(참고문헌 127), 기여 목록과 결론의 3개 ablation 발견이 이 보고서의 Finding 1-3과 거의 같은 문장이다(Part A 대조)."
+            },
+            {
+              "title": "Qwen2.5-Coder Technical Report",
+              "id": "arXiv 2409.12186",
+              "relation": "범용 코드 파운데이션 모델의 대표 기준선이다. Qwen2.5-Coder-32B-Instruct는 같은 32B dense 체급이며 FullStackBench, Bird, Spider, BFCL에서 InCoder-32B보다 높다."
+            },
+            {
+              "title": "StarCoder 2 and The Stack v2: The Next Generation",
+              "id": "arXiv 2402.19173",
+              "relation": "부록 A가 기존 대규모 코드 코퍼스로 언급하는 The Stack v2의 출처다. InCoder의 산업 코드 recall은 이런 일반 코퍼스에 산업 도메인 데이터가 부족하다는 문제 설정에서 출발한다."
+            },
+            {
+              "title": "RTLCoder: Fully open-source and efficient LLM-assisted RTL code generation technique",
+              "id": "IEEE TCAD 44(4), 2024",
+              "relation": "Verilog/RTL 전용 소형 모델 계열의 선행 연구다(참고문헌 72). InCoder는 이런 단일 도메인 모델 대신 칩 설계를 포함한 여러 산업 도메인을 하나의 모델로 묶는다고 주장한다."
+            },
+            {
+              "title": "KernelBench: Can LLMs Write Efficient GPU Kernels?",
+              "id": "arXiv 2502.10517",
+              "relation": "GPU 최적화 평가에 쓰인 외부 벤치마크다(참고문헌 87/88). InCoder가 Claude-Sonnet-4.6보다 높다고 보고한 L1/L2/L3 fast1 22.2/36.0/14.0의 출처가 이 벤치마크다."
+            }
+          ],
+          "followup": [
+            {
+              "title": "InCoder-32B-Thinking: Industrial Code World Model for Thinking",
+              "id": "arXiv 2604.03144",
+              "relation": "같은 저자군의 후속 논문이다(2026-04-03 게시, export.arxiv.org API로 제목 확인). InCoder-32B 논문 표에 없는 Thinking 변형을 다룬다. 이 분석에서는 abstract만 읽었다."
+            }
+          ]
+        },
+        "claude_note": "InCoder-32B는 Beihang University와 IQuest Research 등 9개 기관의 28명이 낸 산업용 코드 모델이다. 2022년 Meta의 InCoder(2204.05999)와는 이름만 같은 별개 모델이다. 실체는 64층 dense GQA Transformer(파라미터 31,992,714,240개, vocab 76800, 128K 컨텍스트)이고, abstract의 '효율적 아키텍처'에 해당하는 특별한 구조는 없다. 서론의 recurrent 표현은 config와 모순된다.\n\n새로운 점은 두 가지로 볼 수 있다. 하나는 칩 설계, GPU 커널, 임베디드, 컴파일러, CAD를 한 모델의 학습·평가 범위로 묶은 것이다. 다른 하나는 데이터 구성이다. Verilog 시뮬레이터, nvcc, Renode, CadQuery 같은 실제 툴체인으로 SFT 후보를 거르고, 실패를 수정한 궤적까지 학습시켰다. 후자는 RL이 아니라 2.5M 샘플 SFT다.\n\n증거는 고르지 않다. RealBench module(Func@1 62.7), CAD-Coder(IoU 53.5), KernelBench(L1-L3), SuperCoder 정확도(91.0)에서는 오픈 모델보다 크게 앞서고, 일부 지표에서는 Claude-Sonnet-4.6도 넘는다. 일반 쪽에서도 SWE-bench Verified 74.8은 표의 오픈 모델 중 최고다. 다만 차순위 KAT-Dev-72B-Exp(74.6)와 0.2점 차이이고 scaffold가 공개되지 않았다. 반면 SuperCoder speedup은 1.3x로 낮고, 실패의 83%가 입력 어셈블리를 그대로 복사한 출력이다. VeriScope, VeriRepair, EmbedCGen(35.2 vs GLM-5 90.2), RealBench system에서는 여러 오픈 모델에 진다. 그런데도 서론은 모든 도메인에서 최강 오픈 결과라고 쓴다. 평가 온도, 반복 수, 오염 분석은 원문에서 찾을 수 없다. 사전학습 중 held-out 산업 벤치마크로 데이터 가중치를 조정했다는 서술도 있다. 9개 산업 벤치마크 중 3개는 저자 자체 벤치마크다. 수치가 바로 대응하지 않는 곳도 있다. EmbedCGen 실패 397건/500문제와 Main 35.2, VeriRepair 실패 181건과 Fix 80.0/300문항, VeriScope 실패 65건/568문항과 점수 80.7이 그렇다. TritonBench는 exe가 call보다 높게 나온다. Table 1의 네 값은 Kimi-K2 행과 같다. 결론의 3개 ablation 발견은 본문에 근거 실험이 없고, IQuest-Coder-V1의 Finding 1-3을 옮긴 것으로 보인다.\n\n인용할 때 '산업 코드 전반의 오픈 최강'이라고 쓰면 부정확하다. 'RTL module·CAD·CUDA 커널 생성에서 강한 32B dense 오픈 가중치 모델이며, 수치는 단일 실행의 저자 보고값'이라고 써야 한다. 가중치는 Apache-2.0 태그로 공개됐다. 하지만 데이터와 사전학습 파이프라인이 공개되지 않아 학습을 재현할 수 없다. 평가 쪽은 EmbedCGen 러너와 별도 저장소의 VeriScope 코드만 공개되어 있다.",
+        "analyzed_at": "2026-11-30"
+      }
+    },
+    "2309.06180": {
+      "tier2": {
+        "method_detail": "핵심은 요청의 KV 캐시를 고정 크기 KV 블록(블록당 B개 토큰)으로 나누고, 요청마다 논리 블록 -> 물리 블록 매핑인 block table을 두는 것이다. block table 항목은 물리 블록 번호와 채워진 칸 수(#filled)를 기록한다. GPU worker의 block engine이 GPU DRAM의 연속 영역을 미리 잡아 물리 블록으로 쪼개 두고(swap용으로 CPU RAM에도 같은 구조), 마지막 블록이 꽉 찼을 때만 새 물리 블록을 할당한다. 그래서 요청당 낭비는 마지막 블록 하나 안으로 묶인다(4.2-4.3절). 구현은 layer와 head마다 블록과 block table을 따로 둔다(각주 1).\n\nPagedAttention 커널은 attention을 블록 단위 식(Eq. 4)으로 계산한다. query와 j번째 key 블록을 곱해 블록별 점수를 얻고, 이를 value 블록과 곱해 합한다. 커널은 block table을 보고 흩어진 물리 블록을 하나씩 읽으며, coalesced 접근을 위해 블록 하나를 warp 하나가 맡는다. FasterTransformer attention 커널을 개조했고 reshape+block write 융합, block read+attention 융합, CoW 복사를 한 번의 kernel launch로 묶는 최적화를 넣었다(5.1절). 블록이 너무 작으면 GPU 병렬성을 못 살리고, 너무 크면 내부 단편화가 늘고 공유 확률이 준다. 그래서 기본값 16을 골랐다(7.2절).\n\n공유는 물리 블록별 reference count와 블록 단위 copy-on-write로 처리한다. parallel sampling에서는 여러 샘플의 프롬프트 논리 블록이 같은 물리 블록을 가리키고(ref count 2), 한 샘플이 공유 블록에 쓰려 할 때 count가 1보다 크면 새 블록을 할당해 복사하고 count를 1 줄인다. beam search는 OS의 fork 트리처럼 공유 패턴이 계속 바뀌고, 탈락 후보의 블록은 count가 0이 되면 해제된다. shared prefix는 서비스 제공자가 미리 정한 prefix용 물리 블록을 예약해 두고 요청의 논리 블록을 거기 매핑한다(마지막 블록은 CoW 표시). 논문 시점의 prefix 공유는 자동 캐시가 아니라 사전 정의 방식이다. 이 모두를 fork, append, free 세 연산으로 구현한다(5.2절).\n\n스케줄러는 FCFS이고, 블록이 모자라면 가장 늦게 온 요청부터 선점한다. 한 시퀀스의 블록은 늘 함께 쓰이므로 all-or-nothing으로 전부 내보내고, 한 요청의 여러 시퀀스(beam 후보 등)는 sequence group으로 함께 선점한다. 복구는 두 방식이다. swapping은 CPU block allocator가 관리하는 CPU RAM으로 블록을 옮기고, 선점된 시퀀스가 끝날 때까지 새 요청을 받지 않아 swap 공간이 GPU KV 캐시 크기를 넘지 않는다. recomputation은 생성된 토큰을 프롬프트에 붙여 한 번의 prompt phase로 KV를 다시 만든다(4.5절).\n\n분산 실행은 Megatron-LM식 tensor parallelism(SPMD, head 차원 분할)이다. 모든 shard가 같은 위치의 KV를 쓰므로 중앙 스케줄러 안에 KV cache manager 하나만 두고, worker들은 같은 물리 블록 ID를 쓰되 자기 head 몫만 저장한다. 매 step 스케줄러가 token ID와 block table을 broadcast하고, worker들은 스케줄러 없이 all-reduce로 동기화한 뒤 샘플 토큰만 돌려준다(4.6절). 엔진은 Python 8.5K줄, C++/CUDA 2K줄이다(5절).\n\n현재 main(V1 엔진)에서도 block pool, 블록별 ref_cnt, block table 구조는 유지된다. 다만 논문의 자체 커널 파일(csrc/attention/attention_kernels.cu)은 없어졌고 FlashAttention, Triton 등 attention backend가 스케줄러의 block table을 읽는다. prefix caching은 해시 기반 자동 방식으로 기본 활성화이고, 기본 block size 상수는 64이며, 선점은 블록을 해제하고 num_computed_tokens를 0으로 돌리는 재계산 방식이다.",
+        "experiment_setup": [
+          "모델과 서버(Table 1, 6.1절): OPT-13B는 A100 1장(40GB, 파라미터 26GB, KV 캐시용 12GB, 최대 KV 슬롯 15.7K), OPT-66B는 A100 4장(총 160GB, 파라미터 132GB, KV 21GB, 9.7K 슬롯), OPT-175B는 A100-80GB 8장(총 640GB, 파라미터 346GB, KV 264GB, 60.1K 슬롯). 6.1절은 모든 실험에 Google Cloud A2 인스턴스의 A100을 썼다고 적는다. LLaMA-13B는 shared prefix 실험에만 쓰였는데, GPU 개수와 메모리 구성은 원문에 따로 적혀 있지 않다(Table 1의 열은 모델 크기 13B/66B/175B로만 표기)",
+          "워크로드(6.1절, Fig. 11): ShareGPT와 Alpaca를 토큰화해 입력과 출력 길이만 가져와 요청을 합성했고, 도착 시각은 Poisson 분포로 생성했다. 평균 입력/출력 토큰은 ShareGPT 161.31/337.99, Alpaca 19.31/58.45다(ShareGPT가 입력 8.4배, 출력 5.8배 길고 분산도 크다). 대부분 1시간 trace이고, OPT-175B만 비용 때문에 15분 trace다",
+          "지표(6.1절): normalized latency는 각 요청의 end-to-end latency를 출력 길이로 나눈 값의 평균이다(Orca와 같은 정의). 처리량 이득은 비슷한 지연을 유지하며 버티는 request rate를 곡선(Fig. 12, 14, 16, 17)에서 비교해 읽는다. 수치 표는 없고 배수는 본문 문장으로만 제시된다. 반복 실행 횟수와 오차 막대는 원문에서 확인되지 않음('variance', 'std', 'seed', 'repeat' 검색)",
+          "Baseline 1 FasterTransformer(6.1절): FT에 자체 스케줄러가 없어 저자들이 Triton과 비슷한 dynamic batching 스케줄러를 직접 붙였다. 최대 배치 크기는 GPU 메모리가 허용하는 한도까지 크게 잡았다",
+          "Baseline 2 Orca(6.1절): Orca가 공개되지 않아 저자들이 직접 재구현했고, KV 주소 할당은 buddy allocation이라고 가정했다. Orca(Oracle)는 실제 출력 길이를 미리 안다고 가정한 상한(실제로는 불가능)이고, Orca(Pow2)는 최대 2배까지 과예약하며(예: 실제 25면 32 예약), Orca(Max)는 모델 최대 길이 2048까지 예약한다",
+          "복잡한 디코딩(6.3절, Fig. 14, 15): OPT-13B와 Alpaca trace로 parallel sampling 크기 2/4/6과 beam width 2/4/6을 비교했다. 비교 대상은 Orca 세 변형뿐이고 FT는 없다",
+          "Shared prefix(6.4절, Fig. 16): LLaMA-13B, WMT16 영어->독일어 번역. 지시문과 예시로 prefix 두 종류를 만들었다(1-shot 80토큰, 5-shot 341토큰). 비교 대상은 Orca(Oracle) 하나다",
+          "Chatbot(6.5절, Fig. 17): OPT-13B, ShareGPT로 대화 이력과 질문을 합성했다. 프롬프트는 마지막 1024토큰으로 자르고 최대 1024토큰을 생성하며, 대화 턴 사이에 KV 캐시를 보관하지 않는다. 비교 대상은 Orca 세 변형이다",
+          "Ablation(7절): 커널 microbenchmark는 context 길이 64/128/256, batch size 8과 32에서 FT attention 커널과 비교했다(Fig. 18a). block size 1-256은 ShareGPT와 Alpaca의 고정 request rate에서 비교했다(Fig. 18b). 재계산과 swap은 block size별 microbenchmark, 그리고 같은 request rate에서 OPT-13B ShareGPT의 end-to-end 성능으로 비교했다(Fig. 19)",
+          "정확도: 모델 정확도 실험은 없다. 저자는 1절에서 정확도에 전혀 영향이 없다고 단언만 하고 근거는 따로 들지 않는다. 'accura' 검색 결과는 이 문장과 4.4절의 프롬프트 엔지니어링 언급뿐이고, 'exact', 'approximat' 검색에서는 참고문헌의 FlashAttention 제목만 나온다"
+        ],
+        "datasets": [
+          {
+            "name": "ShareGPT",
+            "domain": "ChatGPT와의 사용자 공유 대화(요청 길이 분포 합성용, chatbot 이력 합성용)",
+            "scale": "대화 수는 원문에 기재되지 않음. 평균 입력 161.31토큰, 평균 출력 337.99토큰(Fig. 11)"
+          },
+          {
+            "name": "Alpaca",
+            "domain": "GPT-3.5 self-instruct로 생성된 instruction 데이터(요청 길이 분포 합성용)",
+            "scale": "샘플 수는 원문에 기재되지 않음. 평균 입력 19.31토큰, 평균 출력 58.45토큰(Fig. 11)"
+          },
+          {
+            "name": "WMT16 English-to-German",
+            "domain": "기계 번역(shared prefix 실험)",
+            "scale": "사용한 문장 수는 원문에 기재되지 않음. prefix는 1-shot 80토큰, 5-shot 341토큰(Fig. 16 캡션)"
+          }
+        ],
+        "limitations": {
+          "by_authors": [
+            "paging이 모든 GPU 워크로드에 맞지는 않는다. 텐서 shape이 정적인 DNN 학습은 할당을 미리 최적화할 수 있고, compute-bound인 비LLM DNN 서빙에서는 메모리 효율이 올라도 성능이 안 오를 수 있으며, 오히려 memory indirection과 비연속 블록 메모리 오버헤드로 성능이 떨어질 수 있다고 저자가 직접 적는다(8절 Discussion 첫 문단).",
+            "PagedAttention 커널은 block table 접근, 추가 분기, 가변 시퀀스 길이 처리 때문에 FasterTransformer attention 커널보다 지연이 20-26% 높다. 저자는 attention 연산자에만 영향을 주고 Linear 등 다른 연산자에는 영향이 없어 작다고 판단한다(7.1절, Fig. 18a).",
+            "이득이 작아지는 설정이 있다. OPT-175B와 Alpaca 조합(Fig. 12f)에서는 KV용 메모리가 넉넉하고 시퀀스가 짧아 Orca(Oracle), Orca(Pow2)도 큰 배치를 만들 수 있어 시스템이 compute-bound가 되고 vLLM의 우위가 덜 두드러진다고 인정한다(6.2절). OPT-13B Alpaca 기본 샘플링에서는 Orca(Oracle) 대비 1.3배다(6.3절).",
+            "block size는 양쪽으로 비용이 있다. 너무 작으면 GPU 병렬성을 못 살리고, 너무 크면 내부 단편화가 늘고 공유 확률이 준다. Alpaca에서는 시퀀스가 블록보다 짧아져 큰 블록에서 성능이 크게 떨어진다(7.2절, Fig. 18b). swap은 작은 블록에서 PCIe 소량 전송이 많아져 과도한 오버헤드를 낸다(7.3절, Fig. 19).",
+            "Orca는 공개되지 않아 저자가 직접 재구현했고 KV 주소 할당을 buddy allocation으로 가정했다. Orca(Oracle)는 실제로 불가능한 상한이라고 저자 스스로 밝힌다(6.1절 Baseline 2). swap 방식에서는 선점이 생기면 선점된 시퀀스가 모두 끝날 때까지 새 요청을 받지 않는다(4.5절)."
+          ],
+          "by_claude": [
+            "처리량과 메모리 비교의 baseline이 모두 실제 Orca가 아니라 저자 재구현이고, 그 메모리 동작은 buddy allocator라는 저자 가정에서 나온다. 처리량 곡선(Fig. 12, 14, 16, 17)뿐 아니라 '기존 시스템 KV 활용 20.4-38.2%'(Fig. 2)도 재구현 Orca 세 변형에서 측정한 값이다. chatbot 실험(6.5절)에서 Orca 세 변형이 비슷하게 나온 이유도 저자는 'buddy allocation 때문에 출력 예측과 무관하게 1024토큰을 예약한다'고 설명한다. 이는 측정된 Orca의 성질이 아니라 가정의 결과다. 따라서 Orca 대비 배수와 낭비 비율은 '이 가정 아래의 Orca 계열 할당 정책 대비'로 읽는 것이 공정하다.",
+            "지표는 평균 normalized latency(요청별 end-to-end 지연을 출력 길이로 나눈 값의 평균) 하나에 기대고, 처리량 배수는 표 없이 곡선과 본문 문장으로만 제시된다. 본문 전체에서 'p99', 'percentile', 'first token'과 tail latency 관련 문장을 찾지 못했으므로 tail latency와 첫 토큰 지연은 보고되지 않았다. FCFS와 최신 요청부터 선점하는 정책이 개별 요청의 지연 분포에 주는 영향은 이 논문만으로는 판단할 수 없다.",
+            "커널 오버헤드 측정 범위가 좁다. Fig. 18a는 context 길이 64/128/256, batch 8과 32에서만 FT 커널과 비교한다. 반면 end-to-end 실험에서 ShareGPT의 평균 출력은 337.99토큰이고, chatbot 실험의 프롬프트는 대부분 1024토큰이다(6.5절). 긴 context에서도 20-26% 수치가 유지되는지는 원문에 근거가 없다.",
+            "일반화 범위가 제한된다. 모든 실험이 Google Cloud A2 인스턴스의 A100에서 이루어졌고, 모델은 OPT-13B/66B/175B와 LLaMA-13B뿐이다. LLaMA-13B 실험의 GPU 구성은 모델명과 짝지어 적혀 있지 않다. 다만 6.1절이 LLaMA를 포함한 모델 목록 뒤에 서버 구성을 Table 1로 넘기고 Table 1이 모델 크기 기준이므로, 13B 열(A100 1장, 40GB)이 적용된다고 읽을 여지가 있다. 또 Fig. 12f가 보여주듯 이득은 메모리가 병목일 때 생긴다. 따라서 하드웨어나 모델 구성이 바뀌어 KV 대비 연산 비중이 달라지면 배수도 달라질 수 있다. 이는 저자 증거에서 나오는 조건이지 측정된 사실은 아니다.",
+            "재계산 vs swap 결론의 표현이 모호하다. 7.3절은 'recomputation overhead is never higher than 20% of swapping's latency'라고 쓰면서, 동시에 블록이 클 때는 swap이 더 효율적이라고 한다. 그래서 무엇의 20%인지 문장만으로는 확정하기 어렵다. 결론으로 쓸 수 있는 것은 block size 16-64에서 두 방식의 end-to-end 성능이 비슷하다는 Fig. 19b의 관찰 정도다. 현재 V1 코드는 선점 시 블록을 해제하고 num_computed_tokens를 0으로 돌리는 재계산 쪽을 쓴다."
+          ]
+        },
+        "reproducibility": {
+          "code": "공개. github.com/vllm-project/vllm (2026-11-30 GitHub API 기준 stars 97,840, 최신 release v0.34.0, 2026-11-16 게시, 마지막 push 2026-11-29). README가 PagedAttention을 KV 메모리 관리 기능으로 소개하고 논문 BibTeX를 싣는다. 다만 현재 main은 논문 구현과 다르다. vllm/engine/llm_engine.py는 V1 엔진 alias이고, 논문 시점 커널 파일 csrc/attention/attention_kernels.cu는 main에서 404이며(v0.2.0 태그에서는 200으로 존재 확인), docs/design/paged_attention.md 첫머리가 '역사적 문서이며 현재 코드를 설명하지 않는다'고 경고한다. block pool과 블록별 ref_cnt(vllm/v1/core/block_pool.py), block table 구조는 유지되고 attention은 FlashAttention, Triton 등 backend가 처리한다. 선점은 블록 해제 후 num_computed_tokens를 0으로 되돌리는 재계산 방식이다(vllm/v1/core/sched/scheduler.py의 _preempt_request).",
+          "weights": "해당 없음. vLLM은 서빙 시스템이고 자체 모델 가중치를 내지 않는다. 실험 모델 OPT-13B/66B/175B와 LLaMA-13B는 외부 공개 모델이며, 이들 모델 카드와 라이선스는 이번에 확인하지 않았다.",
+          "data": "ShareGPT, Alpaca(입출력 길이 분포만 사용해 Poisson 도착으로 요청 합성), WMT16 영어->독일어(shared prefix 실험)는 모두 외부 공개 데이터다. 현재 저장소의 benchmarks/benchmark_serving.py와 benchmark_throughput.py는 실행하면 DEPRECATED 안내를 출력하고 종료하는 stub이며, 'vllm bench serve'와 'vllm bench throughput' CLI로 옮겨졌다고 안내한다(2026-11-30 main 확인). benchmarks/README.md는 ShareGPT 등 데이터셋 로딩을 지원한다고 적는다. 그러나 논문 그림을 만든 정확한 trace, 재구현 Orca 세 변형, FasterTransformer에 붙인 dynamic batching 스케줄러가 어디에 공개되어 있는지는 논문에 적혀 있지 않다(6.1절 정독과 'github', 'artifact', 'reproduc' 문자열 검색으로 확인. github는 1쪽 저장소 링크 외에는 참고문헌에서만 나온다). 저장소 전체에서 이들을 찾지는 않았다. 데이터셋별 라이선스는 확인하지 않았다.",
+          "license": "Apache-2.0 (저장소 LICENSE 파일 첫 줄 'Apache License Version 2.0, January 2004' 확인, GitHub API spdx_id도 Apache-2.0)",
+          "note": "실행 환경 제약이 크다. 공식 설치 문서 docs/getting_started/installation/gpu.md는 'OS: Linux'이고 'vLLM does not support Windows natively'라고 명시하며 WSL 또는 커뮤니티 포크(SystemPanic/vllm-windows)를 안내한다. 논문 실험은 Google Cloud A2의 A100(40GB 1장, 4장, A100-80GB 8장)에서만 했고 OPT-175B는 비용 때문에 15분 trace다. 반복 횟수나 오차 막대는 원문에서 확인되지 않음(Part A의 'variance', 'std', 'seed', 'repeat' 검색). 처리량 배수는 표가 아니라 곡선과 본문 문장으로만 제시되어 정확한 재계산이 어렵다. 현재 코드의 기본값은 논문과 다르다: DEFAULT_BLOCK_SIZE 64(논문 16), enable_prefix_caching True, 해시 sha256(vllm/config/cache.py)."
+        },
+        "my_learning_points": [
+          "[유추, 직접 적용 아님] shared prefix 실험(6.4절, Fig. 16, LLaMA-13B)에서 공유 prefix가 80토큰일 때 Orca(Oracle) 대비 1.67배, 341토큰일 때 3.58배였다. 공유되는 앞부분이 길고 정확히 같을수록 재사용 이득이 크다는 뜻이다. LMCache 초록(arXiv 2510.09665v2)도 context truncation이 prefix cache 적중률을 절반으로 떨어뜨릴 수 있다고 적는다. 이를 내 Claude Code 파이프라인에 옮기면 이렇다. SKILL.md와 subagent 프롬프트에서 바뀌지 않는 규칙(허용 문자, 카드 스키마, 검증 규칙)은 맨 앞에 같은 문자열로 고정하고, 논문 ID, 날짜, 주차 같은 가변 값과 논문 본문은 뒤로 보낸다. 앞부분에 실행 시각이나 run ID를 끼워 넣지 않는다. 단 이것은 vLLM 메커니즘을 쓰는 것이 아니다. 실제 비용 절감은 API 제공자의 prompt caching 정책과 Claude Code가 그것을 어떻게 적용하는지에 달려 있고, 이번에 검증하지 않았다. 효과는 같은 작업을 바꾸기 전후로 토큰 사용량을 비교해 직접 확인해야 한다.",
+          "적대적 검증 subagent의 체크리스트에 '헤드라인 배수 분해' 항목을 넣는다. 이 논문은 초록에 2-4배라고 쓴다. 그러나 본문 수치는 설정마다 Orca(Oracle) 대비 1.3배(OPT-13B Alpaca 기본 샘플링, 6.3절)부터 FasterTransformer 대비 최대 22배(6.2절)까지 퍼져 있다. 저자가 이득이 덜 두드러진다고 인정한 OPT-175B Alpaca(Fig. 12f)에는 배수조차 제시되지 않는다. 비교 대상 Orca도 공개되지 않아 저자가 buddy allocator를 가정해 재구현한 것이다(6.1절). 우리 W49 tier1 카드도 '2~4배'를 그대로 옮겼다가 imprecise 판정을 받았다. 검증 프롬프트에 다음 세 칸을 필수 출력으로 요구하면 같은 실수를 다른 논문 카드에서도 잡을 수 있다. (1) baseline이 원본인지 재구현인지, oracle 상한인지 (2) 수치가 제시된 가장 작은 이득과 가장 큰 이득(각각 위치 포함), 그리고 수치 없이 서술만 있는 불리한 설정 (3) 이득이 줄어든 설정과 저자 설명(예: OPT-175B Alpaca는 compute-bound). 추가 GPU가 필요 없는 프롬프트 수정이라 비용이 거의 들지 않는다.",
+          "로컬 모델 서빙을 시도하기 전에 논문 3절의 KV 크기 계산부터 한다. 논문 공식은 토큰당 KV = 2(K와 V) x hidden size x layer 수 x 바이트 수다. OPT-13B는 2 x 5120 x 40 x 2바이트 = 토큰당 약 800KB이고, 2048토큰 요청 하나에 최대 1.6GB다. 단 이 공식은 OPT처럼 모든 attention head가 K, V를 따로 갖는 MHA 모델 기준이다. GQA나 MQA를 쓰는 모델은 hidden size 자리에 (KV head 수 x head 차원)을 넣어야 하고 값이 훨씬 작아진다. 이 부분은 논문 밖의 일반 지식이므로 쓰려는 모델의 config에서 직접 확인한다. 13B FP16 파라미터만 26GB(Table 1)라서 24GB 이하 GPU에는 FP16 가중치도 다 들어가지 않는다. 그러니 'VRAM - 가중치 크기 = KV 예산', 'KV 예산 / 토큰당 KV = 동시 처리 가능 토큰 수'를 먼저 계산하고, 그 결과로 모델 크기와 양자화 여부를 고른다. 실행 도구는 Windows 조건을 따른다. vLLM은 공식 문서상 Linux 전용이라 WSL2(또는 커뮤니티 포크)와 compute capability 7.5 이상의 CUDA GPU가 필요하다. Windows 네이티브로는 PowerShell 설치를 제공하는 llama.cpp나 Ollama가 현실적이다(설치 방식만 확인했고 성능 비교는 하지 않았다). GPU 사양을 모르면 이 계산부터 해야 한다. 로컬 모델이 Claude Code를 대체하거나 Claude Code에서 직접 쓰인다고 가정하지 않는다(검증하지 않음)."
+        ],
+        "related_work": {
+          "prior": [
+            {
+              "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
+              "id": "OSDI 2022 (논문 참고문헌 [60])",
+              "relation": "iteration-level scheduling을 제안한 직전 SOTA. 저자는 vLLM과 상호보완 관계라고 보며(9절), 공개되지 않아 buddy allocator 가정으로 Oracle/Pow2/Max 세 변형을 재구현해 주 baseline으로 썼다."
+            },
+            {
+              "title": "FasterTransformer",
+              "id": "NVIDIA GitHub, 2023 (참고문헌 [31])",
+              "relation": "PagedAttention 커널의 출발점(FT attention 커널 개조, 5.1절)이자 baseline 1. 커널 microbenchmark에서 PagedAttention이 이보다 20-26% 느리다(7.1절)."
+            },
+            {
+              "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+              "id": "arXiv 1909.08053",
+              "relation": "vLLM 분산 실행이 따르는 tensor model parallelism 방식(4.6절, 참고문헌 [47]). 같은 블록 ID를 쓰되 각 worker가 자기 head 몫만 저장한다."
+            },
+            {
+              "title": "FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU",
+              "id": "arXiv 2303.06865",
+              "relation": "LLM 추론에서 가중치와 token state를 swap하지만 온라인 서빙을 목표로 하지 않는다고 9절에서 구분한다(참고문헌 [46], 공저자 일부 겹침)."
+            },
+            {
+              "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+              "id": "arXiv 2205.14135",
+              "relation": "tiling으로 attention의 peak memory와 I/O를 줄이는 기법으로 9절에서 대비된다. 현재 vLLM V1은 FlashAttention 계열 backend가 block table을 읽어 paged attention을 수행한다."
+            }
+          ],
+          "followup": [
+            {
+              "title": "vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention",
+              "id": "arXiv 2405.04437",
+              "relation": "PagedAttention이 KV의 가상 주소 배치를 비연속으로 바꿔 프로그래밍과 성능 오버헤드를 낳는다고 비판하고, CUDA virtual memory API로 가상 연속성을 유지하는 대안을 제시. v3 초록 기준 PagedAttention 기반 FlashAttention, FlashInfer 커널 대비 처리량 최대 1.23배(저자 주장)."
+            },
+            {
+              "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+              "id": "arXiv 2312.07104",
+              "relation": "RadixAttention으로 요청 간 KV를 radix tree에 캐시해 자동 재사용. 논문의 사전 정의 shared prefix를 자동 prefix 재사용으로 확장한 방향. v2 초록 기준 최대 6.4배 처리량(저자 주장)."
+            },
+            {
+              "title": "LMCache: An Efficient KV Cache Layer for Enterprise-Scale LLM Inference",
+              "id": "arXiv 2510.09665",
+              "relation": "vLLM, SGLang의 KV 캐시를 엔진 밖으로 오프로드하고 공유하는 계층(현재 v2). 현재 vllm/config/cache.py의 KVOffloadingBackend 선택지에 'lmcache'가 있음. 초록 기준 최대 15배 처리량(저자 주장). 우리 W25 카드 대상."
+            }
+          ]
+        },
+        "claude_note": "진짜 새로운 점은 OS의 가상 메모리, 페이징, copy-on-write를 LLM 서빙의 KV 캐시에 옮긴 설계 자체다. 고정 크기 블록과 block table로 요청당 낭비를 마지막 블록 하나 안으로 묶고, 블록별 reference count로 parallel sampling, beam search, 사전 정의 shared prefix를 한 틀(fork, append, free)로 처리한다. all-or-nothing 선점과 재계산 복구처럼 LLM 의미를 이용한 변형도 들어 있다. 이 설계는 현재 vLLM V1에도 block pool과 ref_cnt 형태로 남아 있다. 다만 논문의 자체 커널은 사라졌고 attention은 FlashAttention, Triton backend가 맡는다. block size 기본 상수는 16에서 64로 바뀌었다(vllm/config/cache.py의 DEFAULT_BLOCK_SIZE). 사용자가 block size를 지정하지 않으면 선택된 attention backend의 선호 크기에 따라 다른 값이 쓰일 수 있다(vllm/platforms/interface.py). prefix 공유도 해시 기반 자동 캐시가 기본이 되었다.\n\n증거의 강도는 중간이다. 메모리 낭비 측정과 공유 메모리 절감은 메커니즘과 잘 맞는다. 낭비 측정에서는 실제 token state 비율이 기존 20.4-38.2%, vLLM 96.3%였다(Fig. 2, 6.2절 실험 평균). 공유 절감은 OPT-13B beam search 기준 Alpaca 37.6-55.2%, ShareGPT 44.3-66.3%였다. 그러나 Fig. 2의 기존 시스템 막대와 처리량 비교의 주 baseline은 모두 실제 Orca가 아니다. 공개되지 않은 Orca를 저자가 buddy allocator를 가정해 재구현한 세 변형이다. chatbot 실험에서 Orca 세 변형이 비슷하게 나온 이유도 저자는 이 가정으로 설명한다. 하드웨어는 A100, 모델은 OPT와 LLaMA-13B뿐이다. 지표는 평균 normalized latency이고, tail latency와 첫 토큰 지연은 보고되지 않는다('p99', 'percentile', 'first token' 검색 결과 없음). 반복 횟수도 원문에서 확인되지 않는다. 커널 오버헤드 20-26%는 context 길이 64-256에서만 측정했다.\n\n헤드라인 2-4배는 메모리가 병목인 조건에 달려 있다. 기본 샘플링 OPT-13B Alpaca에서는 Orca(Oracle) 대비 1.3배다. compute-bound가 된 OPT-175B Alpaca(Fig. 12f)는 우위가 덜 두드러진다고만 적혀 있어 배수가 제시되지 않으며, 1.3배보다 작을 수도 있다. 인용할 때는 조건을 붙이는 것이 정확하다: '저자 재구현 Orca와 FasterTransformer 대비, 같은 지연에서 버티는 request rate 기준 2-4배(본문 수치는 Orca(Oracle) 대비 1.3배부터 FT 대비 최대 22배까지, OPT-175B Alpaca는 배수 미제시)'. 자동 prefix caching은 이 논문의 기능이 아니라 이후 저장소에 들어간 기능으로 구분해야 한다.",
+        "analyzed_at": "2026-11-30"
+      }
+    }
+  }
+}
