@@ -1,0 +1,1432 @@
+{
+  "schema_version": 1,
+  "week_id": "2026-W52",
+  "date_range_ko": "2026-12-21 ~ 12-27",
+  "month_folder": "2026.12",
+  "collected_at": "2026-12-21T11:39:04+09:00",
+  "source": "huggingface daily_papers?sort=trending&limit=6",
+  "paper_count": 6,
+  "papers": [
+    {
+      "id": "2607.23687",
+      "title": "GNM Head: A Generative aNthropometric Model of the human head",
+      "title_ko": "GNM Head: 안구·치아·혀까지 담은 사람 머리의 생성형 인체측정 파라메트릭 모델",
+      "authors": [
+        "Stylianos Ploumpis",
+        "Jan Bednarik",
+        "Gaspard Zoss",
+        "Ruslan Guseinov",
+        "Luca Prasso",
+        "Prashanth Chandran",
+        "Oliver Boyne",
+        "Vasileios Choutas",
+        "Timo Bolkart",
+        "Daoye Wang",
+        "Menglei Chai",
+        "Di Qiu",
+        "Sebastian Winberg",
+        "Gilles Rainer",
+        "Lewis Bridgeman",
+        "Delio Vicini",
+        "Jérémy Riviere",
+        "Yannick Boetzel",
+        "Alexander Koumis",
+        "Jay Busch",
+        "Cynthia Herrera",
+        "Jacob Still",
+        "Scott Ysebert",
+        "Peter Lincoln",
+        "Sergio Orts Escolano",
+        "Christoph Rhemann",
+        "Erroll Wood",
+        "Thabo Beeler",
+        "Stefanos Zafeiriou"
+      ],
+      "published_at": "2026-07-25T20:00:00.000Z",
+      "rank": 1,
+      "raw": {
+        "summary": "Parametric models of the human head are essential tools traditionally used in computer vision and graphics for animation, rendering, and reconstruction. More recently, they serve as crucial conditioning signals within generative large vision models, allowing for tight spatial control of generated imagery. However, existing publicly available models are typically limited in anatomical scope, modeling only outer geometry while ignoring intra-oral and ocular structures, and frequently suffer from reduced geometric quality stemming from low-fidelity input datasets. In this report we introduce a new parametric model dubbed Generative aNthropometric Model (GNM), named as a homophone of the human genome. GNM encompasses the head, face, neck, eyeballs, teeth, and tongue, and it is built on an extensive database of high-resolution 3D scans combined with high-quality anatomy specific artist-made samples. This report details the data provenance, the model architecture including the specialized sub-models for the ocular and intra-oral structures, and shows its SotA performance on fitting target 3D face scans. To foster community innovation, the complete GNM framework is made publicly available.",
+        "ai_summary": "A new parametric human head model called GNM integrates high-resolution 3D scans with detailed ocular and intra-oral anatomy to improve geometric fidelity and generative conditioning.",
+        "ai_keywords": [
+          "parametric model",
+          "generative vision models",
+          "conditioning signals",
+          "intra-oral structures",
+          "ocular structures",
+          "3D scans",
+          "sub-models",
+          "3D face scans"
+        ],
+        "upvotes": 8,
+        "num_comments": 1,
+        "github_repo": "https://github.com/google/GNM",
+        "github_stars": 4090,
+        "project_page": null
+      },
+      "links": [
+        {
+          "rank": 1,
+          "label": "HF 토론·요약",
+          "url": "https://huggingface.co/papers/2607.23687"
+        },
+        {
+          "rank": 2,
+          "label": "arXiv 초록",
+          "url": "https://arxiv.org/abs/2607.23687"
+        },
+        {
+          "rank": 3,
+          "label": "PDF 원문",
+          "url": "https://arxiv.org/pdf/2607.23687"
+        },
+        {
+          "rank": 4,
+          "label": "코드(GitHub)",
+          "url": "https://github.com/google/GNM"
+        }
+      ],
+      "classify": {
+        "categories": [
+          "Vision"
+        ],
+        "primary_category": "Vision",
+        "topic_tags": [
+          "parametric-head-model",
+          "3d-face-model",
+          "face-scan-fitting",
+          "controllable-generation"
+        ],
+        "method_tags": [
+          "data-centric",
+          "architecture"
+        ],
+        "modality": [
+          "3d"
+        ],
+        "confidence": "medium"
+      },
+      "tier1": {
+        "one_liner": "머리·얼굴·목에 안구·치아·혀까지 포함하고 고해상도 3D 스캔으로 만든 공개 파라메트릭 머리 모델.",
+        "problem": "사람 머리의 파라메트릭 모델은 애니메이션·렌더링·복원에 쓰여 왔고, 최근에는 생성형 대형 비전 모델에서 생성 이미지의 공간 배치를 세밀하게 제어하는 조건 신호로도 쓰인다. 그러나 공개된 모델은 대개 바깥 형상만 다루고 입안과 눈 구조를 빼며, 입력 데이터셋의 품질이 낮아 형상 품질도 떨어지는 경우가 많다고 저자들은 지적한다.",
+        "approach": "GNM(Generative aNthropometric Model, 인간 게놈 genome과 발음이 같도록 지은 이름)은 머리·얼굴·목·안구·치아·혀를 포괄하는 파라메트릭 모델이다. 대규모 고해상도 3D 스캔 데이터베이스와 아티스트가 해부 부위별로 만든 고품질 샘플을 함께 써서 만든다. 눈과 입안 구조에는 전용 하위 모델(sub-model)을 두며, 보고서는 데이터 출처, 모델 구조, 3D 얼굴 스캔 맞춤(fitting) 성능을 다룬다.",
+        "contributions": [
+          "머리·얼굴·목에 안구·치아·혀까지 포함하고, 눈과 입안에 전용 하위 모델을 둔 파라메트릭 머리 모델",
+          "고해상도 3D 스캔 데이터베이스와 부위별 아티스트 제작 샘플을 결합한 데이터 구성과 그 출처 문서화",
+          "3D 얼굴 스캔 맞춤에서 최고 성능(SotA)을 보고(초록에는 수치와 비교 대상이 없고, arXiv 본문은 학습에서 뺀 고해상도 3D 스캔 1만 5천 개로 FLAME과 비교)",
+          "GNM Head의 코드와 모델 가중치 공개(Google GitHub 저장소, 상업 이용도 허용하는 Apache-2.0, 약 4.1천 스타. 가중치는 Hugging Face·Kaggle에서 내려받음)"
+        ],
+        "why_now": "7월 26일에 나온 Google 논문이 업보트 ▲8로 이번 주 순위에 들었다. 지난주 OTel(8월 논문, ▲0)처럼 몇 달 전 논문이 낮은 업보트로 오른 경우이고 업보트보다 GitHub 스타(약 4.1천)가 훨씬 많으며, 저장소는 12월 17일 RGB 이미지·단안 영상을 GNM Head 3D 메시로 바꾸는 GNM Prediction을 추가로 공개했다. 초록은 파라메트릭 머리 모델이 생성형 비전 모델의 공간 제어 신호로 쓰인다는 점을 동기로 들어, 생성 모델을 3D 형상으로 제어하는 데 쓸 공개 기반 모델로 읽을 수 있다.",
+        "difficulty": "중급",
+        "recommended_reader": "3D 얼굴·아바타·그래픽스와 생성형 비전 모델의 제어 신호에 관심 있는 학습자",
+        "field_tags": [
+          "3D얼굴모델",
+          "파라메트릭모델",
+          "아바타",
+          "그래픽스"
+        ],
+        "interest": {
+          "upvotes": 8,
+          "num_comments": 1,
+          "github_stars": 4090
+        }
+      },
+      "tier2": null,
+      "learning": {
+        "key_terms": [
+          {
+            "term": "Parametric Head Model",
+            "gloss": "형상·표정 같은 적은 수의 매개변수로 사람 머리의 3D 형상을 만들고 조절하는 모델"
+          },
+          {
+            "term": "Intra-oral / Ocular Structures",
+            "gloss": "치아·혀 같은 입안 구조와 안구 같은 눈 구조. 기존 공개 머리 모델은 대개 이 부분을 뺀다"
+          },
+          {
+            "term": "Scan Fitting",
+            "gloss": "모델의 매개변수를 조절해 실제 3D 스캔 형상에 최대한 가깝게 맞추는 것. 파라메트릭 모델의 표현력을 재는 기본 평가다"
+          }
+        ],
+        "recall_quiz": {
+          "question": "GNM이 기존 공개 머리 모델과 달리 포함하는 구조는 무엇이고, 그 구조는 어떻게 모델링하는가?",
+          "answer": "머리·얼굴·목에 더해 안구, 치아, 혀를 포함하며, 눈과 입안 구조에는 전용 하위 모델을 둔다."
+        },
+        "spaced_review": {
+          "flag": true,
+          "review_due": "2027-W01"
+        }
+      }
+    },
+    {
+      "id": "2612.22573",
+      "title": "360°-JEPA: Latent Prediction Is All You Need",
+      "title_ko": "360°-JEPA: 잠재 예측만으로 기존 비전 인코더를 360도 파노라마에 맞추다",
+      "authors": [
+        "Yao Zhang",
+        "Shijie Lian",
+        "Bin Yu",
+        "Haishan Liu",
+        "Changti Wu",
+        "Hang Phung",
+        "Zheng Hu",
+        "Kai Hu",
+        "Yichao Du",
+        "Zhirui Zhang",
+        "Zhaoyang Zeng",
+        "Yu Wu",
+        "Kai Chen"
+      ],
+      "published_at": "2026-12-13T19:00:00.000Z",
+      "rank": 2,
+      "raw": {
+        "summary": "Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid. Exploiting this exact ray correspondence, 360^circ-JEPA adapts unmodified visual encoders to unlabeled panoramas via a remarkably simple objective---predicting momentum-teacher representations along aligned physical rays, instantiated as either continuous embeddings or learned prototype distributions. One pass over 85k panoramas takes just 1.5 GPU-hours, leaves deployment inference cost unchanged, and more than doubles polar semantic retention while boosting depth accuracy by over 10 points on DINOv3-L. Disentangling target form from coordinate transport reveals that predicting already visible rays across rotated frames drives most of the gain by directly suppressing projection-induced feature drift. Without task priors or architectural customization, the same recipe improves rotated segmentation across 15 of 16 diverse pretrained backbones---and even upgrades task-distilled panoramic encoders---while scaling monotonically across six DINOv3 capacities from 21M to 6.7B parameters to reach 54.98 upright and 54.49 rotated mIoU, virtually closing the orientation gap. Finally, we introduce 360RepBench, evaluating frozen representations across 14 perception, geometric, and restoration tracks powered by our 30,000-pair PanoEnhance-10K dataset.",
+        "ai_summary": "A simple latent-prediction objective adapts frozen pretrained visual encoders to 360° panoramas, improving geometric and semantic performance without changing inference cost.",
+        "ai_keywords": [
+          "visual encoders",
+          "latent prediction",
+          "360° panoramic geometry",
+          "equirectangular grid",
+          "ray correspondence",
+          "360°-JEPA",
+          "momentum-teacher representations",
+          "continuous embeddings",
+          "learned prototype distributions",
+          "polar semantic retention",
+          "depth accuracy",
+          "DINOv3-L",
+          "projection-induced feature drift",
+          "rotated segmentation",
+          "pretrained backbones",
+          "task-distilled panoramic encoders",
+          "frozen representations",
+          "mIoU",
+          "orientation gap",
+          "360RepBench",
+          "PanoEnhance-10K"
+        ],
+        "upvotes": 279,
+        "num_comments": 2,
+        "github_repo": "https://github.com/DeepCybo-PhysAI/360-JEPA",
+        "github_stars": 1137,
+        "project_page": "https://deepcybo-physai.github.io/360-JEPA/"
+      },
+      "links": [
+        {
+          "rank": 1,
+          "label": "HF 토론·요약",
+          "url": "https://huggingface.co/papers/2612.22573"
+        },
+        {
+          "rank": 2,
+          "label": "arXiv 초록",
+          "url": "https://arxiv.org/abs/2612.22573"
+        },
+        {
+          "rank": 3,
+          "label": "PDF 원문",
+          "url": "https://arxiv.org/pdf/2612.22573"
+        },
+        {
+          "rank": 4,
+          "label": "코드(GitHub)",
+          "url": "https://github.com/DeepCybo-PhysAI/360-JEPA"
+        },
+        {
+          "rank": 5,
+          "label": "프로젝트 페이지",
+          "url": "https://deepcybo-physai.github.io/360-JEPA/"
+        }
+      ],
+      "classify": {
+        "categories": [
+          "Vision"
+        ],
+        "primary_category": "Vision",
+        "topic_tags": [
+          "jepa",
+          "panoramic-vision",
+          "self-supervised-learning",
+          "vision-backbone",
+          "semantic-segmentation"
+        ],
+        "method_tags": [
+          "finetuning",
+          "data-centric"
+        ],
+        "modality": [
+          "image"
+        ],
+        "confidence": "high"
+      },
+      "tier1": {
+        "one_liner": "회전한 파노라마에서 같은 물리 광선의 표현을 예측하게 해, 기존 비전 인코더를 라벨 없이 360도 영상에 맞춘다.",
+        "problem": "구면 파노라마를 2D 등장방형(equirectangular) 격자에 펼치면, 카메라가 회전할 때 같은 시선 방향이라도 비선형으로 찌그러져 보인다. 저자들은 이 투영 때문에 일반 사전학습 비전 인코더의 특징이 흔들린다고 보고, 구조를 바꾸지 않은 인코더가 잠재 예측만으로 360도 기하를 익힐 수 있는지를 묻는다.",
+        "approach": "구 위에서는 3D 카메라 회전이 표면을 가리지도 장면 깊이에 의존하지도 않아, 각 시선 방향(광선)이 회전 전후에 정확히 대응한다. 360°-JEPA는 학생 인코더에만 임의 축 0~90도 회전과 50% 블록 가림을 준 파노라마를 넣고, 회전하지 않은 전체 파노라마를 보는 모멘텀 교사(momentum teacher)의 표현을 같은 물리 광선 위치에서 뽑아 가린 패치와 보이는 패치 모두에서 예측하게 한다(W52 심층 분석 기준). 예측 대상은 연속 임베딩(-C, L1 손실)이나 학습된 프로토타입 분포(-P)이며, 배포 때는 예측기와 교사를 버려 추론 비용이 그대로다. 저자들은 회전된 프레임 사이에서 이미 보이는 광선을 예측하는 것이 투영으로 인한 특징 표류(feature drift)를 억제해 이득의 대부분을 낸다고 분석하는데, 회전 분할 기준으로 이 몫은 V-JEPA 2.1-L에서 크고(+13.65점 중 +13.06점) DINOv3-L에서는 약 +1.2점에 그치지만, DINOv3-L에서도 극 위도(60~90도) 특징 일치도는 코사인 0.73에서 0.87로 뚜렷이 오른다(-C, 3시드).",
+        "contributions": [
+          "광선 대응을 이용한 잠재 예측으로 구조 변경 없이 사전학습 비전 인코더를 파노라마에 적응시키는 방법. 파노라마 8.5만 장 1회 학습이 RTX PRO 6000 8장 기준 1.5 GPU시간(1장으로는 24.6분, 최대 10.09 GiB)이고 배포 시 추론 비용은 그대로라고 보고",
+          "DINOv3-L에서 극 부근 의미 보존을 두 배 넘게(단일 시드) 높이고 깊이 정확도를 10점 넘게(-C 변형 3시드 평균, -P는 9.08점) 올렸으며, 사전학습 백본 16개 중 15개에서 회전 상태 분할을 개선했다고 보고(단일 시드). 반면 일반 원근 영상 분할(ADE20K)은 적응 후 최대 4.47점 떨어졌다(같은 원근 영상의 NYUv2 깊이는 상승, W52 심층 분석 기준)",
+          "2,100만~67억 파라미터 DINOv3 6종에서 규모가 클수록 분할 성능이 올라, 67억 모델이 정방향 54.98, 회전 54.49 mIoU로 방향 차이를 거의 없앴다고 보고. 회전 평가는 학습과 같은 0~90도 범위이고, 깊이는 규모에 따라 단조롭게 오르지 않는다",
+          "고정 표현을 14개 트랙으로 평가하는 360RepBench와 3만 쌍 PanoEnhance-10K 데이터셋 제안. 코드(MIT)와 ViT-L/16 가중치 3종(DINOv3 License), PanoEnhance-10K(CC BY-SA 4.0)를 공개했고(가중치·데이터는 12월 18일), GitHub 약 1.1천 스타, 프로젝트 페이지가 있다"
+        ],
+        "why_now": "12월 14일에 나온 우한대·중관춘 아카데미·DeepCybo 등 여러 기관의 공동 논문(저장소는 DeepCybo-PhysAI)으로 이번 주 최다 업보트(▲279)를 받았다. jepa 태그는 W42~W43 RSI-Anything 이후 두 번째 논문이고, 깊이 정확도 개선을 함께 보고해 W48 Depth Pro 2 이후 다시 기하 인식을 다루는 비전 논문이 올랐다. 새 모델을 처음부터 학습하지 않고 이미 있는 비전 인코더를 짧은 자기지도 적응으로 새 기하에 맞춘다는 점에서, 적은 계산으로 기존 백본을 재활용하는 방식이다.",
+        "difficulty": "고급",
+        "recommended_reader": "자기지도 표현 학습, 파노라마·로보틱스 비전, DINO 계열 백본에 관심 있는 학습자",
+        "field_tags": [
+          "파노라마비전",
+          "자기지도학습",
+          "표현학습",
+          "JEPA"
+        ],
+        "interest": {
+          "upvotes": 279,
+          "num_comments": 2,
+          "github_stars": 1137
+        }
+      },
+      "tier2": {
+        "method_detail": "구조: 학생은 기존 사전학습 ViT-L/16(DINOv3-L 또는 V-JEPA 2.1-L)을 구조 변경 없이 그대로 쓴다. 코드상 인코더 전체 파라미터가 옵티마이저에 들어간다(LoRA나 층 동결 없음, HTML v2 본문 검색에서도 LoRA 언급 0건). AdamW, 인코더 LR 2e-5 상수, 예측기·프로토타입 헤드 LR 1e-4, weight decay 0.04, grad clip 1, 워밍업 없음. 교사는 학생의 EMA 복사본(모멘텀 0.996 상수)이다. 예측기는 V-JEPA 2.1 예측기 구조(12층, 폭 384, 12헤드)이고, DINOv3 학생에도 V-JEPA 2.1-L 예측기 가중치로 초기화한다(크기가 맞지 않는 출력 투영만 새로 초기화). 배포 때는 예측기와 교사를 버리고 학생 인코더만 쓰므로 추론 연산량은 원래 ViT-L과 같다(335.81 GFLOPs).\n\n회전과 재표본화: 회전축은 구 위 균일, 각도는 0~90도 균일이다(코드: 정규분포 벡터를 정규화한 축 x uniform(0, pi/2) 회전벡터). 즉 yaw만이 아닌 3D 전체 축이다. 전체 SO(3) Haar 학습 샘플링 결과는 본문 5.4절(그림 5c)과 부록 표 77에 있다. 그러나 공개 train.py와 config에는 이를 고르는 옵션이 없다. 코드에서 Haar 회전은 repbench/spherical.py의 Track 12 평가용 Rotation.random(16)에만 보인다. 학생 영상은 256x512 출력 픽셀 광선 u마다 원본에서 Ru 방향을 grid_sample 쌍선형 보간으로 뽑아 만든다. 경도 이음매는 1열 circular padding으로 이어 붙이고, 극(위도 끝)은 border clamp다. 16x32 패치 중 사분면마다 8x8 블록 하나를 가려(가림 50%) 보이는 256개만 학생에 넣는다.\n\n광선 정합: 교사는 회전하지 않은 전체 파노라마를 384x768(24x48 토큰)로 본다. 학생 패치 중심 방향 u에 대응하는 교사 방향은 R_T^-1 R_S u(기본 R_T=I, R_S=R)다. LayerNorm한 교사 토큰 격자를 같은 warp 함수(grid_sample, 이음매 순환 보간)로 그 방향에서 샘플한 뒤 다시 LayerNorm해 목표로 쓴다. 정수 인덱스가 아닌 연속 방향이라 학생과 교사 해상도가 달라도 된다. 극 근처 패치는 구면에서 길쭉한 쐐기라 손실을 cos(위도)로 가중해 비중을 줄인다. 극에 대한 별도 처리는 이 가중과 border clamp 외에는 코드에서 보이지 않는다. 부록의 교사 180도 경도 이동(이음매 무작위화, upright +0.94)은 공개 train.py에 구현되어 있지 않다.\n\n손실: L = D(가린 패치) + 0.5 x D(보이는 패치)이고, D는 cos(위도) 가중 평균이다(가린 쪽과 보이는 쪽 정규화는 따로 한다). -C는 예측과 교사 특징의 L1(차원 평균)이다. -P는 예측과 교사 특징을 프로토타입 헤드(MLP 1024->2048->8192)에 통과시키고, 교사 헤드는 학생 헤드의 EMA다. 교사 logits를 광선 정합 보간한 뒤 center(모멘텀 0.95)를 빼고 온도 0.04로 softmax하며, 학생 온도 0.1로 cross-entropy를 건다. 붕괴 방지는 DINO/iBOT식 centering과 sharpening뿐이고 CLS 손실은 없다.\n\n'이미 보이는 광선 예측'의 뜻: 학생이 RGB를 본 위치도 감독한다. 교사는 전체 구를 보므로 전역 맥락이 담겨 있다. 교차 프레임이면 같은 광선이 학생 쪽에서 다르게 찌그러져 있으므로, 목표를 맞추려면 투영 왜곡에 흔들리지 않는 특징을 내야 한다. 분해 실험은 두 가지다. DINOv3-L에서는 목표 형태(C 대 P) x 좌표 이송(같은 프레임 대 교차 프레임) 2x2를 했다(표 3). V-JEPA 2.1-L에서는 가린 목표와 보이는 목표의 프레임을 각각 바꾸는 2x2를 했다(표 5). 여기서 '같은 프레임'은 교사도 학생과 같은 회전을 받는 공유 회전이다(train.py에서 target_frame이 same이면 교사 입력을 같은 회전 행렬로 warp하며, README도 같은 설명).\n\nV-JEPA 2.1-L에서는 공유 회전(33.04) 대비 보이는 목표만 교차시켜도 회전 mIoU가 +13.06 +- 0.80 오른다. 이는 전체 +13.65 +- 1.07의 대부분이다(3시드). 다만 깊이 delta1은 둘 다 교차(74.40)가 보이는 목표만 교차(76.06)보다 낮고, 깊이 짝 이득은 +2.74 +- 2.86으로 잡음 수준이다.\n\nDINOv3-L에서는 같은 프레임 -> 교차 프레임 회전 mIoU 이득이 P +1.21 +- 1.02, C +1.19 +- 0.52로 작다. 그러나 같은 DINOv3-L에서도 특징 수준에서는 차이가 뚜렷하다. 60~90도 위도 토큰 코사인이 C는 0.729 +- 0.014 -> 0.872 +- 0.011, P는 0.690 +- 0.012 -> 0.828 +- 0.002로 오른다(표 59, 3시드). 단일 시드 구면 진단에서도 극 mIoU(P 39.97 -> 46.78, C 35.42 -> 45.36)와 광선 매칭 중앙 오차(P 41.55도 -> 29.76도, C 43.75도 -> 26.99도)가 좋아진다(표 2).\n\n가림 0%(전부 보임)에서도 교차 프레임이 회전 mIoU를 39.24 +- 2.44에서 48.82 +- 0.63으로 올린다(표 58). 그러나 이 같은 프레임 값은 미적응 DINOv3-L(46.08)보다 낮다. 따라서 이 차이에는 '같은 프레임 학습이 초기값을 훼손하는 것을 교차 프레임이 막는' 효과가 섞여 있다. DINOv3 S/S+/B에서 교차 대 같은 프레임 차이가 +19.62~+23.99로 큰 것도, 같은 프레임 적응이 초기값 아래로 떨어지기 때문이라고 저자가 밝힌다(부록 H.1, 예: B 38.85 -> 20.35). L 이상에서는 차이가 +0.91 +- 0.44(300M), +1.52 +- 0.19(840M), +2.98 +- 0.36(6.7B)이며, 18개 시드-규모 쌍 모두 양수다(표 62).",
+        "experiment_setup": [
+          "적응 데이터와 스케줄(5.1절, train.py): 85k 목록 = Holo360D 35,437 + SUN360 24,632 + Structured3D 18,000 + Matterport3D 6,931장(SHA-256 중복 제거, 평가 건물 제외). 1 pass = 2,656 업데이트 x 전역 배치 32 = 84,992장 노출. 업데이트당 4장짜리 마이크로배치 8개를 누적한다. 주 비교는 시드 42/43/44 세 번이고, 나머지 다수 표는 단일 시드다",
+          "계산 비용(5.2절, 부록 C.2 표 24·25): 초록의 1.5 GPU시간은 8x RTX PRO 6000에서 DINOv3-L -C 1.51 GPU시간이다. 4x A100에서는 -C 1.22, -P 1.31 GPU시간(최대 8.34~9.06 GiB), V-JEPA 2.1-L -C 1.74 GPU시간이다. RTX PRO 6000 1장에서는 0.411 GPU시간(24.6분, 최대 10.09 GiB)이다. 비교 대상인 의사라벨 증류 MTPano-85k 재현은 의사라벨 생성을 포함한 첫 사용에 184.15 GPU시간(최대 76.46 GiB)이 들었다",
+          "동결 probe 프로토콜(부록 A 표 13, evaluate.py): Stanford2D3D 학습 1,000 / 검증 40 / Area 5 테스트 373장. 마지막 층 16x32 토큰에 1x1 선형 헤드를 8 epoch(AdamW 1e-3, wd 0.01) 학습한다. 깊이는 L1로 학습한 1x1 conv 선형 헤드이고 delta1, RMSE, AbsRel을 보고한다(DPT 같은 디코더 아님). 분할 헤드는 코드상 정방향 학습 영상(augment=False)으로만 학습한다. 테스트에서는 정방향과 90도 이내 회전 30개(10개씩 3묶음, 묶음별 mIoU 평균)를 평가한다. 테스트 회전은 third_party/equissl의 sample_so3_rotation_bounded(90)로 뽑는다. 균일 축 x 0~90도 균일 각도라 train.py의 학습 회전 샘플러와 같은 분포다. 따라서 '회전 mIoU'는 학습 회전 범위 안의 성능이다. 범위 밖인 180도 뒤집힘에서는 기본 레시피 DINOv3-L이 36.19로 떨어진다(표 77, 단일 실행)",
+          "극 의미 보존(Track 11, 부록 A): Track 1 분할 헤드를 그대로 쓰고, 수평 두 축 기준으로 +-90도 pitch/roll을 준다. 그 뒤 위도 30도 이내에서 60도 초과로 옮겨진 광선만 모아 혼동행렬을 쌓아 mIoU를 낸다. 즉 적도 근처 내용이 극으로 밀려 찌그러졌을 때의 분할 정확도다. DINOv3-L 결과는 단일 시드다",
+          "비교 기준선(표 2·4·40·41): EquiSSL(정이십면체 게이지 등변 SSL, Structured3D 19,267장으로 100 epoch 재현), MAE식 RGB 복원, 같은 프레임 iBOT, iBOT+MAE, Vanilla JEPA, 정방향 같은 프레임 JEPA, 공유 회전 JEPA(학생과 교사를 같이 회전 = 회전 증강 기준선)가 있다. 같은 프레임 DINOv3 증류([CLS] 손실과 가린 패치 목표 포함)와 MTPano-85k 의사라벨 증류 참조도 있다. 학습 과제 기하 비교(표 4, V-JEPA 2.1-B, 단일 실행)에는 보이는 큐브면을 따로 인코딩하는 Cross-projection(cube -> ERP)이 들어 있으며, 결과는 32.62/20.62/54.33으로 Dense cross-rotation 42.84/38.33/71.55보다 낮았다. 지도 학습 비교로 V-JEPA-B 전체 미세조정(부록 G)과 TaskPrompter-L 의사라벨 학습(부록 I.1)이 있다. 외부 체크포인트 비교(표 8·15 등)에는 6면 파노라마 인코더 PaGeR가 있으나, 이는 별도의 과제 특화 모델이다. 본문·부록 텍스트를 tangent(7건), cubemap(1건), cube(2건), augment로 검색했다. 기존 DINOv3-L·V-JEPA 2.1-L 자체를 테스트 때 접평면이나 큐브맵 입력으로 돌리는 추론 기준선과, 회전 증강으로 probe를 학습하는 기준선은 찾지 못했다",
+          "16개 백본(5.4.1절 표 10, 부록 G.2): V-JEPA 2.1-B/L, DINOv3-B/L, DINOv2-B/L, MAE-B/L, DINO-B, iBOT-B, I-JEPA-H/14, Depth Anything 3 Base와 Large 1.1, ResNeXt-101, VGGT-Omega 416, SAM 3.1. 같은 1 pass -C 레시피를 각 백본의 기본 위치 인터페이스로 적용한 단일 시드 결과다",
+          "규모 실험(5.5절 표 12, 부록 H): DINOv3 S 21M, S+ 29M, B 86M, L 300M, H+ 840M, 7B 6.7B에 같은 레시피(85k, 2,656 업데이트, 예측기 폭 384)를 적용했다. 교차 대 같은 프레임 차이만 3시드다(표 62, 7B 교차 회전 mIoU 3시드 값 54.49/54.45/54.46은 본문에 있음). 표의 나머지 절대값은 단일 값으로 보고된다. 5개 작은 모델로 포화 멱법칙을 맞춰 6.7B를 외삽한다. 미적응 회전 mIoU R0는 짝 이득에서 역산한 값이라고 부록 H가 밝힌다",
+          "360RepBench(부록 A): 14개 트랙이고 모든 인코더는 동결이다. 장면 인식 1~4는 분할, 깊이, 법선, 방 분류다. 복원 5~7은 PanoEnhance-10K 비 제거, 안개 제거, 잡음 제거다. 여기에는 블록 6/12/18/24 특징만 쓰는 좌표 디코더를 쓴다(RGB skip 없음). 경도 주기 인스턴스 8~9는 이음매를 감싸는 ViTDet Mask R-CNN 40 epoch이고, Track 10 OmniEgoPose V5 자세는 ridge 회귀다. 구면 진단 11~14는 극 보존, 16개 Haar 회전 하의 파라미터 없는 최근접 코사인 광선 매칭, 90도 시야 방위 복원, 90도 기울인 교차 카메라 방 검색이다. 표 8은 39개 체크포인트 비교다",
+          "교차 데이터셋과 원근 이미지(표 11·42·43·75): Structured3D 1,697장, Matterport3D 1,850장(적응 목록과 건물 분리), SynPASS 690장, DensePASS 100장(SynPASS 헤드 zero-shot), Deep360 600장(합성 주행 파노라마, 최대 1,000m 깊이). 일반 원근 영상은 ADE20K 분할(20,210/2,000)과 NYUv2 깊이(795/654)에서 8 epoch 헤드로 평가한다",
+          "분산과 반복: 주요 2x2 요인 실험(표 3·5), 마스크 비율(표 58), 특징 일치도(표 59)는 3시드 평균 +- 표본 SD다. HTML v2에서 'bootstrap', 'interval'과 대괄호 구간 형식으로 검색해 찾은 구간은 5건이다. 방 단위 부트스트랩 2건(x축 기울기 물체 클래스 +26.55, 95% [24.26, 28.54]; 교사 이음매 이동 +0.94, [0.51, 1.43]), 반구 마스크 대체 실험 1건(upright +0.58, [-0.02, 1.32], 구간 종류 명시 없음), 건물 구간 2건(방향 고정 시 Structured3D -2.81 [-3.15, -2.45], Matterport3D +0.08 [-0.26, 0.56])이다. 16개 백본 표, 과제 기하 표 4, 스케일 표 대부분의 절대값, 구면 진단 트랙 11~14는 단일 실행이다",
+          "공개 상태(저장소, HF): 학습(train.py), 평가(evaluate.py, repbench 14개 트랙 코드), 특징 추출(extract.py), 85k 목록(85k.tsv, 경로와 해시)이 공개되어 있다. 코드는 MIT다. 가중치 3종(-P DINOv3-L, -C DINOv3-L, -C MTPano-140k, 각 약 1.21GB fp32 .pth)은 HF Sofilyzia/360-JEPA에 있다. 모델 카드는 셋 다 DINOv3 License를 따른다고 적는다. MTPano 변형은 Apache 2.0으로 공개된 MTPano-140k 가중치도 쓴다고 명시한다. PanoEnhance-10K는 CC BY-SA 4.0, 약 31.8GB(ZIP 40개)다. 참조 환경은 Linux, Python 3.10, PyTorch 2.7.1, CUDA 12.8, BF16이다. README들에서 Windows 언급은 검색되지 않았다. 학습에는 NCCL 분산 초기화가 쓰인다. DINOv3 레시피에도 예측기 초기화에 V-JEPA 2.1-L 체크포인트와 vjepa2 저장소가 필요하다. README는 -P가 프로토타입 center를 동기화된 마이크로배치마다 갱신하므로, 원래 DINOv3-P 일정을 재현하려면 GPU 4장을 쓰라고 적는다. 자세 트랙 데이터는 포함되지 않고 코드만 있다. 분할·깊이 헤드 가중치는 HF 파일 목록에 없고, GitHub releases와 tags도 비어 있다(API 확인)",
+          "이 학습자가 해볼 수 있는 범위: extract.py는 CUDA가 없으면 CPU로 돌아가고, 2:1 비율 사진을 256x512로 줄여 [16, 32, 1024] 특징 텐서만 저장한다. 분할 결과나 깊이 지도가 바로 나오지는 않는다. 헤드를 직접 학습하려면 CUDA GPU와 Stanford2D3D가 필요하다(evaluate.py가 .cuda()를 고정 호출함). ViT-L 약 3억 파라미터 fp32 가중치가 1.2GB 정도라 CPU 추론은 메모리상 가능해 보이지만, 시간은 실측하지 않았다(추정). 현실적인 실습은 자기 360 사진 몇 장을 geometry.warp로 90도 기울인 뒤, 같은 광선끼리 특징 코사인 유사도를 비교하는 것이다. 비교 대상은 원본 DINOv3-L과 적응 가중치다. 표 7의 위도별 일치도를 라벨 없이 소규모로 재현하는 셈이다. 원본 DINOv3 가중치는 제공처 약관을 따라야 한다. 학습 재현은 GPU 1장 기준 최대 10.09 GiB(RTX PRO 6000 실측)로 보고되었다. 다만 Windows 네이티브에서는 코드가 쓰는 NCCL 백엔드 때문에 그대로 돌기 어렵다(코드 기준 추론, 미검증). 전이 아이디어는 세 가지다. 정확한 기하 대응을 공짜 자기지도 신호로 쓰기, 새 모델 대신 기존 백본을 1 pass만 짧게 적응하기, 방향 격차(정방향과 회전 점수 차)를 따로 재기다. 다만 Claude Code 카드 시스템에서 같은 입력의 다른 표현(예: 원문 vs 요약)이 같은 판정을 내는지 재는 것은 유비일 뿐이다. 이 논문의 기하 대응처럼 정답 대응이 정확히 보장되지는 않는다"
+        ],
+        "datasets": [
+          {
+            "name": "Pano85K 적응 목록 (Holo360D, SUN360, Structured3D, Matterport3D)",
+            "domain": "실내·실외 360 파노라마, 라벨 없이 사용",
+            "scale": "85,000장(35,437 + 24,632 + 18,000 + 6,931), 학습은 시드 42 순열의 앞 84,992장 1 pass"
+          },
+          {
+            "name": "Stanford2D3D",
+            "domain": "실내 파노라마 분할·깊이·법선·방 분류·인스턴스 (주 벤치마크)",
+            "scale": "학습 1,000 / 검증 40 / Area 5 테스트 373장, 인스턴스 10,733개(테스트)"
+          },
+          {
+            "name": "PanoEnhance-10K (본 논문 공개)",
+            "domain": "실외 거리 파노라마 복원(비, 안개, 카메라 잡음), Panoramax 원본 CC BY-SA 4.0",
+            "scale": "기준 영상 10,000장 x 합성 열화 3종 = 30,000쌍, 분할 8,000/1,000/1,000 시점, 3,140 촬영 시퀀스, 1024x512 PNG, 약 31.8GB"
+          },
+          {
+            "name": "Structured3D, Matterport3D (전이 평가)",
+            "domain": "실내 파노라마 분할·깊이",
+            "scale": "테스트 1,697장, 1,850장(적응 목록과 건물 분리)"
+          },
+          {
+            "name": "SynPASS, DensePASS, Deep360",
+            "domain": "실외 거리 분할(SynPASS 합성, DensePASS 실제 zero-shot), Deep360 합성 주행 깊이 최대 1,000m",
+            "scale": "690장, 100장, 학습 2,100 / 테스트 600장"
+          },
+          {
+            "name": "OmniEgoPose V5 indoor",
+            "domain": "1인칭 파노라마 사람 자세",
+            "scale": "64/16/24장, 테스트 관절 403개 (데이터는 저장소에 미포함, 코드만 포함)"
+          },
+          {
+            "name": "ADE20K, NYUv2",
+            "domain": "일반 원근 영상 분할, 깊이 (적응 후 유지 여부 점검, ADE20K는 하락)",
+            "scale": "20,210/2,000장, 795/654장"
+          }
+        ],
+        "limitations": {
+          "by_authors": [
+            "고정된 광학 중심을 도는 3D 회전이 주는 정확하고 가림 없는 광선 1대1 대응에 기대는 방법이다. 카메라 평행이동, 깊이에 따른 시차, 동적 장면이 있는 360 영상으로의 확장은 다음 과제로 남겼다 (7장 Limitations and Future Work).",
+            "stride-16 토큰 표현을 가벼운 예측기로 정렬할 뿐 픽셀 복원을 강제하지 않는다. 그래서 패치보다 작은 고주파 복원에는 여전히 픽셀 skip 연결이나 다중 스케일 디코더가 필요하다고 인정한다 (7장). 저자는 특징 전용 복원 트랙이 독립 잡음 제거기가 아니라 잠재 세부 보존 진단이라고 밝힌다(5.4절 표 9 서술). 실제로 표 9에서 특징 전용 잡음 제거 WS-PSNR은 DINOv3-L 21.21 -> -C 21.63 dB로 올랐지만, 열화된 입력 자체(29.62 dB)보다 낮다.",
+            "실내 위주 85k 말뭉치로 여러 pass를 이어 학습하면 실외 도메인 표류가 생겨 보수적인 업데이트 스케줄이 필요하다고 저자가 인정한다 (7장). 부록 J 표 80에서 LR 2e-5, EMA 0.996 상수로 10 pass를 돌리면 회전 mIoU가 32.52까지 무너진다. 이를 EMA 0.9999(52.95), 동결 교사(52.81), LR 2e-6(52.45) 같은 보수적 설정으로 막는다. (우리 관찰) 저자는 표 11을 'strong generalization'으로 서술하지만, 1 pass 결과에서도 DINOv3-L의 Deep360·DensePASS·SynPASS 실외 전이는 소폭 하락한다. V-JEPA 2.1-L에서는 이 세 실외 벤치마크가 모두 올랐다.",
+            "전체 SO(3) 불변성과 중력 정렬 깊이 사전 사이에 교환 관계가 있다고 밝힌다 (6장 Full SO(3) symmetry versus gravity priors, 7장). Haar 회전으로 학습하면 180도 뒤집힘 mIoU가 50.76으로 유지되지만(0~90도 학습은 36.19, yaw만은 21.90), 선형 깊이 delta1은 71.56%로 낮아진다(부록 표 74·77과 본문 서술). 그래서 기본 레시피는 중력 기준 0~90도 기울기를 쓰고, 배포 센서에 맞춰 회전 범위를 고르라고 권한다.",
+            "저장소 README는 코드는 MIT지만 가중치와 PanoEnhance-10K는 별도 조건이고, V-JEPA·DINOv3·데이터셋은 각자의 약관을 따른다고 명시한다. datasets/README.md는 자세 트랙(Track 10)의 OmniEgoPose V5 데이터를 'supplied by the evaluator'로 적는다. 즉 이 데이터는 저장소에 포함되지 않는다.",
+            "PanoEnhance-10K 데이터 카드는 몇 가지 주의사항을 적는다. 기준 영상에는 원래의 촬영 결함, 프라이버시 블러, 실제 날씨가 남아 있다. 촬영 시퀀스는 분할 간에 분리했지만 시점이 같은 도로를 공유할 수 있다. 안개 합성에 쓴 깊이는 Depth Anything V2 추정값이라 실측 라벨이 아니다."
+          ],
+          "by_claude": [
+            "회전 mIoU 이득을 해석하는 데 필요한 단순 기준선이 빠져 있다. HTML v2 전문을 tangent(7건), cubemap(1건), cube(2건), rotation augmentation 키워드로 검색했다. 대부분 관련 연구 서술이거나 학생·교사 공유 회전(R_T=R_S) JEPA였다. 예외는 학습 과제 기하 비교의 Cross-projection(cube -> ERP)이다(표 4, V-JEPA 2.1-B, 단일 실행, 회전 20.62로 Dense cross-rotation 38.33보다 낮음). 다만 이것은 사전학습 과제 비교이지 추론 기준선이 아니다. 외부 비교의 6면 파노라마 인코더 PaGeR도 별도의 과제 특화 모델이다. 동결 인코더 위의 probe를 회전 증강으로 학습하는 기준선과, 테스트 때 큐브맵·접평면 시점으로 기존 DINOv3-L을 돌리는 추론 기준선은 찾지 못했다. evaluate.py도 분할 헤드를 정방향 영상으로만 학습한다. 테스트 회전은 학습 회전과 같은 분포(균일 축, 0~90도 균일 각도)에서 뽑는다. 인코더 자체가 바뀌었다는 근거는 probe 학습과 무관한 지표에서 나온다. 파라미터 없는 광선 매칭(Track 12)과 표 7·59의 특징 코사인이 그렇다. 다만 회전 mIoU 이득 가운데 회전 증강 probe나 테스트 시점 재투영으로도 얻을 수 있는 몫이 얼마인지는 이 논문만으로 판단할 수 없다.",
+            "제목과 결론의 '교차 프레임 보이는 광선 예측이 주 동인'이라는 주장은 V-JEPA 2.1-L에서 강하다(공유 회전 대비 +13.65 중 보이는 목표 교차가 +13.06, 표 5). 주력 모델 DINOv3-L에서는 지표에 따라 강도가 다르다. 같은 프레임 대비 교차 프레임 회전 mIoU 이득은 P +1.21 +- 1.02, C +1.19 +- 0.52로 3시드 표준편차와 비슷한 크기다. 깊이 delta1 78.19 중 77.62는 같은 프레임 -C만으로 나온다(표 2·3). 단일 시드 표 40에서는 [CLS] 손실을 포함한 같은 프레임 DINOv3 증류가 회전 mIoU 50.90으로 360°-JEPA-L(49.82)보다 높았다(깊이는 73.96 대 77.87). 반면 다른 지표에서는 교차 프레임 효과가 뚜렷하다. 극 위도 특징 코사인(표 59, 3시드)은 C 0.729 -> 0.872, P 0.690 -> 0.828이고, 극 mIoU와 광선 매칭(표 2, 단일 시드)도 크게 좋아진다. 규모를 키우면 교차 대 같은 프레임 회전 mIoU 차이가 6.7B에서 +2.98 +- 0.36으로 커진다(표 62). 강한 백본에서는 '정렬된 잠재 예측 자체'와 '교차 프레임'의 기여를 지표별로 구분해 인용해야 한다.",
+            "구면 기준선 비교가 공정하다고 보기 어렵다. 유일한 구면 SSL 기준선 EquiSSL은 웹 규모 사전학습 없이 재현한 모델이다. 학습량도 85k가 아니라 Structured3D 19,267장으로 100 epoch였다(부록 G.8). 그래서 bottleneck 선형 probe 정방향 mIoU가 7.70에 그친다(표 2). 자체 50 epoch 구면 디코더로도 23.34다. 반면 순수 기하 지표인 광선 매칭 중앙 오차는 EquiSSL bottleneck이 7.97도, 다중 스케일 readout이 5.33도다. 이는 DINOv3-L -C(26.99도)나 V-JEPA 2.1-L -C(19.47도)보다 훨씬 좋다. 360°-JEPA-C를 6.7B로 키워도 9.39도(2 pass 7.79도)다. 즉 '등변 구조 없이도 충분하다'는 주장은 의미 분할 쪽에서만 성립한다. 정밀한 회전 등변성 자체에서는 전용 구조가 앞서거나 비슷하다.",
+            "저자는 부록 I.4에서 원근 전이와 부분 시야 평가를 묶어 'strong retention on bounded fields of view'라고 쓰지만, 표와 어긋나는 부분이 있다. 표 75에서 ADE20K 분할 mIoU는 49.77 -> -P 47.97, -C 45.30으로 떨어졌다. 같은 프레임 적응(47.04, 44.80)에서도 떨어지므로, 파노라마 적응 전반의 비용으로 보인다. NYUv2 delta1만 74.70 -> 77.52/75.60으로 올랐다. 표 2에서도 DINOv3-L -C는 PCK@.10이 77.42 -> 75.35로 내려갔다. 초록의 범용성 주장은 파노라마 실내 과제 중심으로 읽어야 한다.",
+            "통계 근거가 표마다 다르다. 2x2 요인 실험, 깊이·정방향·회전 mIoU, 특징 일치도(표 59)는 3시드 평균 +- 표본 SD다. 그러나 다음은 단일 실행이다. 초록 헤드라인인 극 의미 보존(19.72 -> 46.78), 광선 매칭, 16개 백본 표(표 10), 스케일 표 대부분의 절대값. 구간 추정은 5건만 확인된다(방 부트스트랩 2건, 반구 마스크 실험 1건, 건물 구간 2건). 6.7B 외삽은 5개 점으로 3개 모수 포화 멱법칙을 맞춘 것이라(식 9~11), 예측 검증 1건(오차 0.67~2.45점) 이상의 의미를 주기 어렵다. 또 7B 미적응 회전 R0 50.42는 짝 이득에서 역산한 값이다(부록 H)."
+          ]
+        },
+        "reproducibility": {
+          "code": "공개. GitHub DeepCybo-PhysAI/360-JEPA를 git clone --depth 1로 받아 확인(커밋 51c0adc, 2026-12-20). train.py(320줄, torchrun 단일 노드 1/2/4/8 GPU, NCCL), evaluate.py(289줄), extract.py(36줄), pano_jepa/geometry.py·data.py·models.py, configs/dino_c.yaml·dino_p.yaml·vjepa_c.yaml, repbench/README.md(14개 트랙 실행법), datasets/85k.tsv와 prepare_85k.py·prepare_eval.py, CPU로 도는 test_geometry.py, third_party/equissl(원저작 MIT)이 있다. 공개 config의 회전 샘플링은 train.py 177행 axes x uniform(0, pi/2)뿐이며 Haar 옵션은 보이지 않는다.",
+          "weights": "Hugging Face Sofilyzia/360-JEPA (HF API 확인: gated False, 최종 수정 2026-12-18). 파일은 360-jepa-p-dinov3-l.pth, 360-jepa-c-dinov3-l.pth, 360-jepa-c-mtpano-140k.pth 3개와 LICENSE-DINOv3.md, LICENSE-Apache-2.0.txt, README뿐이다. 예측기·교사·프로토타입 헤드, 분할·깊이 probe 헤드, V-JEPA 2.1-L 적응 가중치, 6.7B 등 다른 규모 가중치는 파일 목록에 없다. 모델 카드에 따르면 --checkpoint로 추론할 때 별도 백본 다운로드가 필요 없다(models.py에서도 체크포인트가 있으면 config로 빈 DINOv3 구조를 만든다). 반면 비교용 원본 DINOv3-L(facebook/dinov3-vitl16-pretrain-lvd1689m)은 HF API에서 gated manual로 나와 승인이 필요하다.",
+          "data": "85k 적응 데이터는 85k.tsv(경로와 SHA-256 해시 목록)만 제공된다. Holo360D·SUN360·Structured3D·Matterport3D 원본은 각 배포처에서 직접 받아야 한다(datasets/README.md). 평가용 Stanford2D3D도 원 배포처 절차를 따른다. PanoEnhance-10K는 HF Sofilyzia/PanoEnhance-10K에 게이트 없이 공개되어 있다. 트리 API(recursive)로 항목 52개(디렉터리 2개 포함, 파일 50개)를 확인했고, ZIP 40개, 합계 약 31.8GB(약 29.6GiB)다. 기준 영상 1만 장에 합성 열화 3종(비, 안개, 잡음)을 곱해 3만 쌍이며, 분할은 8,000/1,000/1,000이다. 안개 합성용 깊이는 Depth Anything V2 추정값이며 실측이 아니다(데이터 카드). OmniEgoPose V5 자세 데이터는 '평가자가 제공하는 로컬 디렉터리'로만 기술되어 저장소에 없다.",
+          "license": "코드: MIT (저장소 LICENSE 파일, 'Copyright (c) 2026 360-JEPA Contributors'). 가중치: MIT가 아니다. HF 모델 카드에 세 가중치 모두 DINOv3에서 적응되어 DINOv3 License를 따르며, MTPano-140k 변형은 MTPano 가중치의 Apache 2.0도 함께 적용된다고 적혀 있다(모델 카드 YAML 메타데이터에는 license 필드가 없어 본문 서술 기준). PanoEnhance-10K: CC BY-SA 4.0 (데이터 카드 YAML license: cc-by-sa-4.0, 본문에 Panoramax 원작자 표기·동일조건 변경허락 명시). 번들된 third_party/equissl은 원저작 MIT.",
+          "note": "참조 환경은 README 152행 기준 Linux, Python 3.10, PyTorch 2.7.1, CUDA 12.8, BF16이다. 저장소 내 모든 .md에서 windows를 검색했으나 언급이 없다. 학습은 dist.init_process_group('nccl')과 .cuda() 고정 호출이라 CUDA GPU가 필수이고, Windows 네이티브에서는 NCCL 때문에 그대로 돌기 어렵다(코드 기준 추론, 미검증). 학습 메모리는 RTX PRO 6000 1장에서 최대 10.09 GiB, 24.6분으로 보고되었고(표 24·25), DINOv3 레시피도 예측기 초기화에 V-JEPA 2.1-L 체크포인트가 필요하다. evaluate.py도 .cuda() 고정이다. 반면 extract.py는 CUDA가 없으면 CPU로 돌고 BF16 autocast 없이 float32로 2:1 ERP 한 장을 256x512로 줄여 [16, 32, 1024] 패치 특징만 저장한다(분할·깊이 결과는 나오지 않음). 가중치 파일은 각 약 1.21GB(fp32). CPU 추론 시간은 실측하지 않았다. requirements.txt는 transformers==4.57.0(DINOv3ViTModel 사용) 등 9개 패키지."
+        },
+        "my_learning_points": [
+          "[로컬 실습, GPU 없어도 가능한 범위] 공개 가중치로 '같은 광선 일치도'를 직접 재본다. 조건: HF Sofilyzia/360-JEPA의 360-jepa-c-dinov3-l.pth(약 1.21GB, 게이트 없음)와 requirements.txt 환경. extract.py는 CUDA가 없으면 CPU fp32로 돌고, --checkpoint를 주면 원본 백본 다운로드가 필요 없다. 시스템 RAM은 가중치 1.2GB에 여유를 더해 수 GB 정도로 보인다. 512토큰 ViT-L 1회 전방이라 CPU로도 장당 수 초~수십 초 수준일 것으로 추정한다(실측 아님). 절차: (1) 360 카메라나 파노라마 앱으로 만든 2:1 비율 등장방형(ERP) 사진 3~5장을 준비한다. (2) pano_jepa/geometry.py의 warp로 90도 pitch 회전한 사본을 CPU에서 만들어 이미지 파일로 저장한다. warp(source, rays, R)는 출력 광선 u에서 원본의 R u 방향을 샘플한다. (3) 원본과 회전본의 [16, 32, 1024] 특징을 extract.py로 뽑는다. (4) 원본 특징 격자를 같은 R로 warp해 회전본 좌표에 맞춘다(또는 회전본 격자를 R의 전치로 warp해 원본 좌표로 되돌린다). 그 뒤 위도 구간별 코사인 유사도를 평균낸다. 이것이 논문 표 7(미적응 DINOv3-L 60~90도 위도 토큰 코사인 0.608)을 라벨 없이 소규모로 흉내 내는 방법이다. 미적응 원본과 비교하려면 facebook/dinov3-vitl16-pretrain-lvd1689m 접근 승인(HF gated manual)이 필요하다. 승인이 없으면 -C와 MTPano-140k 변형끼리만 비교한다. probe 헤드가 공개되지 않아 분할 지도나 깊이 지도는 볼 수 없다는 점을 기대치로 잡아 둔다. Claude Code로 진행한다면 실험 스크립트를 scratch 폴더에 둔다. settings.json 권한 규칙에서는 pip install을 직접 승인하도록 남겨 두는 편이 안전하다.",
+          "[평가 설계 아이디어, 전이 가능] 이 논문의 진짜 쓸모는 두 가지 습관이다. 하나는 정방향 점수와 회전 점수를 따로 재고 그 격차를 지표로 삼는 측정 방식이다. 다른 하나는 이득을 2x2(목표 형태 C/P x 좌표 이송 같은 프레임/교차 프레임)로 쪼개 3시드로 보는 것이다. 같은 교차 프레임 변경이 V-JEPA 2.1-L에서는 +13.65점, DINOv3-L에서는 +1.2점(SD 0.5~1.0)이었다. 즉 같은 개입도 기준선이 강하면 이득이 잡음 수준으로 줄어든다. 다만 같은 DINOv3-L에서도 특징 일치도 지표로는 차이가 뚜렷해서, 어떤 지표로 재느냐에 따라 결론이 달라진다. 백본 16개에서도 회전 이득은 V-JEPA 2.1-L +17.25부터 DINOv3-L +3.99까지 차이가 컸고, DA3-Large 1.1은 -1.58로 오히려 떨어졌다. 카드 시스템에서는 SKILL.md나 프롬프트를 고칠 때 두 가지를 해 볼 수 있다. (a) 같은 논문을 초록만 준 경우와 전문을 준 경우의 key_numbers 일치율 같은 '표현 격차'를 따로 기록한다. (b) 변경 A(프롬프트 수정) x 변경 B(입력 표현) 2x2로 나눠 각 조합을 최소 2~3회 돌리고 변동 폭과 비교한다. 비용은 전체 카드가 아니라 key_numbers 필드만 재검증하는 서브에이전트로 한정하면 토큰을 아낄 수 있다. 단, 이는 유비일 뿐이다. 논문의 회전은 같은 광선이라는 정답 대응이 기하학적으로 정확히 보장된다. 반면 초록과 전문 사이에는 그런 정확한 대응이 없으므로 불일치가 곧 오류라는 뜻은 아니다.",
+          "[짧은 적응과 고정 기준의 교훈] 이 논문의 비용 전략은 새 모델을 만드는 대신 기존 백본을 1 pass(2,656 업데이트, LR 2e-5)만 짧게 적응하는 것이다. 그런데 같은 LR과 EMA 0.996 상수로 10 pass를 돌리면 회전 mIoU가 32.52로 무너진다. 동결된 초기 교사(52.81), 매우 느린 EMA 0.9999(52.95), LR 2e-6(52.45) 같은 보수적 설정이 이를 막는다(부록 J 표 80). 또 초록의 1.5 GPU시간은 8x RTX PRO 6000 기준이고, 단일 GPU는 24.6분·최대 10.09 GiB다. 그래서 12GB급 소비자 GPU에서는 빠듯하다. Windows 네이티브에서는 NCCL 때문에 학습 스크립트가 그대로 돌기 어렵다(코드 기준 추론). 따라서 이 학습자에게 학습 재현은 권하지 않는다. 대신 옮겨 올 교훈은 '자기 개선을 반복할수록 기준점을 고정해 두라'는 것이다. 카드 시스템이 SKILL.md를 반복 수정한다면, 특정 시점의 스킬 출력(예: 검증을 통과한 카드 5~10장)을 동결된 기준 세트로 파일에 보관한다. 그리고 수정할 때마다 Stop hook이나 검증 서브에이전트로 그 세트와의 차이를 비교해 표류를 잡는다. 이것도 유비다. 논문의 동결 교사는 손실 함수 안에서 목표를 제공하지만, 카드 시스템의 기준 세트는 회귀 점검용 참조일 뿐이다."
+        ],
+        "related_work": {
+          "prior": [
+            {
+              "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture (I-JEPA)",
+              "id": "arXiv:2301.08243",
+              "relation": "잠재 공간에서 가린 영역 표현을 EMA 교사 목표로 예측하는 JEPA의 원형. 표 2에서 같은 프레임 -C를 'I-JEPA-style'로 부르며, 360°-JEPA-C는 여기에 광선 정합 교차 프레임 목표를 더한 것이다."
+            },
+            {
+              "title": "V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning",
+              "id": "arXiv:2603.14482",
+              "relation": "두 주력 백본 중 하나(V-JEPA 2.1-L)이자, DINOv3 레시피에서도 예측기(12층, 폭 384) 초기화에 쓰는 체크포인트의 출처. 교차 프레임 이득이 가장 크게(+13.65) 나온 백본이다."
+            },
+            {
+              "title": "DINOv3",
+              "id": "arXiv:2508.10104",
+              "relation": "주력 백본(DINOv3-L)과 6개 규모(21M~6.7B) 스케일 실험의 출발점. 공개 가중치 3종이 모두 DINOv3 License를 따르는 이유다."
+            },
+            {
+              "title": "iBOT: Image BERT Pre-Training with Online Tokenizer",
+              "id": "arXiv:2111.07832",
+              "relation": "-P 변형의 기반. 프로토타입 헤드, centering, 온도 sharpening으로 붕괴를 막는 방식이며, 표 2에서 V-JEPA의 -P 행은 'Cross-rotation iBOT'으로 표기된다. 같은 프레임 iBOT이 기준선으로도 쓰였다."
+            },
+            {
+              "title": "Gauge-Equivariant Attention for Rotation-Stable 360 Scene Understanding (EquiSSL)",
+              "id": "arXiv:2609.31755",
+              "relation": "정이십면체 메시 위 게이지 등변 어텐션 + 회전 정렬 iBOT + 가린 RGB 복원을 결합한 구면 SSL. 표 2의 유일한 구면 SSL 기준선(100 epoch 재현)이며, 광선 매칭 7.97도로 360°-JEPA보다 기하 지표는 좋지만 의미 분할(정방향 7.70)은 크게 낮다."
+            }
+          ],
+          "followup": []
+        },
+        "claude_note": "진짜 새로운 점은 방법의 정교함보다 관찰에 있다. 360 파노라마에서는 카메라를 돌려도 같은 물리 광선이 정확히 대응된다. 이를 이용해 '이미 본 광선'까지 교차 프레임으로 예측시키면, 라벨 없이 투영 왜곡에 흔들리지 않는 특징을 얻는다는 것이다.\n\n구현은 단순하다. 학생만 0~90도 임의 축으로 회전하고 50% 블록을 가린다. 정방향 384x768 EMA 교사(0.996) 특징을 grid_sample로 같은 광선에서 뽑고, cos(위도) 가중 L1(-C) 또는 8,192 프로토타입 cross-entropy(-P)를 건다. 예측기와 교사는 버리므로 추론 비용은 그대로다.\n\n근거의 강도는 고르지 않다. 2x2 요인 실험과 주요 mIoU·깊이는 3시드다. 반면 초록 헤드라인인 극 의미 보존 2배 이상(19.72 -> 46.78)과 16개 백본 15/16 개선, 스케일 표 대부분의 절대값은 단일 시드다. 극 mIoU 2배는 같은 프레임 P(39.97)만으로도 이미 넘는다.\n\n'교차 프레임이 주 동인'이라는 주장은 V-JEPA 2.1-L(공유 회전 대비 +13.65)에서 강하다. DINOv3-L에서는 회전 mIoU 기준 +1.2 정도로 변동 폭과 비슷하고, 깊이 +10.94의 대부분은 같은 프레임 잠재 예측만으로도 나온다. 다만 같은 DINOv3-L에서도 극 위도 특징 코사인(3시드, 0.73 -> 0.87)과 극 mIoU·광선 매칭(단일 시드)에서는 교차 프레임의 고유 기여가 뚜렷하다. DINOv3 규모 실험에서는 교차 대 같은 프레임 회전 mIoU 차이가 L +0.91, H+ +1.52, 6.7B +2.98로 커진다(3시드). 작은 모델과 가림 0%에서 보이는 큰 차이는 같은 프레임 학습이 초기값 아래로 떨어진 탓이 섞여 있다.\n\n평가 조건도 함께 봐야 한다. 회전 mIoU는 학습과 같은 분포(0~90도)의 회전으로 평가하며, 180도 뒤집힘에서는 36.19로 떨어진다. 회전 증강 probe나 기존 인코더의 큐브맵·접평면 추론 같은 단순 기준선은 확인되지 않았다. 일반 원근 ADE20K 분할은 최대 4.47점 떨어졌다(같은 프레임 적응도 떨어짐). 1.5 GPU시간은 8x RTX PRO 6000 기준이며, 같은 LR로 다회 학습하면 무너질 수 있다.\n\n인용할 때는 이렇게 쓰는 것이 정확하다. '기존 ViT를 파노라마 1 pass로 짧게 적응해 회전·극 강건성을 크게 높였다. 단 실내 위주·0~90도 회전·동결 선형 probe 조건이며, 강한 백본에서 교차 프레임의 회전 mIoU 고유 기여는 작고 특징 일치도 쪽에서 더 크다.' 가중치는 MIT가 아니라 DINOv3 License임도 함께 밝혀야 한다.",
+        "analyzed_at": "2026-12-21"
+      },
+      "learning": {
+        "key_terms": [
+          {
+            "term": "JEPA (Joint-Embedding Predictive Architecture)",
+            "gloss": "픽셀을 복원하지 않고, 다른 시점이나 다른 부분의 잠재 표현을 예측하도록 학습하는 자기지도 구조"
+          },
+          {
+            "term": "Equirectangular Projection",
+            "gloss": "구면 영상을 위도·경도 격자로 펼친 2D 표현. 극 부근이 크게 늘어나 왜곡된다"
+          },
+          {
+            "term": "Momentum Teacher",
+            "gloss": "학생 네트워크 가중치의 지수이동평균으로 만든 교사 네트워크. 학생이 예측할 목표 표현을 제공한다"
+          }
+        ],
+        "recall_quiz": {
+          "question": "360°-JEPA가 이용하는 구면 회전의 성질은 무엇이고, 저자들이 꼽은 이득의 주된 원인은?",
+          "answer": "구 위에서 3D 카메라 회전은 표면을 가리지 않고 장면 깊이와 무관해 각 시선 방향이 회전 전후에 정확히 대응한다. 저자들은 회전된 프레임 사이에서 이미 보이는 광선의 표현을 예측하는 것이 투영으로 인한 특징 표류를 억제해 이득의 대부분을 낸다고 분석한다. 회전 분할 이득으로 보면 이 몫은 V-JEPA 2.1-L에서 뚜렷하고 DINOv3-L에서는 작지만, DINOv3-L도 극 위도 특징 일치도는 뚜렷이 좋아진다."
+        },
+        "spaced_review": {
+          "flag": true,
+          "review_due": "2027-W01"
+        }
+      }
+    },
+    {
+      "id": "2612.02442",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "title_ko": "Freehand: 에이전트 하니스에 찾아온 쓰라린 교훈, 모델에게 셸·메모리·계량기만 주다",
+      "authors": [
+        "Zezi Zeng",
+        "Yuke Zhao",
+        "Muzhao Tian",
+        "Yifan Yang",
+        "Qi Dai",
+        "Bei Liu",
+        "Kai Qiu",
+        "Bohan Zhuang",
+        "Jihua Zhu",
+        "Chong Luo"
+      ],
+      "published_at": "2026-11-30T19:00:00.000Z",
+      "rank": 3,
+      "raw": {
+        "summary": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else. Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. As models grow stronger, the best harness is the one that decides the least. Code: https://github.com/microsoft/FreeHand",
+        "ai_summary": "A general-purpose agent harness that gives models a shell, memory, and a meter while minimizing preset decisions outperforms first-party and other harnesses across domains and frontier models, especially as models grow stronger.",
+        "ai_keywords": [
+          "agent harnesses",
+          "frontier models",
+          "threshold compaction",
+          "first-party harness",
+          "model families",
+          "lower-tier models",
+          "bash-only harness"
+        ],
+        "upvotes": 116,
+        "num_comments": 9,
+        "github_repo": "https://github.com/microsoft/FreeHand",
+        "github_stars": 13836,
+        "project_page": "https://microsoft.github.io/FreeHand/"
+      },
+      "links": [
+        {
+          "rank": 1,
+          "label": "HF 토론·요약",
+          "url": "https://huggingface.co/papers/2612.02442"
+        },
+        {
+          "rank": 2,
+          "label": "arXiv 초록",
+          "url": "https://arxiv.org/abs/2612.02442"
+        },
+        {
+          "rank": 3,
+          "label": "PDF 원문",
+          "url": "https://arxiv.org/pdf/2612.02442"
+        },
+        {
+          "rank": 4,
+          "label": "코드(GitHub)",
+          "url": "https://github.com/microsoft/FreeHand"
+        },
+        {
+          "rank": 5,
+          "label": "프로젝트 페이지",
+          "url": "https://microsoft.github.io/FreeHand/"
+        }
+      ],
+      "classify": {
+        "categories": [
+          "LLM/Agents",
+          "Efficiency/Inference"
+        ],
+        "primary_category": "LLM/Agents",
+        "topic_tags": [
+          "agent-harness",
+          "agentic-workflow",
+          "memory-systems",
+          "token-efficiency"
+        ],
+        "method_tags": [
+          "inference-time",
+          "prompting"
+        ],
+        "modality": [
+          "text"
+        ],
+        "confidence": "high"
+      },
+      "tier1": {
+        "one_liner": "모델에게 셸·자기 메모리·계량기만 주고 나머지는 스스로 정하게 하는 최소 하니스로, 공식 하니스보다 낫고 싸다고 보고한다.",
+        "problem": "주류 에이전트 하니스는 프롬프트로 과제 접근법을, 도구 묶음과 타임아웃으로 행동 방식을, 임계값 기반 압축(threshold compaction)으로 기억할 내용을 모델 대신 정한다. 이런 결정은 모두 모델이 과제를 보기 전에 고정되는데, 저자들은 약한 모델에게 버팀목이던 이 사전 설정이 프런티어 모델에게는 족쇄가 된다고 주장한다.",
+        "approach": "Freehand는 '모델에게 셸, 자기 메모리, 계량기(meter)를 주고 나머지는 모두 모델이 정하게 한다'는 한 가지 규칙으로 만든 범용 하니스다. 셸은 모델이 타임아웃을 직접 정하는 bash 도구 하나이고, 메모리는 모델이 직접 편집하는 대화 기록 파일이며, 계량기는 매 턴 컨텍스트 크기·누적 토큰·비용·경과 시간을 한 줄로 보여 주는 표시다(W51 심층 분석 기준). 사람이 넣은 지식은 처음엔 돕지만 결국 일반적 방법에 추월당한다는 'Bitter Lesson'이 이제 에이전트 하니스에도 적용된다는 관점이다. 5개 도메인에서 GPT-6-astra와 Claude Opus 5.5(Gemini 4 Carbon은 Terminal-Bench 4만)로 각 모델의 공식 하니스(Codex, Claude Code, Gemini CLI)와 OpenCode, Pi, DeepSeek Harness와 비교하고, 워크플로와 타임아웃을 고정한 bash 전용 하니스와는 Terminal-Bench 4의 GPT-6-astra 설정 하나에서만 비교한다.",
+        "contributions": [
+          "프롬프트·도구 묶음·타임아웃·압축 같은 사전 결정을 걷어 내고 셸·메모리·계량기만 주는 최소 하니스 설계 원칙",
+          "11개 설정 모두에서 각 모델의 공식 하니스(Codex, Claude Code, Gemini CLI)보다 평균 점수가 높고(전체 +5.1점) 작업당 비용은 45% 낮다고 보고(12월 9일 v2 기준, 12월 1일 v1은 49%). 설정별로 다중비교 보정을 통과한 것은 11개 중 4개다",
+          "44개 공통 과제 통제 재실행에서 다른 하니스들이 평균 17-62% 더 오래 걸렸고, OpenCode·Pi·DeepSeek Harness·bash 전용 하니스보다도 평균 점수가 높다고 보고. 단 하위 티어 모델(TB4)에서는 공식 하니스가 다시 이긴다",
+          "Microsoft가 MIT 라이선스로 코드 공개(PyPI freehand-ai, GitHub 약 1.4만 스타)와 프로젝트 페이지. 저장소는 알파 단계이며 샌드박스가 없다고 밝힌다"
+        ],
+        "why_now": "W51에 처음 오른 뒤 2주 연속 등장했다(▲119 -> 116, GitHub 스타 약 1.1만 -> 1.4만). W51 심층 분석 기준 우위는 프런티어 모델·high effort에서 설정을 평균한 결과이고 작업당 비용 45% 절감은 12월 9일 v2 수치라, 인용할 때 이 조건을 함께 적어야 한다. 같은 주 Harness²도 다시 올라, 하니스를 덜어내는 쪽과 스스로 고치는 쪽이 2주째 나란히 순위에 있다.",
+        "difficulty": "중급",
+        "recommended_reader": "Claude Code·Codex 같은 코딩 에이전트를 쓰며 하니스 설계와 비용에 관심 있는 개발자",
+        "field_tags": [
+          "에이전트하니스",
+          "최소설계",
+          "비용절감",
+          "ClaudeCode비교"
+        ],
+        "interest": {
+          "upvotes": 116,
+          "num_comments": 9,
+          "github_stars": 13836
+        }
+      },
+      "tier2": {
+        "method_detail": "Freehand는 ReAct식 관찰-추론-행동 루프만 남기고 전략(A1), 실행(A2), 기억(A3) 세 결정을 모델에 돌려준다(3장, 부록 B). 모델이 보는 것은 약 200단어(0.35K 토큰) 시스템 프롬프트, 함수 도구 하나, 매 턴 붙는 한 줄 상태 표시뿐이다. 프롬프트는 루프 작동 방식, transcript 편집과 이미지 보는 법, 상태 줄 내용, '도구 없이 답하면 종료'만 서술한다. 작업 절차, 도구 선호, 런타임 reminder는 없고 모든 모델·벤치마크에 같은 프롬프트를 쓴다.\n\n도구는 bash(command, timeout_s?) 하나다. bash -lc로 작업 디렉터리에서 실행해 stdout/stderr와 종료 코드를 돌려준다. timeout_s를 생략하면 기본 120초, 지정하면 1-86,400초다. 파일 읽기·편집, 검색, 이미지 뷰어, GUI, 서브에이전트 도구는 없고 필요한 도구는 모델이 스크립트로 만든다. 긴 작업은 큰 timeout으로 기다리거나 nohup으로 띄운다(저장소 도구 설명).\n\n'자기 메모리'는 별도 메모리 도구가 아니라 현재 대화 기록 자체다. 하니스는 매 턴 뒤 메시지 배열을 제공사 네이티브 형식 그대로 transcript.json에 쓴다. 모델이 bash로 파일을 고치면 다음 호출 전에 편집본을 채택하고, 깨졌거나 API가 거부하면 이전 상태로 되돌리고 오류를 알린다. 모델은 오래된 로그를 지우거나 끝난 하위 작업을 요약하고, 결과를 디스크에 체크포인트한다. 스크린샷은 base64 이미지 블록으로 넣어 보고 나중에 지운다. 임계값 압축은 없고 요약·삭제 여부와 시점은 모델이 정한다. 편집하지 않은 앞부분은 프롬프트 캐시가 유지되고 편집하면 캐시 일부를 다시 쓴다.\n\n계량기는 매 턴 도구 출력 뒤에 붙는 한 줄이다: [harness] turn t | context c tokens | total in i (cached k) out o | $d | m min elapsed. 무엇을 하라는 말은 없고, 벤치마크 세션에는 컨텍스트 창 크기도 표시되지 않는다(docs/benchmarks.md).\n\n하니스가 여전히 정하는 것은 루프 자체, 기본·최대 타임아웃, 상태 줄 항목, 평가 환경의 컨테이너·메모리·작업별 wall-clock 한도, Opus 거부 시 다른 Claude 모델로의 fallback(부록 C)이다. 저장소 0.1.5에는 논문 설명에 없는 장치도 있다. 도구 출력 40,000자 초과분 가운데 자르기, max_turns 1000, 꺼진 상태에서도 창을 넘을 때만 1회 요약하는 last-resort compaction(12/9 추가), 대화형 세션의 진행 reminder(헤드리스는 꺼짐), bash의 필수 description 인자가 그 예다.",
+        "experiment_setup": [
+          "모델·설정(4.1절, 부록 C): GPT-6-astra와 Claude Opus 5.5는 5개 벤치마크 전부, Gemini 4 Carbon은 Terminal-Bench 4만 평가해 5x2+1=11개 설정이다. 모두 reasoning_effort=high다. 즉 '3개 계열 x 5개 도메인'이 꽉 찬 격자가 아니다.",
+          "비교 대상(4.1절, Table 4): 11개 설정 모두 first-party 하니스(Codex, Claude Code, Gemini CLI)와 비교한다. OpenCode, Pi, DeepSeek Harness는 Astra·Opus 10개 설정, bash 전용 mini-swe-agent 2.4.6은 TB4 Astra 1개 설정뿐이다. 고정 버전은 벤치마크마다 다르다. Codex 0.156.1(TB4)/0.162.1(TB-Sci, ALE, AutoBench)/0.153.2(OSWorld), Claude Code 2.1.299(OSWorld만 2.1.170), Gemini CLI 0.66.0, OpenCode 1.19.0, Pi 0.87.1 또는 1.5.2, DeepSeek Harness 0.2.2rc2다.",
+          "반복 횟수(Table 4, 6): TB4 5라운드, TB-Science·ALE·OSWorld 3라운드, AutomationBench 2라운드다. 주표 175라운드에 통제 ablation 16라운드를 더해 191라운드이고, 하위 티어 30라운드는 별도다. Freehand의 라운드 간 점수 SD는 0.2-4.0pp다. LLM 샘플링 seed나 temperature는 원문에서 확인되지 않았다(seed로 검색하면 부트스트랩 seed 20261201만 나온다).",
+          "실행 환경(부록 C): Harbor 0.22.0 또는 벤치마크 자체 러너가 관리하는 Docker나 QEMU/KVM VM에서 돌리고, 같은 벤치마크 안에서는 CPU·메모리·디스크·wall-clock 한도를 동일하게 둔다. OSWorld에서는 기준 하니스들에 공식 GUI MCP 서버를 붙였고 Freehand는 bash만 썼다. API 한도(요청 32MB, 이미지 50장/100장)나 OOM, 시간 초과로 끝난 실행도 걸러내거나 재실행하지 않고 부분 산출물 그대로 채점했다.",
+          "비용 측정(부록 C): 토큰 로그에 공식 정가를 곱한 API 달러다. GPT-6-astra는 백만 토큰당 $10(입력)/$1(cache read)/$12.50(cache write)/$50(출력, reasoning 포함), Opus 5.5는 $4/$0.20/$5/$20, Gemini 4 Carbon은 $4/$0.20(cached)/$20이다. v1에는 GPT-6-astra의 cache write 단가가 없었고, v2에서 추가되면서 Astra 쪽 비용이 다시 계산됐다. 일부 기준 실행(Gemini CLI TB4, ALE의 Codex·Claude Code 라운드당 6-10건)은 사용량 기록이 빠져 하한값이라고 저자들이 밝힌다(부록 G.1).",
+          "시간 측정(부록 H): 주표 시간은 429/5xx 대기를 빼고, 호스트 세대·동시성·API 속도 변동을 보정해 각 모델의 중앙 API 속도에 맞춘 normalized net runtime이다. 이와 별도로 lockstep 재실행(H.2)을 했다. 같은 기계·API·시간대에서 5개 하니스를 동시에 띄웠고, 롱테일이 아닌 대표 과제 중 모두가 정상 완료한 44개 과제(AutoBench 20, ALE 9, OSWorld 9, TB4 4, TB-Sci 2), 440 trial을 썼다.",
+          "통계(부록 G): 과제를 단위로 쌍을 지어 sign-flip permutation 50,000회, 2단계 cluster bootstrap 20,000회로 95% CI를 내고, Holm-Bonferroni(42개 또는 first-party 11개 묶음), Wilcoxon, paired t, leave-one-benchmark-out, TOST(+-3pp 동등성 한계), 하위 티어 대 프런티어 DiD 상호작용 검정을 했다.",
+          "통제 ablation(5.2절, 부록 E, Table 7): GPT-6-astra로 TB4(5라운드)와 ALE(3라운드)에서 두 갈래를 돌렸다. (1) w/o Self-Management는 transcript 편집 문단과 상태 줄을 빼 80단어 프롬프트가 되고, view_image 도우미를 넣고, 창 90%에서 Codex식 자동 요약을 켠다. (2) +Codex Prompt+Tools는 Freehand 루프와 자기관리는 유지한 채 Codex 전체 시스템 프롬프트와 22개 도구로 바꾼다. 상태 줄만 빼는 ablation, 메모리만 빼는 ablation, 타임아웃만 고정하는 Freehand 내부 ablation은 없다. 타임아웃 효과는 외부 하니스인 mini-swe-agent와 DeepSeek Harness Minimal 비교로만 간접 제시된다.",
+          "하위 티어(5.2절, Table 8): TB4에서 GPT-6 Sol 대 Codex, Claude Sonnet 5.5 대 Claude Code(둘 다 high), 자체 호스팅 DeepSeek V4.1 Flash 대 DeepSeek Harness 0.2.2rc2를 각 5라운드 돌렸다. DeepSeek은 정가가 없어 비용이 빠졌다.",
+          "추가 미니멀 비교(부록 I, Table 17): Terminus-2와 DeepSeek Harness Minimal을 TB4(315 trial)와 ALE(315 trial)에서 GPT-6-astra로만 비교했다.",
+          "감사(2장, 부록 A): 8개 하니스와 mini-swe-agent를 소스 코드와 캡처한 API 요청으로 감사했다. Claude Code는 2.1.314/2.1.319를 비대화형 print 모드로 캡처했고 활성 도구 22개, 정적 prefix 8.5K 토큰이다. 이 감사 버전은 실제 평가 버전(2.1.299/2.1.170)과 다르다. first-party 하니스의 권한·승인 모드와 샌드박스 설정은 원문에서 확인되지 않았다(permission, approval, bypass, dangerously, yolo, sandbox로 v2 전문 검색). 데이터 오염도 다루지 않는다(contaminat로 검색, 해당 없음)."
+        ],
+        "datasets": [
+          {
+            "name": "Terminal-Bench 4",
+            "domain": "터미널 기반 시스템·보안 과제(이진 채점)",
+            "scale": "63과제, 5라운드. 프런티어 3계열과 하위 티어 3모델 모두에 쓴 유일한 벤치마크"
+          },
+          {
+            "name": "Terminal-Bench Science",
+            "domain": "과학 계산 연구 워크플로(이진 채점, 다시간 과제 포함)",
+            "scale": "70과제, 3라운드, Astra·Opus"
+          },
+          {
+            "name": "Agents' Last Exam (ALE)",
+            "domain": "물리·생명·정량·소프트웨어 과학의 연구·엔지니어링 과제(연속 부분점수), native-shell 러너",
+            "scale": "105과제, 3라운드, Astra·Opus"
+          },
+          {
+            "name": "OSWorld 2.1",
+            "domain": "Ubuntu 데스크톱 GUI 과제(LibreOffice, Chrome, OS, GIMP, VS Code), 공식 사후 상태 평가기",
+            "scale": "108과제, 3라운드, Astra·Opus"
+          },
+          {
+            "name": "AutomationBench",
+            "domain": "기업 워크플로 자동화(전체 과제 통과율, 부분점수 지표도 보고), 평균 약 14턴의 짧은 과제",
+            "scale": "600과제, 2라운드, Astra·Opus"
+          }
+        ],
+        "limitations": {
+          "by_authors": [
+            "검정력 부족: 저자들은 TB4(N=63)와 TB-Science(N=70)처럼 작은 이진 채점 벤치마크에서는 3-5라운드로도 2-6pp 차이를 설정별로 가려낼 수 없다고 직접 쓴다. first-party 11개 비교 가운데 11-test Holm을 통과한 것은 4개(OSWorld와 AutoBench의 Astra·Opus)뿐이다. 저자들은 이런 설정은 층화 합산 검정으로 읽으라고 권한다. 점수 95% CI의 평균 반폭은 TB-Sci 9.1pp, TB4 7.3pp다. 위치: 부록 G.3, G.5 3항.",
+            "하위 티어에서는 프리셋이 여전히 도움이 된다: 결론에서 저자들은 하위 티어 모델이 여전히 프리셋의 덕을 본다고 인정한다. TB4에서 Freehand는 GPT-6 Sol로 Codex보다 5.7pp, Claude Sonnet 5.5로 Claude Code보다 6.7pp, DeepSeek V4.1 Flash로 DeepSeek Harness보다 5.1pp 낮았다. 역전이 일어나는 경계, 즉 모델 규모·reasoning budget·과제 길이 중 어디서 뒤집히는지는 아직 그리지 못했고 향후 과제로 남겼다. 위치: 5.2절, Table 8, 7장.",
+            "비용 기록 누락: 일부 기준 실행은 하니스가 보고한 사용량이 불완전해 비용이 하한값이다. Gemini CLI TB4, ALE의 Codex·Claude Code 라운드당 6-10건, 부록 I의 Terminus-2와 DeepSeek Harness Minimal 일부(305-311/315)가 그렇다. 저자들은 누락이 기준선 비용을 낮추는 쪽으로만 작용하므로 비용 절감 검정은 보수적이라고 주장한다. 위치: 부록 G.1, Table 17 각주.",
+            "시간 측정의 교란: 저자들은 원시 wall-clock에 여러 외부 요인이 섞인다고 밝힌다. API 큐잉, 엔드포인트별 속도 차(GPT-6-astra 직접 엔드포인트가 약 35% 빠름, 11월 중순 Opus는 약 25% 느려짐), 호스트 세대 차(1.3-2.6배), 동시성 경합이다. 그래서 보정 모델로 낸 정규화 시간과 44개 과제 lockstep 재실행을 따로 제시한다. 위치: 부록 H.1, H.2.",
+            "주장의 범위와 안전: 저자들은 결정판 미니멀 하니스를 만들었다고 주장하지 않는다. Freehand를 결정권을 모델에 돌려주는 방향을 보여 주는 첫 탐색이자 패러다임 신호로 규정한다. 샌드박스가 없으므로 실험처럼 격리된 컨테이너나 VM에서, 범위가 제한된 자격 증명으로 돌려야 한다고도 명시한다. README도 Alpha 단계이고 승인 프롬프트가 없다고 경고한다. 위치: 부록 I Research positioning, Impact Statement, README."
+          ],
+          "by_claude": [
+            "구성 요소별 기여가 분리되지 않았다: 통제 ablation의 w/o Self-Management 갈래는 transcript 편집 문단과 상태 줄(계량기)을 한꺼번에 빼고, 대신 view_image 도우미와 창 90% 자동 요약을 넣는다. 그래서 계량기만, 메모리만, 자기 지정 timeout_s만 뺀 효과는 측정되지 않았다. 5.2절과 부록 E, Table 7을 읽고 v2 전문에서 meter·status 관련 ablation 문구를 검색해 확인했다. 이렇게 묶어서 뺀 갈래도 점수 차는 없었다(TB4 56.8 대 57.1, ALE 67.7 대 67.5). 다만 +-3pp TOST 동등성은 ALE에서만 성립했다. TB4는 90% 구간이 [-5.1, +4.4]pp로 넓어서 동등하다고까지는 말할 수 없다(부록 G.4, Table 13). 정확도에 대한 통제 근거는 사실상 둘뿐이다. 하나는 +Codex Prompt+Tools 갈래이고, 다른 하나는 5.4절의 단일 과제 실험이다(zdock에서 Codex 시스템 프롬프트만 바꿔 넣자 10/10 거부, 원래 Freehand는 10/10 통과). +Codex Prompt+Tools 갈래는 ALE에서 -3.8pp(p=0.016)지만 4개 ablation 점수 검정에 Holm을 적용하면 p=0.064이고, TB4에서는 -2.5pp(p=0.428)다. 모두 GPT-6-astra 한 모델에서 나온 결과다. 부록 I는 이득이 실행 시간·기억·자원 인식 결정을 돌려준 데서 온다고 주장하지만, 정확도 면에서 이 주장은 여러 요인이 동시에 다른 하니스 간 비교에 주로 기댄다. 반면 비용 절감은 통제 ablation이 잘 뒷받침한다(프롬프트·도구 복원 시 비용 1.52배, 1.67배, 둘 다 p<0.001).",
+            "모델이 본 계량기 수치가 실제 비용인지 불명확하다: 저장소의 runtime/agent.py 주석, integrations/harbor.py, docs/benchmarks.md에 따르면 Harbor 어댑터는 상태 줄 가격을 gpt-6-astra 정액(백만 토큰당 입력 $10, cached $1, 출력 $50)으로 고정한다. cache write 단가는 따로 주지 않으므로 설정 문서상 입력 단가($10)로 계산된다. 이는 Opus 5.5 정가($4/$0.20/$5/$20)와 다르다. Opus 실행에도 이 기본값이 그대로 쓰였다면 모델이 본 달러는 입력·출력 기준 실제의 2.5배, cache read 기준 5배다. 다만 어댑터는 --ak pricing_per_token으로 이 값을 덮어쓸 수 있어서, 실제 실행에서 덮어썼는지는 저장소만으로 알 수 없다. 또 harbor.py 주석은 이 정액이 벤치마크 기록과 맞추기 위한 값이라고 한다. 그런데 v2 비용 계산은 Astra에도 cache write $12.50을 따로 매기므로, Astra 실행에서도 상태 줄 달러와 논문 비용이 정확히 같지는 않다. 논문 부록 B와 C에서는 상태 줄 가격 설정을 찾지 못했다(status footer, flat, pricing으로 검색). 계량기만 뺀 ablation도 없어서, 모델이 달러 수치를 실제로 판단에 쓰는지는 열린 질문이다.",
+            "기준 하니스 설정이 투명하지 않고 채점 규칙이 기준선에 불리하게 작용할 수 있다: 논문은 1장에서 권한·샌드박스는 호스트가 맡을 경계라고 말한다. 그런데 first-party 하니스의 권한·승인 모드와 샌드박스를 평가에서 어떻게 설정했는지는 기술하지 않는다. v2 전문을 permission, approval, bypass, dangerously, yolo, full-auto, sandbox로 검색했고, 이 단어들은 1장·7장·Impact Statement·ablation 설명에만 나왔다. 타임아웃과 압축은 2장 Table 1과 부록 A Table 3 감사표에 각 하니스의 기본 동작으로 정리돼 있지만, 평가 실행에서 그 기본값을 그대로 썼다는 명시 문장은 찾지 못했다(default config, out-of-the-box로 검색). 감사한 Claude Code 버전(2.1.314/2.1.319)과 평가한 버전(2.1.299, OSWorld는 2.1.170)도 다르다. 또 API 요청 32MB 한도와 이미지 50/100장 한도로 끝난 실행을 부분 산출물 그대로 채점했다. 저자들도 이 한도에 주로 걸리는 쪽은 append-only 기준 하니스이고, Freehand는 이미지를 지우기 때문에 거의 걸리지 않는다고 쓴다(부록 C). 저자 민감도 분석(Table 5, v2에서 추가)은 이런 종료나 분류기 거부가 하나라도 있었던 과제를 모든 하니스에서 빼고 다시 계산한다. 10개 설정 평균의 first-party 대비 차이는 +4.3pp(64.0 대 59.7)로 유지된다(부록 C 본문). 그러나 효과가 고르게 남지는 않는다. OSWorld에서는 Astra 18개, Opus 22개 과제가 빠진다. OSWorld Astra의 Codex 대비 차이는 7.9pp에서 2.2pp(76.4 대 74.2)로 줄어든다(Table 5로 분석자 계산). OSWorld Opus에서는 Pi(84.0)가 Freehand(83.4)를 앞서고 OpenCode(81.9)도 근접한다. TB-Sci Astra에서는 Pi와 동률(66.1)이다. 즉 OSWorld에서 서드파티 대비 우위의 상당 부분은 API 한도 종료를 어떻게 처리하느냐와 얽혀 있다.",
+            "일반화 범위가 좁다: 11개 설정은 꽉 찬 격자가 아니다. Gemini 4 Carbon은 TB4 1개 설정에서만 평가했다. bash 전용 mini-swe-agent 비교는 TB4 Astra 1개 설정(+3.5pp, p=0.312)뿐이다. 하위 티어 역전도 TB4 하나에서만 확인했다(GPT-6 계열 DiD p=0.052로 경계값). 가장 강한 기준선인 Pi와의 차이는 10개 중 4개 설정(ALE Astra, TB-Sci Astra, AutoBench 두 모델)에서 +1.0-1.7pp에 그쳤고, 넷 다 p<0.05가 아니다. 설정마다 가장 강한 기준과 비교하면 +2.7pp다. TB4에서 Freehand의 라운드별 점수는 54.0-61.9(SD 3.0)로, Codex와의 평균 차 2.5pp보다 넓게 흔들린다(Table 6, 7). LLM 샘플링 temperature와 seed는 원문에서 확인되지 않았다(temperature 검색 0건, seed는 부트스트랩 seed만 나옴). 데이터 오염 논의도 없다(contaminat 검색 0건). 따라서 헤드라인은 '프런티어 모델·high effort·평균 기준'이라는 조건을 붙여 읽어야 한다.",
+            "메커니즘 사용이 일부 벤치마크에 쏠려 있고 공개 제품은 논문 하니스와 다르다: transcript 편집은 OSWorld에서 91.7%/77.8%(Astra/Opus)의 과제에 쓰였지만 AutoBench에서는 0.2%/2.2%뿐이었다(Table 9, 1라운드 기준). 단 Table 9 캡션에 따르면 OSWorld의 편집에는 스크린샷을 transcript에 붙여 보는 동작도 포함된다. Freehand에는 이미지 뷰어 도구가 없으므로, OSWorld의 높은 편집률에는 기억 정리가 아니라 이미지 관찰 경로로 쓴 몫이 섞여 있다. 논문은 AutoBench에서 편집이 거의 없는데도 비용이 30-31% 준 점을 들어, 비용 절감의 대부분이 전략·실행 자유에서 온다고 해석한다(5.2절). 다만 그 안에서 정적 prefix 축소(0.35K 대 8.5-15.1K)와 턴 수 감소 같은 요인을 나눠 보이지는 않았다. 또 공개 0.1.5에는 논문 하니스에 없던 장치가 들어 있다. 창을 넘을 때 한 번 요약하는 last-resort fallback(CHANGELOG 0.1.5, 2026-12-09), 기본으로 꺼져 있지만 대화형 세션에서는 기본으로 켜지는 진행 reminder(progress.py), skills·MCP·훅, 40,000자를 넘는 출력의 가운데 자르기, bash의 필수 description 인자가 그것이다. 마지막 description 인자는 Harbor 어댑터 경로에도 적용된다. 그러므로 사용자가 설치하는 제품이 논문 수치를 그대로 재현한다고 기대하면 안 된다."
+          ]
+        },
+        "reproducibility": {
+          "code": "공개. github.com/microsoft/FreeHand에 런타임(src/freehand/runtime, 표준 라이브러리만 쓰는 Python), 약 202단어 시스템 프롬프트(src/freehand/prompt.md, wc로 확인), 벤치마크용 Harbor 어댑터(src/freehand/integrations/harbor.py)와 사용법(docs/benchmarks.md)이 있다. 2026-12-14에 git clone --depth 1로 받은 커밋은 67a9683(2026-12-11)이고 __version__은 0.1.5다. 기준 하니스 실행 설정, 통계 스크립트, 정규화 시간 계산 코드는 찾지 못했다. 저장소 트리를 보면 scripts/에는 아이콘·메타데이터 스크립트 3개만 있고, .md와 .py를 trajector, per-task, results.json, huggingface, zenodo로 검색해도 나오지 않았다.",
+          "weights": "해당 없음. 학습이 없는 하니스 논문이고, 평가 모델은 상용 API인 GPT-6-astra, Claude Opus 5.5, Gemini 4 Carbon과 하위 티어 GPT-6 Sol, Claude Sonnet 5.5다. DeepSeek V4.1 Flash만 자체 호스팅했다.",
+          "data": "외부 공개 벤치마크를 썼다. Terminal-Bench 4(논문이 출처로 인용한 Terminal-Bench 논문 arXiv 2601.11868), Terminal-Bench Science(Zenodo DOI 10.5281/zenodo.22110253), Agents' Last Exam(arXiv 2606.05405), OSWorld 2.1(NeurIPS 2024 계열), AutomationBench(arXiv 2604.18934)다. arXiv id 세 개는 export.arxiv.org에서 제목을 확인했다. 191라운드의 과제별 점수와 trajectory 로그 공개는 확인되지 않았다. 논문 v2 전문에서 release, publicly available, github.com/microsoft로 검색했고 저장소 문서(.md 전체)와 프로젝트 페이지도 trajector, zenodo, huggingface, results.json으로 검색했다.",
+          "license": "MIT. LICENSE 파일 첫 줄이 MIT License, Copyright (c) Microsoft Corporation이고 pyproject.toml에도 license = MIT라고 되어 있다. THIRD_PARTY_NOTICES.md가 별도로 있다.",
+          "note": "PyPI 패키지명은 freehand-ai이고 pyproject classifier는 Development Status 3 - Alpha, Python 3.10 이상이다. README가 밝히는 지원 OS는 macOS와 Linux이고, CLI와 웹 UI는 WSL2 안의 Linux에서도 돈다. 네이티브 Windows는 곧 지원 예정이라고만 적혀 있다. 로그인 방식은 OpenAI(ChatGPT Plus/Pro 로그인 또는 API 키), Anthropic API 키, Bedrock, Azure, Vertex, OpenAI 호환 엔드포인트다. README에 샌드박스와 승인 프롬프트가 없고 명령이 사용자 권한으로 바로 실행된다고 명시돼 있어, 신뢰할 수 없는 코드는 컨테이너에서 돌리라고 안내한다(docs/container.md). 논문 수치를 재현하려면 Harbor(Python 3.12 이상)와 프런티어 API 비용이 필요하다. 예를 들어 TB4 Astra 한 설정의 Freehand 실행만 해도 63과제 x 5라운드 x $3.34로 약 $1,052다(분석자 계산). 여기에 기준 하니스 실행 비용이 따로 든다. 어댑터는 상태 줄 가격을 gpt-6-astra 정액으로 고정하므로 다른 모델로 재현할 때는 pricing_per_token 설정을 확인해야 한다. GPU는 필요 없다."
+        },
+        "my_learning_points": [
+          "PDF를 통째로 컨텍스트에 넣지 말고 디스크에서 변환해 필요한 부분만 넣는다. 5.4절 사례에서 OpenCode의 read 도구는 78쪽 공시 PDF를 한 번에 컨텍스트에 넣었고, 그 뒤 호출마다 이를 다시 실어 44회 호출, 입력 9.09M 토큰, $13.09가 들었다. Freehand는 pdftotext로 디스크에 변환하고 grep/sed로 필요한 표만 넣어 27회, 1.16M 토큰, $2.66에 같은 점수(0.915 대 0.914)를 냈다. 적용: 논문 분석 서브에이전트의 SKILL.md에 'PDF는 먼저 scratch 폴더에 텍스트로 변환하고, 표·Limitations·부록은 grep으로 위치를 찾아 그 범위만 읽는다'를 환경 정보로 한 줄 적는다. 더 강하게 하려면 PreToolUse 훅으로 .pdf 경로에 대한 Read 호출을 막고 변환 명령을 안내하는 메시지를 돌려준다. 조건: Windows에서는 Git Bash나 WSL에 poppler(pdftotext)가 설치돼 있어야 하고, -layout 출력은 표 열이 어긋날 수 있어 -raw와 교차 확인해야 한다. 수치는 단일 사례에서 나온 것이므로, 자신의 주간 실행에서 서브에이전트별 입력 토큰을 전후로 비교해 효과를 확인한다.",
+          "규칙을 줄이는 실험은 경계 규칙과 절차 규칙을 나눠서, 모델 등급별로 따로 한다. 근거는 두 가지다. Codex 시스템 프롬프트만 바꿔 넣자 정당한 생물 과제에서 10/10 거부가 나왔고, Codex 프롬프트와 도구 22개를 복원하자 비용이 52-67% 늘었다(Table 7, 5.4절). 반대로 같은 미니멀 원칙을 Sonnet 5.5에 쓰면 Claude Code보다 6.7pp 낮았다(Table 8, TB4). 적용: CLAUDE.md와 각 SKILL.md의 문장을 (a) 출력 계약과 경계(허용 문자, 날조 금지, 파일 수정 금지)와 (b) 작업 순서·도구 선호·반복 리마인더로 나눈다. 그리고 (b)만 덜어 낸 슬림 버전을 만든다. 이미 검증을 마친 과거 1주차 6편으로 A/B를 돌려 적대적 검증 단계의 반려 건수와 총 토큰을 비교한다. 비싼 모델이 맡는 단계부터 줄이고, 저가 모델 서브에이전트는 절차를 유지하는 편이 논문 결과와 맞다. 유추 주의: SKILL.md는 하니스의 시스템 프롬프트와 같은 것이 아니다. 이 실험이 바꾸는 것은 사용자가 얹은 층뿐이고 Claude Code 기본 프롬프트와 도구 구성은 그대로다.",
+          "계량기와 자기관리 메모리는 정확도 장치가 아니라 긴 작업의 비용 장치로 기대치를 잡는다. 자기관리(transcript 편집과 상태 줄)를 90% 자동 요약으로 바꿔도 점수 차는 보이지 않았다(ALE는 +-3pp 동등성 확인, TB4는 구간이 넓어 동등성까지는 미확인). 비용만 ALE에서 18%(p<0.001), TB4에서 5%(유의하지 않음) 늘었다. 편집 사용률도 평균 약 14턴인 AutoBench에서는 0.2%/2.2%였고, 이미지와 로그가 많은 OSWorld에서만 77.8-91.7%였다(OSWorld 수치에는 스크린샷을 transcript에 붙여 보는 동작도 포함). 적용: 카드 한 장을 쓰는 짧은 서브에이전트에서는 효과가 작다고 보고, 다단계 워크플로 전체에서 측정부터 한다. Stop 훅으로 세션 기록 파일을 읽어 단계별 누적 입력·출력 토큰을 CSV에 남기고 주차별로 비교한다. 오케스트레이터 컨텍스트가 커지지 않도록 서브에이전트에게는 중간 결과를 파일로 쓰고 짧은 요약만 돌려주게 한다. 유추 주의: 이 로그는 사람이 보는 것이고, 모델이 매 턴 숫자를 보는 Freehand 계량기와는 다르다. 모델이 자기 대화 기록을 직접 편집하는 기능은 Claude Code의 확인된 기능 목록에 없다. W45 TokenEconomizer는 턴 예산을 바깥에서 정해 줬고, Freehand는 숫자만 보여 주고 결정을 모델에 맡긴다. 두 방식은 정반대이므로 어느 쪽이 맞는지는 이 시스템에서 직접 재야 한다."
+        ],
+        "related_work": {
+          "prior": [
+            {
+              "title": "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering",
+              "id": "NeurIPS 2024 (arXiv 2405.15793)",
+              "relation": "특화 도구 인터페이스(ACI)가 에이전트 성능을 높인다는 대표 입장이다. 같은 계열의 mini-swe-agent가 bash 전용 기준선으로 쓰였다. Freehand는 특화 도구가 행동·관찰 공간을 묶는다고 반박한다(논문 참고문헌 [9][10])."
+            },
+            {
+              "title": "What I learned building an opinionated and minimal coding agent (Pi)",
+              "id": "블로그, M. Zechner 2025-11-30 (논문 참고문헌 [4])",
+              "relation": "저자들이 미니멀 방향의 개념적 선행이라 부르는 Pi 하니스의 설계 글이다. 평가에서 Pi는 가장 강하고 싼 기준선이었다. 10개 중 4개 설정에서는 Freehand와의 차이가 1-2pp에 그쳤고, 이 차이는 모두 유의하지 않았다."
+            },
+            {
+              "title": "Meta-Harness: end-to-end optimization of model harnesses",
+              "id": "arXiv 2603.28052",
+              "relation": "실행 기록으로 하니스를 자동 최적화·진화시키는, 더 두꺼운 외부 프리셋 쪽 연구 흐름이다. Freehand는 반대 방향으로 간다고 6장에서 대비한다. 우리 W43 분석의 Harness²(2610.14224)도 이 계열이다."
+            },
+            {
+              "title": "Stop comparing LLM agents without disclosing the harness",
+              "id": "arXiv 2605.23950",
+              "relation": "하니스 선택이 모델 차이보다 클 수 있고 순위를 뒤집는다고 보이며, 강한 외부 제어가 여전히 필요하다고 결론짓는다. Freehand는 프런티어 모델에서는 이 결론이 반대로 나온다고 도전한다."
+            },
+            {
+              "title": "Beyond the model: demystifying harness effects in software engineering agents",
+              "id": "arXiv 2609.32459",
+              "relation": "비추론 오픈 모델에서는 복잡한 하니스가 능력을 키운다는 결과다. Freehand 저자들은 이를 하위 티어에서 프리셋이 목발 역할을 한다는 자신들의 crutch-to-cage 가설과 맞는 결과로 해석한다."
+            }
+          ],
+          "followup": []
+        },
+        "claude_note": "새로운 점은 도구 개수를 줄였다는 데 있지 않다. 하니스가 미리 내리던 세 결정(전략, 실행 시간, 기억)을 모델에 돌려주고, 대신 지렛대 세 가지를 쥐여 준다는 데 있다. timeout_s를 직접 정하는 bash 하나, 네이티브 형식 transcript.json을 직접 편집하는 메모리, 매 턴 붙는 한 줄 계량기다. 이 원칙을 5개 벤치마크, 11개 설정, 191라운드에서 개발사 자체 하니스와 직접 맞붙인 규모도 새롭다. 가장 강한 증거는 집계 수준이다. first-party 대비 +5.1pp(p<0.001)에 비용 -45.4%였고, Codex 프롬프트와 도구를 되돌려 넣으면 비용이 1.5-1.7배로 뛰었다. 약한 곳은 여럿이다. 개별 설정 중 Holm을 통과한 것은 4/11뿐이다. 계량기·메모리·타임아웃을 하나씩 뺀 ablation이 없고, 자기관리를 빼도 점수 차가 없었다(동등성은 ALE에서만 확인). 기준 하니스의 권한·샌드박스 설정은 기술되지 않았다. API 한도로 종료된 과제를 뺀 저자 민감도 분석에서는 OSWorld Astra의 Codex 대비 우위가 2.2pp로 줄고, OSWorld Opus에서는 Pi가 0.6pp 앞선다. 하위 티어와 bash 전용 비교는 TB4 한 벤치마크에서만 했다. 저장소 코드상 벤치마크 계량기의 달러는 Astra 정액 단가가 기본값이므로, Opus 실행에서 모델이 실제 비용을 봤는지도 확인되지 않는다. 헤드라인은 프런티어 모델, high effort, 격리 컨테이너, 헤드리스 Harbor 어댑터라는 조건에 묶여 있다. 같은 원칙이 Sonnet 5.5에서는 6.7pp 손해였다. 인용할 때는 v2 기준으로 '11개 설정 평균 5.1pp 향상, 작업당 API 비용 45% 절감'이라 쓰고, 49%는 v1 수치라고 밝힌다. 속도는 '44개 공통 과제 lockstep 재실행에서 다른 하니스가 평균 17-62% 더 걸렸다'로 한정한다. 주표 정규화 시간은 first-party 대비 차이가 유의하지 않고(p=0.380), Pi(p<0.001)와 DeepSeek Harness(p=0.010) 대비로만 유의하게 빠르다. 자기 메모리는 정확도가 아니라 비용 장치로 인용하는 것이 정확하다. 후속 연구는 arXiv API 검색과 12월 하니스 논문 4편 본문 확인에서 이 논문을 인용한 사례를 찾지 못했다.",
+        "analyzed_at": "2026-12-14"
+      },
+      "learning": {
+        "key_terms": [
+          {
+            "term": "Agent Harness",
+            "gloss": "모델을 감싸 프롬프트·도구·메모리·실행 루프를 제공하는 실행 골격. Claude Code·Codex·Gemini CLI가 대표적인 공식 하니스다"
+          },
+          {
+            "term": "Threshold Compaction",
+            "gloss": "컨텍스트가 정해진 길이를 넘으면 자동으로 요약·압축해, 무엇을 기억할지 하니스가 정하는 방식"
+          },
+          {
+            "term": "Bitter Lesson",
+            "gloss": "사람이 시스템에 넣은 지식은 처음엔 도움이 되지만 결국 계산을 활용하는 일반적 방법에 추월당한다는 관점"
+          }
+        ],
+        "recall_quiz": {
+          "question": "Freehand의 '자기 메모리'는 실제로 무엇이며, 자기관리(대화 기록 편집과 상태 줄)를 90% 자동 요약으로 바꾼 실험에서는 무엇이 달라졌는가?",
+          "answer": "별도 메모리 도구가 아니라 모델이 bash로 직접 편집하는 대화 기록 파일(transcript.json)이다. 자동 요약으로 바꿔도 점수 차는 보이지 않았고 비용만 늘어(ALE에서 18%), 정확도 장치라기보다 비용 장치에 가깝다(W51 심층 분석 기준)."
+        },
+        "spaced_review": {
+          "flag": false,
+          "review_due": null
+        }
+      }
+    },
+    {
+      "id": "2610.14224",
+      "title": "Harness^2: Recursive Agent Harnessing for an Open World",
+      "title_ko": "Harness²: 열린 세계를 위한 재귀적 에이전트 하니스 개선",
+      "authors": [
+        "Ruiyao Xu",
+        "Yanfei Chen",
+        "Zhongying CuiZhu",
+        "Bhavana Dalvi Mishra",
+        "Yifei Ming",
+        "Han Yu",
+        "Rujun Han",
+        "Chen-Yu Lee",
+        "Tomas Pfister"
+      ],
+      "published_at": "2026-10-08T20:00:00.000Z",
+      "rank": 4,
+      "raw": {
+        "summary": "LLM agents' capabilities depend not only on their underlying models but also on their execution harnesses. Recursive self-improvement (RSI) offers a promising approach to automatically evolve these harnesses. However, deploying RSI in open-world settings still faces two critical challenges. First, open-world tasks are typically unseen during the harness design phase and novel at test time, leaving no ground-truth verifiers to reliably guide online harness edits. Second, the RSI process remains highly task-specific and fails to generalize to novel scenarios. We introduce Harness^2, a plug-and-play, recursive agent harnessing framework that addresses these challenges through two connected levels of recursion. Task-level recursion refines the current task's harness using a contrastive Propose-Probe-Compose step that reliably guides edits without ground-truth verifiers, and can be scaled further via parallel or sequential recursion. Harnessing-level recursion then extracts experience from these edits to update a continual improvement harness, enabling the agent to better adapt to future tasks. Across three professional benchmarks and four model-harness configurations, a single step consistently improves GLM-5 and Gemini 3.5 Flash over their base harnesses, yielding gains of up to 11.5 points on WorkBuddy-Bench, 4.5 points on JobBench, and 11.8 percentage points on LAB, with further gains as the task-level recursion budget increases.",
+        "ai_summary": "Harness² improves agent execution harnesses through recursive task-level refinement and continual harness-level learning, boosting performance across benchmarks without ground-truth verifiers.",
+        "ai_keywords": [
+          "recursive self-improvement",
+          "LLM agents",
+          "execution harnesses",
+          "Harness²",
+          "Propose-Probe-Compose",
+          "task-level recursion",
+          "harnessing-level recursion",
+          "continual improvement harness"
+        ],
+        "upvotes": 83,
+        "num_comments": 5,
+        "github_repo": "https://github.com/google-research/harness2",
+        "github_stars": 30673,
+        "project_page": "https://harness2.github.io/"
+      },
+      "links": [
+        {
+          "rank": 1,
+          "label": "HF 토론·요약",
+          "url": "https://huggingface.co/papers/2610.14224"
+        },
+        {
+          "rank": 2,
+          "label": "arXiv 초록",
+          "url": "https://arxiv.org/abs/2610.14224"
+        },
+        {
+          "rank": 3,
+          "label": "PDF 원문",
+          "url": "https://arxiv.org/pdf/2610.14224"
+        },
+        {
+          "rank": 4,
+          "label": "코드(GitHub)",
+          "url": "https://github.com/google-research/harness2"
+        },
+        {
+          "rank": 5,
+          "label": "프로젝트 페이지",
+          "url": "https://harness2.github.io/"
+        }
+      ],
+      "classify": {
+        "categories": [
+          "LLM/Agents"
+        ],
+        "primary_category": "LLM/Agents",
+        "topic_tags": [
+          "agent-harness",
+          "self-refinement",
+          "agentic-workflow",
+          "test-time-compute"
+        ],
+        "method_tags": [
+          "inference-time",
+          "prompting"
+        ],
+        "modality": [
+          "text"
+        ],
+        "confidence": "high"
+      },
+      "tier1": {
+        "one_liner": "정답 검증기 없이 대조적 제안-시험 실행-조합으로 하니스를 고치고, 그 경험을 다음 과제용 개선 하니스에 쌓는다.",
+        "problem": "LLM 에이전트의 능력은 모델뿐 아니라 실행 하니스에도 달려 있고, 재귀적 자기개선(RSI)은 이 하니스를 자동으로 진화시키는 유망한 방법이다. 그러나 열린 세계의 과제는 하니스 설계 단계에서 보지 못한 새 과제라 온라인 수정을 이끌 정답 검증기가 없고, RSI 과정 자체도 과제마다 특화돼 새 상황으로 일반화되지 않는다.",
+        "approach": "Harness²는 서로 연결된 두 단계의 재귀로 이 문제를 다루는 플러그인형 프레임워크다. 과제 수준 재귀(task-level recursion)는 대조적 Propose-Probe-Compose 단계로 정답 검증기 없이 현재 과제의 하니스 수정을 이끌고, 병렬 또는 순차 재귀로 더 늘릴 수 있다. 하니스 수준 재귀(harnessing-level recursion)는 이런 수정에서 경험을 뽑아 지속 개선 하니스(continual improvement harness)를 갱신해, 에이전트가 이후 과제에 더 잘 적응하게 한다.",
+        "contributions": [
+          "정답 검증기가 없는 열린 세계 과제를 위한 2단계 재귀 하니스 개선 프레임워크(과제 수준·하니스 수준)",
+          "3개 전문 벤치마크와 4개 모델-하니스 구성에서 한 번의 단계(k=1)만으로 GLM-5와 Gemini 3.5 Flash를 기본 하니스보다 일관되게 개선했다고 보고. 단 k=1에도 과제당 실행 4회와 Claude Opus 4.8 편집 세션 3회가 들어간다(W43 심층 분석)",
+          "WorkBuddy-Bench 최대 +11.5점, JobBench 최대 +4.5점, LAB 최대 +11.8%p를 보고했고, 과제 수준 재귀 예산을 늘리면 추가로 개선된다고 밝힘",
+          "Google Research 코드 공개(Apache-2.0, GitHub 약 3.1만 스타)와 프로젝트 페이지"
+        ],
+        "why_now": "W43~W49 7주 연속 오른 뒤 W50은 수집하지 않았고 W51·W52에 연달아 올라 9번째 등장이다(▲82 -> 83, GitHub 스타 약 2.9만 -> 3.1만). 같은 주 Freehand도 2주 연속 올라, 하니스를 스스로 고치는 쪽과 덜어내는 쪽을 계속 나란히 볼 수 있다. W43 심층 분석대로 Harness²의 이득은 더 강한 편집기와 추가 실행을 쓰는 test-time 계산의 대가라는 조건을 함께 읽어야 한다.",
+        "difficulty": "고급",
+        "recommended_reader": "에이전트 하니스나 스킬을 반복 개선하는 개발자, 검증기 없는 자기개선에 관심 있는 학습자",
+        "field_tags": [
+          "에이전트하니스",
+          "재귀적자기개선",
+          "검증기없는개선",
+          "지속개선"
+        ],
+        "interest": {
+          "upvotes": 83,
+          "num_comments": 5,
+          "github_stars": 30673
+        }
+      },
+      "tier2": {
+        "method_detail": "하니스 편집(harness edit)은 고정된 모델을 둘러싼 8개 파일 구성요소의 diff다(Table 5). AHE의 파일 분해에 1개를 더해 다음 8개로 이뤄진다.\n- 매 호출 상시 주입: systemprompt.md, guardrails.md, LongTermMEMORY.md, tool_guidance.md\n- 호출 시 로드: skills/<n>/SKILL.md\n- bash로 실행: scripts/*.py\n- 별도 컨텍스트: sub_agents/<n>/AGENT.md\n- 도구 루프 안의 훅: plugin/*.ts\n즉 프롬프트·도구·제어 흐름·메모리를 모두 포함한다. Codex 기반에서는 상시 텍스트가 AGENTS.md 하나로 합쳐지고, 훅은 Claude Code 훅 스키마를 따르는 .codex/hooks.json으로 바뀐다(저장소 prompts.py).\n\nPropose: 먼저 현재 하니스로 참조 실행을 돌린다. 편집기(Claude Opus 4.8, OpenCode 위 에이전트 세션)는 과제·하니스·궤적·산출물·라이브러리를 파일로 받아 후보 2개를 만든다. INV 후보는 도구 오류·반복 작업·완료 확인 같은 도메인 무관 절차 결함을 맡고, DOM 후보는 산출물 구조·결정 규칙 같은 실무 지식을 맡는다. 프롬프트의 지시는 네 가지다. 모든 편집은 궤적의 특정 순간에 근거해야 한다. 우선순위는 실행 간 불일치, 반복 실패, 잠재 위험 순이다. 상시 텍스트보다 skill·script·plugin을 먼저 쓴다. 기본 실행이 발견한 이 작업공간의 검증된 사실(파일 간 키 매핑 등)은 하니스에 직접 적는다.\n\nProbe: 각 후보를 같은 과제·모델·환경에서 1회 실행해 참조 실행과 궤적·산출물을 비교한다. 이때 쓰는 신호는 정답이 아니라 행동 대조(behavioral contrast)이고, 이를 판단하는 것은 실행 기록을 읽는 LLM 편집기다. 저자도 이 대조가 정답을 검증하지 않는다고 적는다(2.2.1). 구성기 프롬프트는 후보 간 일치를 독립 증거가 아니라 지지로만 보라고 하고, 불일치가 나오면 투표하지 말고 궤적을 다시 보라고 지시한다. 채점 결과는 guard가 컨텍스트에 들어오지 못하게 막는다.\n\nCompose: 구성기는 참조·후보·diff·실행 기록을 보고 병합, 한 후보 채택, 수정, KEEP_BASE 중 하나를 고른다. 결정은 kept|revised|dropped -> 편집 -> 근거 형식으로 기록한다. 기본 실행에서 반복된 실패는 강한 근거로, 후보의 1회 실행 결과는 약한 근거로 본다. 산출물을 못 낸 실행과 엮인 편집은 위험(UNSAFE)으로 표시한다. 구성된 하니스를 다시 실행한 결과가 제출물이 된다.\n\n예산 k: 병렬 재귀는 기본 실행 k개, INV·DOM 후보 각 k개, 전체 풀을 보는 독립 구성 k개를 만든다. 폭을 넓히는 방식이며 집단 갱신은 1회다. 순차 재귀는 PPC를 k번 이어 이전 체크포인트와 누적 증거를 넘긴다. 깊이를 늘리는 방식이다. 두 방식 모두 과제당 실행 4k회와 개선 세션 3k회를 쓴다(저장소 ledger.py). k>1이면 선택기가 익명화된 최종 산출물 k개 중 하나를 고르고, k=1은 선택 없이 실행 4회와 세션 3회다.\n\n하니스 수준 재귀: 제출 후 Reflector가 전체 기록을 읽고, 변경된 구성요소마다 편집 효과를 helped/hurt/no observed effect/confounded로 판정한다. 그다음 cue·lesson·evidence·confidence로 된 교훈을 1개 쓰거나 NO_ENTRY를 낸다. 도메인별 라이브러리에는 채택된 하니스의 전체 트리, EXPERIENCE.md, INDEX.md가 쌓인다. 코드에서는 교훈이 없으면 항목 자체를 추가하지 않는다(library.py has_experience). 다음 과제는 다시 H0에서 시작하고, 편집기는 라이브러리 구성요소를 복사해 수정할 수 있지만 이전 과제의 사실은 다시 검증해야 한다. 모델 가중치와 단계 프롬프트는 고정되고 라이브러리만 바뀐다.",
+        "experiment_setup": [
+          "구성은 4개로, 실행기(executor) 2개(Gemini 3.5 Flash, GLM-5, 가중치 고정)와 기본 하니스 2개(OpenCode, Codex CLI)의 조합이다. 편집기와 선택기는 Claude Opus 4.8이고 OpenCode 안에서 high reasoning effort로 돈다(D.2). 메인 표(Table 1, 2)의 Harness²는 k=1이다. '+ Recursion' 행은 병렬 재귀 k=5에서 평균이 얼마나 바뀌었는지를 적은 것이다(3.1).",
+          "반복 실행: 독립 스트림 3회의 평균과 SD를 보고하며, 스트림마다 과제 순서를 섞는다. 라이브러리는 벤치마크 도메인마다 빈 상태에서 시작해 과제가 끝날 때마다 갱신된다(3.1, 부록 B, D.2). 저장소 문서에 따르면 --seed는 과제 순서만 섞고 모델 샘플링은 통제하지 않는다(docs/EXPERIMENTS.md). 본문과 부록에서 'significan', 'p-value', 'confidence interval'을 검색했지만 유의성 검정은 없었다.",
+          "실행 상한: 롤아웃 1회는 200 model turns, 3,600초까지다. WorkBuddy는 컨테이너 타임아웃을 기본값의 2배로 쓴다. 롤아웃은 다른 과제의 기억 없이 돈다(D.1). 편집 세션 상한은 논문에서 확인되지 않는다. 코드 기본값은 steps=120, timeout=3600이다(core/spec.py ChannelSpec).",
+          "베이스라인(부록 C)은 모두 같은 실행기, 초기 하니스, 테스트 스트림, 심사기를 쓰고, 수정과 반성에는 Opus 4.8을 쓴다. 비교 대상은 다섯 가지다.\n- Base harness.\n- ReasoningBank: gemini-embedding-001로 같은 도메인에서 가장 비슷한 과거 과제의 기억 항목을 최대 3개 꺼내 쓰고, 정답 없는 self-judge를 둔다.\n- Meta-Harness: 오프라인 방식이다. WB/JB에서는 train half로 10 iterations x 2 candidates x 3 replicates, margin 0.01을 쓰고, LAB에서는 24-task dev set을 쓴다.\n- Harness Scaling: 과제별로 수정 루프를 돌리고 상태를 다음 과제로 넘기지 않는다. k=1에서는 기본 롤아웃 1회, 수정 세션 1회, 배포 롤아웃 1회다.\n- Best-of-k: 기본 하니스를 k회 실행하고 같은 선택기로 하나를 고르며, 그림 5에만 나온다.",
+          "비용 측정: 그림 6은 Gemini/OpenCode 구성의 JobBench와 WB에서 최종 제출 전까지 쓴 전체 토큰(실행 + 개선)을 로그축으로 그린다. ReasoningBank, Harness Scaling, Harness²는 k=1과 k=5 두 점씩, Meta-Harness는 한 점이 표시된다. 본문에는 방법별 토큰 절대값, 과제당 시간, USD가 없다. 'hour', 'minute', 'latency', 'cost', 'USD'로 검색했을 때 찾은 것은 지연에 대한 정성 문장뿐이다. 코드 ledger는 세션별 usd를 기록하지만 논문은 이 값을 보고하지 않는다. 모델 호출 수는 저장소 기준으로 과제당 롤아웃 4k회와 에이전트 개선 세션 3k회이고, 여기에 선택 1회(k>1일 때)와 반성 1회가 더해진다. 세션 안의 턴 수는 보고되지 않는다.",
+          "Ablation(Table 3)은 Gemini 3.5 Flash/OpenCode, k=1 조건에서 WB 3개 도메인 평균과 JobBench로 세 가지를 비교한다.\n- w/o library\n- w/o scoping: INV/DOM 대신 일반 편집기 2개를 쓴다.\n- w/o composition: 구성 없이 근거가 더 나은 후보 하나만 반환한다.\n구성요소 제거(Table 6)는 k=5로 개선한 하니스에서 prompt*, skills, scripts를 빼고, 개선 과정을 다시 돌리지 않은 채 재평가한다.",
+          "추가 분석은 다음과 같다.\n- 그림 5: k=1..5에서 병렬 재귀와 순차 재귀를 ReasoningBank, Harness Scaling, Best-of-k와 비교한다. WB-code와 WB-office만 다루며, 수치로 보아 Gemini/OpenCode 구성이다.\n- 그림 7: 실행 없는 직접 편집에서 라이브러리 없음, k=1 라이브러리, k=5 라이브러리를 비교하고, JB -> WB 라이브러리 전이도 다룬다.\n- 그림 8: 같은 모델을 실행기이자 편집기로 쓴 5개 모델 결과다(k=2).\n- 그림 11: leave-one-out 재실행.\n- 그림 12: 다른 실행기로의 전이.\n- 그림 13: 상용 하니스(CodeBuddy, OpenCode, Codex, Claude Code) 비교.\n- Table 7: 도구 호출 수와 오류율.\n- 그림 14: 실패 사례 9건.",
+          "누출 방지(D.2, 부록 H, 저장소 core/context.py): 채점 판정, rubric, 점수가 든 작업 디렉터리는 넘기지 않도록 guard가 막는다. 모든 프롬프트에는 rubric이 없다는 문장이 들어간다. WB-code subset에서만 편집기에게 산출물 파일 본문을 숨기고 파일 목록만 보여 준다(workbuddy.py proposer_deliverables). 편집기에게 주는 안내 문자열은 이 경로로 예전에 채점기의 pass rate가 노출된 적이 있다고 적고 있다. 릴리스에서 실행기의 네트워크 접근은 제한되지 않는다. 논문 실험의 네트워크 정책은 본문과 부록에서 'network', 'internet', 'egress'로 검색했지만 기술이 없었다.",
+          "저장소 공개 범위: Apache-2.0, v0.1.0이고 Python 3.12-3.13과 POSIX 환경을 요구하며 README는 Linux를 명시한다. 실행기는 OpenCode와 Codex만 지원하고, 모델 경로는 Vertex AI(ADC 인증)가 기본이다. 편집기 채널은 코드에 opencode와 claude_cli 두 가지가 있다. claude_cli는 'claude --dangerously-skip-permissions -p'를 Vertex 환경변수로 부르고 ANTHROPIC_API_KEY 등을 환경에서 지운다. 기본 채널은 opencode다(config.py DEFAULT_PROPOSER_CHANNEL). 자격 증명이 필요 없는 결정론적 데모(harness2-demo)가 있다. WorkBuddy setup은 실행기가 google-vertex/gemini 계열일 때만 진행된다(install.py). 'glm'을 grep했을 때 README의 결과 문장 말고는 GLM-5 실행 경로나 설정을 저장소 텍스트 파일에서 찾지 못했다."
+        ],
+        "datasets": [
+          {
+            "name": "WorkBuddy-Bench (Tencent, Team et al. 2026, arXiv 2607.20911)",
+            "domain": "사무형 산출물: Code(개발자·알고리즘·제품·운영·QA 5개 역할), Web(페이지 상호작용·시각화·문서 변환 등 7개 범주), Office(데이터 파일·문서·워크스페이스 자동화)",
+            "scale": "Code 80, Web 70, Office 50 과제를 범주별로 반으로 나누고, 테스트 절반 40/35/25 = 100과제만 보고한다. 채점은 벤치마크의 복합 verifier로, 결정론적 검사(숨겨진 테스트, 파일·구조 검사)에 LLM/VLM 심사 항목을 섞는다. 심사 모델은 Gemini 3.5 Flash이고 과제 점수는 통과한 검사의 비율이다. 저자가 만든 벤치마크가 아니며, 업스트림 라이선스는 EU 지역 제한이 있는 Tencent 자체 라이선스다(부록 B, 저장소 BENCHMARKS.md)."
+          },
+          {
+            "name": "JobBench (Li et al. 2026, arXiv 2605.26329, Job-Bench/job-bench-eval)",
+            "domain": "입력 문서를 받아 요청된 산출물을 만드는 7개 직업군의 전문 업무",
+            "scale": "65과제를 31/34로 고정 분할하고 테스트 34과제를 보고한다. 산출물은 가중치가 있는 rubric으로 Claude Opus 4.8이 LLM 심사한다(편집기·선택기와 같은 모델). 점수는 가중 합계를 최대 점수로 나눈 값이다. 저자가 만든 벤치마크가 아니며, RUBRICS.json은 Hugging Face에 공개돼 있다(부록 B, 저장소 EXPERIMENTS.md)."
+          },
+          {
+            "name": "LAB, Harvey Legal Agent Benchmark (Harvey AI 2026, harveyai/harvey-labs)",
+            "domain": "법률 업무: 24개 실무 분야, 4개 작업 유형(analyse, draft, review, research)",
+            "scale": "논문 기준 1,251과제다(저장소 EXPERIMENTS.md는 전체 스트림을 1,143과제로 적어 수치가 다르며 이유는 확인되지 않음). Niklaus(2026)의 분할을 따라 100과제 held-out test만 보고하고, 24과제 dev set은 Meta-Harness 탐색에만 쓴다. 실행 가능한 검사 없이 Claude Sonnet 4.6이 과제별 기준으로 LLM 심사하고, 지표는 기준별 통과율인 Partial이다. 저자가 만든 벤치마크가 아니다(부록 B)."
+          }
+        ],
+        "limitations": {
+          "by_authors": [
+            "재귀 정제 비용(부록 F 'Cost of recursive refinement'): 후보를 제안·탐침·구성하려면 실행과 편집 세션이 추가로 필요하고, 재귀 예산을 늘리면 추론 비용도 커진다. 병렬 세션으로 지연은 줄일 수 있지만 계산량 자체는 줄지 않는다. 실험은 제한된 예산 범위에서 trade-off를 보여 줄 뿐이고, 보편적인 최적 배분을 확립하지는 않았다고 저자가 적는다.",
+            "실행 기반 피드백의 한계(부록 F 'Execution-based feedback', 2.2.1): 정답 감독이 없어서 정제는 행동 대조와 모델 판단에 기댄다. 이 신호는 실행 간 변동성과 모델들이 공유하는 편향에 민감하다. 또 채택한 변경이 옳다는 것도, 다른 과제로 전이된다는 것도 보장하지 않는다.",
+            "Leave-one-out 재실행(E.2, 그림 11)의 WB 77.5 -> 79.4, JB 36.0 -> 37.7에 대해 저자는 두 가지 단서를 단다. 재실행은 이후 과제의 항목까지 볼 수 있으므로 온라인 이득의 추정치가 아니라 오프라인 재사용 분석이다. 반복 실행 자체가 차이에 기여했을 수도 있다.",
+            "구성요소 제거(E.1, Table 6)에서 skills -5.3, scripts -3.7, prompt* -1.5가 나왔다. 저자는 이 결과가 여러 구성요소 그룹의 기여를 지지할 뿐 효과가 합산된다는 근거는 아니라고 적는다. 상용 하니스 비교(E.5, 그림 13)의 +4.6/+5.8/+4.9에도 정제가 추가 test-time compute를 쓴다는 단서를 붙인다.",
+            "실패 분석(E.6, 그림 14): 저자는 참조 실행보다 점수가 낮아진 9건을 세 유형으로 나눈다. 첫째, 선택기가 약한 후보를 고른 경우다(WB-code에서 95점 후보 대신 55점 후보, LAB에서 coverage가 좁아져 54 -> 26). 둘째, 잘못된 전제가 모든 후보로 퍼진 경우로 2-11점을 잃었다. 셋째, 결과 변동, 심사기 판정 누락, 평가 기준과 무관한 편집 때문에 원인을 가리기 어려운 경우다. 저자는 coverage와 정밀도의 균형을 맞춘 선택, 공유된 가정을 흔드는 probe, 편집 효과와 결과 변동을 구분하기 위한 반복 실행이 필요하다고 적는다. 다른 실행기로의 전이(E.3)에서도 이득이 실행기와 도메인에 따라 크게 다르다고 밝힌다.",
+            "릴리스 단서와 향후 과제(README 'Web access', docs/EXPERIMENTS.md, 부록 G): 실행기 네트워크는 제한되지 않고 Codex는 sandbox를 끈 채 돈다. 릴리스 검증 실행에서는 Codex 롤아웃이 지시 없이 JobBench rubric을 내려받았다고 문서에 적혀 있다. 부록 G는 라이브러리가 단순한 색인 구조라 커지면 통합·갱신이 필요하다고 쓰고, 재귀 형태와 예산을 미리 고정한다는 점도 앞으로 풀 과제로 든다."
+          ],
+          "by_claude": [
+            "test-time compute와 하니스 개선 효과가 섞여 있다. k=1이어도 같은 과제를 기본 실행 1회와 후보 실행 2회로 미리 돌린 뒤 최종 실행 결과를 제출한다(롤아웃 4회, Opus 4.8 세션 3회). 편집기 프롬프트는 기본 실행에서 알아낸 작업공간 사실을 하니스에 적으라고 요구한다. 그런데 메인 표의 Base는 실행 1회이고, 표 안의 test-time 대조군인 Harness Scaling k=1도 롤아웃 2회와 세션 1회로 Harness²보다 적게 쓴다. 계산량 비교 근거는 두 가지다. 첫째, 그림 6(Gemini/OpenCode, JB·WB)은 실행과 개선을 모두 센 토큰 기준 비교다. 저자는 Harness² k=1과 k=5가 모두 경험적 Pareto frontier 위에 있다고 적는다. 그림을 읽으면 k=1은 토큰 규모가 비슷하거나 더 큰 ReasoningBank k=5, Harness Scaling k=5보다 이득이 크고, Meta-Harness보다 훨씬 적은 토큰으로 이득이 더 크다. 이는 저자에게 유리한 근거다. 둘째, 그림 5의 Best-of-k는 같은 k에서 롤아웃을 k회만 쓰므로 계산량을 맞춘 대조가 아니다. 저자는 k=2의 두 재귀 형태가 두 도메인 모두에서 k=5의 모든 베이스라인보다 높다고 적는다(4장, Best-of-5 포함). 다만 롤아웃 수를 4회로 맞추면 WB-code에서 Best-of-4(판독 약 77.0)가 Harness² k=1(76.5)과 비슷하거나 약간 높다. WB-office에서는 Best-of-4(약 78.3)가 k=1(79.5)보다 낮다. Best-of-k 막대는 Code에서 k=4에서 k=5로 가며 약 77.0 -> 74.9로 떨어질 만큼 자체 변동도 크다. k=5 병렬(80.8/83.4)은 Best-of-5(판독 약 75/80)보다 분명히 높다. LAB과 GLM-5·Codex 구성에서는 계산량 비교가 없다.",
+            "심사기가 개선기나 실행기와 같은 계열인 경우가 많다. JobBench 심사기 Claude Opus 4.8은 편집기·구성기·선택기와 같은 모델이다. LAB 심사기 Claude Sonnet 4.6도 편집기와 같은 Claude 계열이다. WB 심사기 Gemini 3.5 Flash는 Gemini 구성의 실행기와 같은 모델이다. 예외는 GLM-5 실행기의 WB 결과다. 이 구성에서는 심사기(Gemini)가 실행기(GLM-5)와도 편집기(Opus)와도 계열이 다르고, WB 채점에는 숨겨진 테스트 같은 결정론적 검사도 섞여 있다(부록 B). 그런데도 이 구성의 향상이 가장 크다(+11.5/+10.9). 따라서 같은 계열 심사기 문제는 JB·LAB 전체와 Gemini 구성의 WB에 해당한다. 저장소의 JobBench 선택기 블록(harness2/benchmarks/jobbench.py)에는 'material beyond what was asked costs nothing here'라는 coverage 우선 지시가 있다. 다만 선택은 k>1에서만 실행되므로, 이 지시가 영향을 줄 수 있는 것은 + Recursion(k=5) 같은 결과이고 k=1 메인 수치는 아니다. 논문은 이 겹침을 따로 분석하지 않으며, 이것만으로 편향을 입증할 수는 없다.",
+            "통계 근거가 약하다. 독립 스트림은 3개이고, seed는 과제 순서만 섞는다(docs/EXPERIMENTS.md). 유의성 검정은 없다. Gemini/Codex JB의 +1.4(SD 2.6/3.5)와 GLM-5/Codex JB의 +1.2(SD 2.3/0.2)는 SD 안에 든다. Gemini/OpenCode에서 Meta-Harness와의 차이도 WB 1.1, JB 0.2에 그친다. Ablation(Table 3)과 하니스 수준 재귀 분석(그림 7, 11)은 모두 Gemini 3.5 Flash/OpenCode 단일 구성이고 SD도 없다. 따라서 '일관된 향상'은 평균 기준으로만 성립한다.",
+            "논문 실험의 누출 통제가 보고되지 않았다. 본문과 부록에서 'network'를 검색하면 Figure 17 사례 설명의 1건만 나오고, 'internet', 'sandbox', 'firewall'은 0건이다. 실험 네트워크 정책은 기술되지 않는다. 릴리스 문서는 rubric을 내려받은 사례를 인정하고 사용자에게 egress 차단을 권한다. 저장소 core/context.py의 안내 문자열에는 과거 WB-code 산출물 경로로 채점기 pass rate가 노출된 적이 있다는 기록이 있다. 논문 수치가 이런 경로를 막은 뒤에 나온 것인지는 원문만으로 확인할 수 없다.",
+            "메인 결과의 편집기는 실행기보다 강한 Opus 4.8이다. 따라서 이득의 일부는 강한 모델의 지식이 하니스 파일로 증류된 결과일 수 있다. 그런데 같은 모델이 스스로 편집한 그림 8(k=2)의 근거는 엇갈린다. Gemini 3.5 Flash는 JB +0.9로 Opus가 편집한 k=1의 +4.5보다 작지만, WB에서는 +5.9로 +5.1보다 크고 LAB에서는 +1.7 대 +2.0이다. GLM-5는 WB +4.1로 Opus 편집 +11.5보다 훨씬 작지만 LAB에서는 +13.7로 +11.8보다 크다. k가 2와 1로 달라 직접 비교도 아니다. 이 밖에 논문과 코드가 어긋나는 점이 세 가지 있다. 첫째, 선택 풀이 논문 프롬프트에서는 수정하지 않은 실행을 포함하지만 selection.py에서는 최종 k개뿐이다. 둘째, LAB 과제 수가 논문 1,251개, 문서 1,143개로 다르다. 셋째, 논문의 정확한 test split 파일을 저장소에서 찾지 못했다(scripts/split_tasks.py만 있고, 문서는 생성된 분할이 release asset이 아니라고 밝힌다). 그래서 수치를 정확히 재현하려면 split을 다시 만들어야 한다."
+          ]
+        },
+        "reproducibility": {
+          "code": "공개. https://github.com/google-research/harness2 main 브랜치(확인한 커밋 1cfe254)이고, 버전은 pyproject 기준 v0.1.0이다. GitHub Releases 페이지에는 릴리스가 없다(2026-10-19 확인). PPC 재귀(core/recursion.py), 선택(selection.py), 라이브러리(library.py), 누출 guard(context.py), 단계별 프롬프트(prompts.py), WorkBuddy·JobBench·LAB 어댑터, 자격 증명 없이 도는 결정론적 데모(harness2-demo)가 들어 있다. 논문의 test split 파일은 저장소에서 찾지 못했다(파일 트리에서 split·EXPERIENCE·INDEX 이름 검색). scripts/split_tasks.py로 직접 만들어야 하고, 문서도 생성된 분할이 release asset이 아니라고 밝힌다.",
+          "weights": "해당 없음. 이 방법은 모델 가중치를 고정한 채 하니스 파일만 바꾸며, 학습된 가중치나 체크포인트를 배포하지 않는다. 실행기(Gemini 3.5 Flash, GLM-5)와 개선기(Claude Opus 4.8)는 외부 모델을 API로 부르고, 기본 경로는 Vertex AI(ADC 인증)다. 저장소(커밋 1cfe254)에서 'glm'을 grep하면 텍스트 파일 중 README의 결과 문장만 걸린다. 그래서 GLM-5 실행 설정은 저장소에서 찾지 못했다. 논문 실험에서 채택된 하니스나 라이브러리 산출물이 공개 자산으로 올라와 있는지도 확인되지 않았다. assets 폴더에는 이미지와 영상만 있다.",
+          "data": "세 벤치마크 모두 외부에서 만든 것이고 setup 스크립트가 받아 온다. WorkBuddy-Bench(Tencent)는 업스트림 자체 라이선스로 EU 지역 제한이 있다. JobBench는 Hugging Face에 공개돼 있고 RUBRICS.json도 공개라서 다운로드 시점 revision이 기록된다. LAB은 harveyai/harvey-labs다.",
+          "license": "Apache License 2.0 (LICENSE 파일에서 직접 확인). 논문 HTML의 라이선스 표기는 CC BY 4.0이다. 벤치마크 데이터는 각 업스트림 라이선스를 따른다.",
+          "note": "Linux와 Python 3.12-3.13만 지원한다(README 'Use Linux, Python 3.12', pyproject 'Operating System :: POSIX'). 그래서 Windows에서는 WSL2 같은 Linux 환경이 필요할 것으로 추정한다. WorkBuddy-Bench는 Docker Engine도 요구한다(docs/BENCHMARKS.md, docs/SETUP.md). 실행기 하니스는 OpenCode와 Codex만 지원하고, Claude Code는 실행기로 지원하지 않는다. 편집기 채널은 opencode(기본)와 claude_cli 두 가지다. claude_cli는 'claude --dangerously-skip-permissions'를 Vertex를 거쳐 부르고 ANTHROPIC_API_KEY는 환경에서 지운다(core/proposer.py). 실행기 네트워크가 제한되지 않으므로, 문서(docs/EXPERIMENTS.md 'Web access')는 평가 전에 huggingface.co, github.com 등으로 나가는 egress를 도구 설정이 아니라 네트워크 수준에서 차단하라고 권고한다. 비용 기록은 코드 ledger에 남지만, 논문에는 USD와 시간이 보고되지 않는다."
+        },
+        "my_learning_points": [
+          "스킬 개선 루프의 제안 단계를 '범위가 다른 서브에이전트 2개와 구성 서브에이전트 1개'로 나눠 볼 수 있다. 첫 번째 서브에이전트는 도구 오류·반복 작업·완료 확인 같은 절차 결함(INV)만 고친다. 두 번째는 산출물 구조·도메인 규칙(DOM)만 고친다. 두 서브에이전트에는 '편집마다 실행 로그의 특정 순간을 근거로 적어라'라는 조건을 단다. 세 번째 서브에이전트는 두 diff와 실행 기록을 보고 병합, 한쪽 채택, 수정, KEEP_BASE 중 하나를 고르고, 결정을 kept|revised|dropped -> 편집 -> 근거 형식으로 남긴다. 근거: Table 3에서 scoping을 빼면 -2.9/-3.7, composition을 빼면 -1.6/-1.9다(Gemini/OpenCode 단일 구성, SD 없음). 적용 조건: k=1이어도 실행 4회와 세션 3회가 들고, 토큰은 Base의 약 6-8배다(그림 6 판독). 따라서 매주 돌리는 핵심 스킬처럼 반복 가치가 큰 것에만 쓰는 편이 현실적이다.",
+          "스킬이나 프롬프트를 자동으로 고칠 때는 두 가지를 지킨다. 편집에 실행 근거나 축적된 경험을 붙이고, 채점 기준이 새지 않게 막는다. 근거: 실행·후보·라이브러리 없이 직접 편집하면 WB-code가 73.4 -> 63.2, Web이 69.9 -> 65.0으로 떨어졌다(그림 7). 다만 같은 조건에서 Office는 74.0 -> 77.1로 올랐다. 실행 없이 편집해도 k=5 라이브러리를 주면 세 도메인 모두 기본보다 높았다(그림 7 막대 수치). 그러니 '실행 없는 편집은 항상 해롭다'가 아니라 '근거도 경험도 없는 편집은 위험할 수 있다'로 읽는 것이 정확하다. 누출 쪽으로는, 릴리스 검증에서 Codex 롤아웃이 지시 없이 JobBench rubric을 내려받은 사례가 있다(docs/EXPERIMENTS.md). Claude Code에서는 두 가지를 설정할 수 있다. 첫째, settings.json permissions의 deny에 정답·평가 파일 경로의 Read와 huggingface.co·github.com 대상 WebFetch를 넣는다. 둘째, PreToolUse hook으로 평가용 디렉터리 접근과 Bash의 curl·wget 호출을 차단한다. 다만 WebFetch deny만으로는 Bash를 통한 우회를 막지 못한다. 저장소 문서도 도구 설정보다 네트워크 수준(egress 방화벽, DNS 정책)에서 막으라고 권한다. 심사 모델은 편집 모델과 다른 회사 계열로 두는 편이 낫다. 논문에서는 JobBench(Opus 4.8)와 LAB(Sonnet 4.6) 심사기가 모두 편집기와 같은 Claude 계열이다. 적용 조건: hook과 permissions는 Windows에서도 동작하지만, 완전한 네트워크 차단에는 Windows 방화벽 규칙 같은 별도 설정이 필요할 수 있다.",
+          "파일 메모리에 교훈을 쌓을 때 Reflector 형식을 빌려 쓸 수 있다. 먼저 편집 효과를 helped/hurt/no observed effect/confounded로 판정하게 한다. 근거가 있을 때만 cue·lesson·evidence·confidence 4필드로 된 항목을 1개 쓰게 하고, 근거가 없으면 NO_ENTRY를 내게 해서 메모리가 부풀지 않게 한다(core/prompts.py, library.py). 다음 작업에서는 이전 항목을 '재검증이 필요한 힌트'로만 주입한다. 근거: 라이브러리를 빼면 -3.1/-1.8이다(Table 3, 실행 포함 k=1). 실행 없이 직접 편집하는 조건(그림 7 왼쪽)에서 k=5 라이브러리는 기본 대비 +0.9/+4.4/+5.1을 준다. k=1 라이브러리는 저자 표현으로 기본 수준을 회복하는 정도다(그림 막대 수치 Code 73.8, Web 72.6, Office 77.5). 또 라인의 절반 이상을 라이브러리 항목에서 가져온 파일은 2-10%뿐이다(그림 10). 그러니 통째로 복사하기보다 참고해서 고쳐 쓰는 방식이 맞다. 적용 조건: 대규모 계산 없이 텍스트 파일과 서브에이전트 1회 호출로 구현할 수 있다."
+        ],
+        "related_work": {
+          "prior": [
+            {
+              "title": "Meta-Harness: End-to-End Optimization of Model Harnesses",
+              "id": "COLM 2026, OpenReview tmbOUyFx3R (Lee et al. 2026b, 논문 참고문헌에 arXiv id 표기 없음)",
+              "relation": "오프라인 하니스 최적화 베이스라인으로, train half에서 점수 신호로 하니스를 탐색한다. LAB Gemini/Codex에서는 Harness²보다 높다(76.5 대 75.6). 그림 6(Gemini/OpenCode, JB·WB)에서는 Harness² k=5보다 토큰을 더 쓰고도 이득이 작다."
+            },
+            {
+              "title": "ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory",
+              "id": "arXiv 2509.25140, ICLR 2026 (Ouyang et al. 2026b, Chen·Han·Lee·Pfister 등 저자 일부가 겹침)",
+              "relation": "정답 없는 self-judge와 기억 검색으로 스트리밍 자기진화를 하는 베이스라인이다. GLM-5/OpenCode LAB에서 71.3을 기록해 Harness²의 71.4와 사실상 같다."
+            },
+            {
+              "title": "Rethinking the Evaluation of Harness Evolution for Agents (Harness Scaling)",
+              "id": "arXiv 2607.12227 (Wang et al. 2026a)",
+              "relation": "과제별로 하니스 수정에 계산을 할당하는 베이스라인이다. 상태를 다음 과제로 넘기지 않는다는 점에서 Harness²의 하니스 수준 재귀와 대비된다. 메인 표에서는 12개 비교 중 7개에서 기본 하니스보다 낮다."
+            },
+            {
+              "title": "Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses (AHE)",
+              "id": "arXiv 2604.25850 (Lin et al. 2026)",
+              "relation": "하니스를 파일 구성요소로 나누는 분해 방식의 출처다. Harness²는 여기에 구성요소 1개를 더해 8개로 만든다(2.1, Table 5)."
+            },
+            {
+              "title": "Recursive Harness Self-Improvement (RHI)",
+              "id": "arXiv 2607.15524 (Lee et al. 2026a)",
+              "relation": "pairwise output judgment를 쓰는 온라인 하니스 RSI 선행 연구로 인용된다(1장, 2.1, 5장, A.1, Table 4). 실험 비교 대상은 아니다. 이름이 비슷한 RRSI(2609.24972)는 본문과 참고문헌에서 'RRSI', '2609.24972'로 검색했지만 인용되지 않았다."
+            }
+          ],
+          "followup": []
+        },
+        "claude_note": "새로운 점은 세 가지다. 첫째, 하니스 편집을 고를 때 정답 검증기 대신 행동 대조를 쓴다. 같은 과제의 기본 실행과, 범위가 다른 후보 2개의 실행을 비교한다. 둘째, 제안을 INV와 DOM으로 범위를 나눠 받고, 구성기가 병합, 채택, 수정, KEEP_BASE 중 하나로 정리한다. 셋째, 채택된 하니스 트리와 근거 있는 교훈만 도메인 라이브러리에 쌓아 다음 과제로 넘긴다. 하니스를 8개 파일 구성요소로 다루는 방식은 Claude Code의 skills, subagents, hooks, 상시 메모리 구조와 거의 그대로 대응해서 실무에 옮기기 쉽다.\n\n증거는 평균 기준으로 일관되지만 강하지 않다. 독립 스트림은 3개이고 유의성 검정이 없으며, 일부 JB 이득은 SD 안에 든다. Ablation과 라이브러리 분석은 단일 구성에서만 했다. LAB의 일부 구성에서는 Meta-Harness나 ReasoningBank와 비슷하거나 더 낮다.\n\n제출물은 같은 과제를 미리 3회 돌려 본 뒤 다시 실행한 결과다. 그래서 이득에는 재시도에 따른 test-time compute 효과와 더 강한 Opus 4.8 편집기의 기여가 섞여 있을 수 있다. 계산량 측면의 근거는 대체로 저자에게 유리하지만 완전하지 않다. 토큰 기준 비교(그림 6, Gemini/OpenCode의 JB·WB)에서 Harness²의 두 점은 Pareto frontier 위에 있고, k=1이 ReasoningBank k=5, Harness Scaling k=5, Meta-Harness보다 효율적이다. 저자는 k=2가 k=5의 모든 베이스라인(Best-of-5 포함)보다 높다고도 적는다. 반면 롤아웃 수를 맞춘 Best-of-4와 비교하면 WB-code에서 k=1의 뚜렷한 우위가 보이지 않는다(그림 5 판독). LAB과 GLM-5·Codex 구성에는 이런 비교가 없다. 같은 모델이 스스로 편집한 결과(그림 8)도 벤치마크마다 Opus 편집보다 크거나 작아서, 증류 효과의 크기는 판단하기 어렵다.\n\n'검증기 없이'라는 주장은 파이프라인 안에 rubric과 점수를 들이지 않는다는 뜻으로는 대체로 맞다. 다만 심사기가 개선기나 실행기와 같은 계열인 경우가 많다(JB Opus 4.8, LAB Sonnet 4.6, Gemini 구성의 WB Gemini 3.5 Flash). 예외인 GLM-5 구성의 WB는 심사기가 실행기·편집기와 계열이 다르고 결정론적 검사도 섞여 있는데, 여기서 향상이 가장 크다(+11.5/+10.9). 이는 같은 계열 심사기의 편향만으로 결과를 설명하기 어렵다는 근거가 된다. 그 밖에 JobBench 선택 프롬프트에 coverage 우선 지시가 있고(k>1에만 해당), 논문 실험의 네트워크 정책은 보고되지 않았다. 그래서 신호가 완전히 독립적이라고 보기는 어렵다.\n\n인용할 때는 이렇게 적는 것이 정확하다. 'Opus 4.8 편집기를 쓰고 과제당 롤아웃 4k회를 들이는 test-time 하니스 정제로, 고정 실행기 2종과 하니스 2종 조합에서 기본 하니스 대비 WB +3.0~11.5점, JB +1.2~4.5점, LAB +2.0~11.8%p(k=1)를 보고함.' 토큰 비용이 Base 대비 k=1에서 약 6-8배, k=5에서 약 30-40배(그림 6 판독)라는 점도 함께 밝혀야 한다.",
+        "analyzed_at": "2026-10-19"
+      },
+      "learning": {
+        "key_terms": [
+          {
+            "term": "Execution Harness",
+            "gloss": "에이전트를 둘러싼 프롬프트·도구·제어 흐름·메모리 같은 실행 골격. 같은 모델이라도 하니스에 따라 성능이 달라진다"
+          },
+          {
+            "term": "Propose-Probe-Compose",
+            "gloss": "범위가 다른 수정 후보 2개(절차 INV, 도메인 DOM)를 제안하고(Propose), 각 후보를 같은 과제에서 1회 실행해 기본 실행과 행동을 대조한 뒤(Probe), 그 근거로 병합·채택·수정·유지를 정하는(Compose) 단계. 정답을 검증하는 대신 LLM이 실행 기록을 읽고 판단한다"
+          },
+          {
+            "term": "Continual Improvement Harness",
+            "gloss": "과제별 하니스 수정에서 얻은 경험을 모아 이후 과제의 하니스 개선에 쓰는 상위 하니스"
+          }
+        ],
+        "recall_quiz": {
+          "question": "Harness²의 하니스 편집이 다루는 8개 파일 구성요소 가운데 매 호출 상시 주입되는 네 가지는?",
+          "answer": "systemprompt.md, guardrails.md, LongTermMEMORY.md, tool_guidance.md다(W43 심층 분석 기준)."
+        },
+        "spaced_review": {
+          "flag": false,
+          "review_due": null
+        }
+      }
+    },
+    {
+      "id": "2612.15631",
+      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "title_ko": "Qwen-SVG: 실행 가능한 코드 하나로 글자·이미지·영상·소리를 함께 생성하다",
+      "authors": [
+        "Zekai Zhang",
+        "Yanran Zhang",
+        "Shengming Yin",
+        "Kun Yan",
+        "Xiao Xu",
+        "Dayiheng Liu",
+        "Bo Zheng",
+        "Chenfei Wu"
+      ],
+      "published_at": "2026-12-08T19:00:00.000Z",
+      "rank": 5,
+      "raw": {
+        "summary": "Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language. To bridge this semantic gap in different representations, we propose executable code as a shared representation. Its elements specify what to render and expose the parameters that control the result. Building on this insight, we introduce Qwen-SVG, which unifies vision, language, and audio generation in a single code generation problem. CodeLanguage represents multilingual text as typeset characters or calligraphic outlines. CodeImage describes objects with paths and gradients, and CodeVideo specifies how those objects move. To bring speech, sound effects, and music into the same code document, we introduce CodeAudio, a compact representation based on the modified discrete cosine transform. A JavaScript renderer synthesizes the waveform from quantized cosine coefficients, adjustable gains, and band energies stored in the code. Across nine tasks, we demonstrate how a common code-generation formulation supports unified multimodal generation. The homepage link is https://github.com/QwenLM/Qwen-SVG",
+        "ai_summary": "",
+        "ai_keywords": [],
+        "upvotes": 97,
+        "num_comments": 6,
+        "github_repo": "https://github.com/QwenLM/Qwen-SVG",
+        "github_stars": 3700,
+        "project_page": "https://qwen.ai/blog?id=qwen-svg&show-html=home"
+      },
+      "links": [
+        {
+          "rank": 1,
+          "label": "HF 토론·요약",
+          "url": "https://huggingface.co/papers/2612.15631"
+        },
+        {
+          "rank": 2,
+          "label": "arXiv 초록",
+          "url": "https://arxiv.org/abs/2612.15631"
+        },
+        {
+          "rank": 3,
+          "label": "PDF 원문",
+          "url": "https://arxiv.org/pdf/2612.15631"
+        },
+        {
+          "rank": 4,
+          "label": "코드(GitHub)",
+          "url": "https://github.com/QwenLM/Qwen-SVG"
+        },
+        {
+          "rank": 5,
+          "label": "프로젝트 페이지",
+          "url": "https://qwen.ai/blog?id=qwen-svg&show-html=home"
+        }
+      ],
+      "classify": {
+        "categories": [
+          "Multimodal",
+          "Vision"
+        ],
+        "primary_category": "Multimodal",
+        "topic_tags": [
+          "multimodal-generation",
+          "code-as-representation",
+          "svg-generation",
+          "audio-generation",
+          "code-generation"
+        ],
+        "method_tags": [
+          "architecture"
+        ],
+        "modality": [
+          "multi"
+        ],
+        "confidence": "medium"
+      },
+      "tier1": {
+        "one_liner": "실행 가능한 코드를 공통 표현으로 삼아 글자·이미지·영상·소리 생성을 하나의 코드 생성 문제로 묶는다.",
+        "problem": "언어는 단어와 구 수준의 명시적 의미를 갖지만, 이미지·영상은 픽셀로, 소리는 파형으로 기록돼 그런 의미 단위가 없다. 그래서 멀티모달 모델은 보통 시각·음향 신호를 잠재 표현으로 압축한 뒤 언어와 정렬하는데, 저자들은 이 표현 사이의 의미 간극을 문제로 본다.",
+        "approach": "Qwen-SVG는 무엇을 그릴지 명시하고 결과를 조절하는 매개변수를 드러내는 실행 가능한 코드를 공통 표현으로 쓴다. CodeLanguage는 여러 언어의 텍스트를 조판된 글자나 서예 윤곽선으로, CodeImage는 경로(path)와 그라디언트로 물체를, CodeVideo는 그 물체가 움직이는 방식을 코드로 기술한다. 소리는 수정 이산 코사인 변환(MDCT)에 기반한 압축 표현 CodeAudio로 같은 코드 문서에 넣고, JavaScript 렌더러가 코드에 저장된 양자화 코사인 계수·이득·대역 에너지에서 파형을 합성한다. 9개 과제에서 공통 코드 생성 방식이 통합 멀티모달 생성을 뒷받침함을 보인다고 밝힌다.",
+        "contributions": [
+          "실행 가능한 코드를 시각·언어·오디오 생성의 공통 표현으로 제안",
+          "CodeLanguage·CodeImage·CodeVideo와 MDCT 기반 CodeAudio로 네 모달리티를 하나의 코드 문서에 담는 형식",
+          "9개 과제에서 하나의 코드 생성 방식으로 통합 멀티모달 생성을 시연(초록에는 수치가 없음)",
+          "QwenLM GitHub 저장소(약 3.7천 스타)와 Qwen 블로그 공개(저장소에는 기술 보고서 PDF와 README만 있고 코드·가중치·라이선스는 없음, 12월 21일 확인)"
+        ],
+        "why_now": "W51에 처음 오른 뒤 2주 연속 등장했고, 업보트가 ▲71 -> 97로 이번 주 재등장 논문 중 가장 많이 늘었다(GitHub 스타 약 3.1천 -> 3.7천). 다만 12월 21일 확인 기준 저장소에는 여전히 기술 보고서 PDF와 README만 있어, 관심은 늘었지만 직접 돌려 볼 코드나 모델은 아직 없다. 1차 카테고리가 멀티모달인 논문은 이번 주 이 한 편이다.",
+        "difficulty": "중급",
+        "recommended_reader": "멀티모달 생성, SVG·벡터 그래픽, 코드 기반 생성에 관심 있는 학습자",
+        "field_tags": [
+          "멀티모달생성",
+          "코드표현",
+          "SVG",
+          "오디오생성"
+        ],
+        "interest": {
+          "upvotes": 97,
+          "num_comments": 6,
+          "github_stars": 3700
+        }
+      },
+      "tier2": null,
+      "learning": {
+        "key_terms": [
+          {
+            "term": "SVG (Scalable Vector Graphics)",
+            "gloss": "도형을 경로·색·그라디언트 같은 명령으로 기술하는 벡터 그래픽 형식. 해상도와 무관하게 렌더링되고 코드로 읽고 고칠 수 있다"
+          },
+          {
+            "term": "MDCT (Modified Discrete Cosine Transform)",
+            "gloss": "오디오 신호를 주파수 성분의 계수로 바꾸는 변환. MP3·AAC 같은 오디오 압축에 쓰이며, CodeAudio는 이 계수를 코드에 담는다"
+          },
+          {
+            "term": "Code as Representation",
+            "gloss": "생성 결과를 픽셀이나 잠재 벡터 대신, 실행하면 결과물이 나오는 코드로 표현하는 방식"
+          }
+        ],
+        "recall_quiz": {
+          "question": "Qwen-SVG의 CodeLanguage·CodeImage·CodeVideo는 각각 무엇을 코드로 기술하는가?",
+          "answer": "CodeLanguage는 여러 언어의 텍스트를 조판된 글자나 서예 윤곽선으로, CodeImage는 경로(path)와 그라디언트로 물체를, CodeVideo는 그 물체가 움직이는 방식을 기술한다."
+        },
+        "spaced_review": {
+          "flag": false,
+          "review_due": null
+        }
+      }
+    },
+    {
+      "id": "2508.02739",
+      "title": "Kronos: A Foundation Model for the Language of Financial Markets",
+      "title_ko": "Kronos: 금융 시장의 언어를 위한 파운데이션 모델",
+      "authors": [
+        "Yu Shi",
+        "Zongliang Fu",
+        "Shuo Chen",
+        "Bohan Zhao",
+        "Wei Xu",
+        "Changshui Zhang",
+        "Jian Li"
+      ],
+      "published_at": "2025-08-02T09:15:59.000Z",
+      "rank": 6,
+      "raw": {
+        "summary": "The success of large-scale pre-training paradigm, exemplified by Large\nLanguage Models (LLMs), has inspired the development of Time Series Foundation\nModels (TSFMs). However, their application to financial candlestick (K-line)\ndata remains limited, often underperforming non-pre-trained architectures.\nMoreover, existing TSFMs often overlook crucial downstream tasks such as\nvolatility prediction and synthetic data generation. To address these\nlimitations, we propose Kronos, a unified, scalable pre-training framework\ntailored to financial K-line modeling. Kronos introduces a specialized\ntokenizer that discretizes continuous market information into token sequences,\npreserving both price dynamics and trade activity patterns. We pre-train Kronos\nusing an autoregressive objective on a massive, multi-market corpus of over 12\nbillion K-line records from 45 global exchanges, enabling it to learn nuanced\ntemporal and cross-asset representations. Kronos excels in a zero-shot setting\nacross a diverse set of financial tasks. On benchmark datasets, Kronos boosts\nprice series forecasting RankIC by 93% over the leading TSFM and 87% over the\nbest non-pre-trained baseline. It also achieves a 9% lower MAE in volatility\nforecasting and a 22% improvement in generative fidelity for synthetic K-line\nsequences. These results establish Kronos as a robust, versatile foundation\nmodel for end-to-end financial time series analysis. Our pre-trained model is\npublicly available at https://github.com/shiyu-coder/Kronos.",
+        "ai_summary": "Kronos, a specialized pre-training framework for financial K-line data, outperforms existing models in forecasting and synthetic data generation through a unique tokenizer and autoregressive pre-training on a large dataset.",
+        "ai_keywords": [
+          "Large Language Models",
+          "Time Series Foundation Models",
+          "financial candlestick",
+          "volatility prediction",
+          "synthetic data generation",
+          "autoregressive objective",
+          "token sequences",
+          "price dynamics",
+          "trade activity patterns",
+          "zero-shot setting",
+          "price series forecasting",
+          "RankIC",
+          "MAE",
+          "generative fidelity"
+        ],
+        "upvotes": 66,
+        "num_comments": 5,
+        "github_repo": "https://github.com/shiyu-coder/Kronos",
+        "github_stars": 50362,
+        "project_page": null
+      },
+      "links": [
+        {
+          "rank": 1,
+          "label": "HF 토론·요약",
+          "url": "https://huggingface.co/papers/2508.02739"
+        },
+        {
+          "rank": 2,
+          "label": "arXiv 초록",
+          "url": "https://arxiv.org/abs/2508.02739"
+        },
+        {
+          "rank": 3,
+          "label": "PDF 원문",
+          "url": "https://arxiv.org/pdf/2508.02739"
+        },
+        {
+          "rank": 4,
+          "label": "코드(GitHub)",
+          "url": "https://github.com/shiyu-coder/Kronos"
+        }
+      ],
+      "classify": {
+        "categories": [
+          "Data"
+        ],
+        "primary_category": "Data",
+        "topic_tags": [
+          "time-series-foundation-model",
+          "financial-ai",
+          "synthetic-data",
+          "autoregressive-objective"
+        ],
+        "method_tags": [
+          "pretraining",
+          "architecture"
+        ],
+        "modality": [
+          "multi"
+        ],
+        "confidence": "medium"
+      },
+      "tier1": {
+        "one_liner": "45개 거래소의 120억 캔들(K-line)로 사전학습한 금융 시계열 파운데이션 모델.",
+        "problem": "LLM식 사전학습이 시계열 파운데이션 모델(TSFM)로 확장됐지만, 금융 캔들(K-line)에는 적용이 제한적이고 비사전학습 모델보다 못한 경우도 많았다. 변동성 예측·합성데이터 생성 같은 핵심 다운스트림도 간과됐다.",
+        "approach": "연속적인 시장 정보를 토큰 시퀀스로 이산화하는 전용 토크나이저로 가격 동역학과 거래 활동을 보존하고, 45개 거래소의 120억+ K-line으로 자기회귀 목적함수로 사전학습한다. W34 심층 분석 기준으로 토크나이저는 비전 양자화 기법(BSQ)을 옮겨 와 2^20 어휘를 2^10 두 개로 인수분해했고, 거친 토큰에서 세밀한 토큰 순으로 예측해 서브토큰 사이의 의존성을 유지한다. 가격·수익률 예측에서는 여러 샘플 경로를 평균내 정확도를 높이는 방식(test-time scaling)을 쓴다.",
+        "contributions": [
+          "금융 K-line 전용 사전학습 프레임워크와 전용 토크나이저(BSQ 기반, 어휘 인수분해로 어휘 관련 파라미터 99.8% 절감)",
+          "제로샷 가격 예측 RankIC를 선도 TSFM 대비 +93%로 보고. 단 절대값 0.02~0.05 수준 지표 위의 상대 개선이고 주요 결과는 단일 실행 점추정이다(W34 심층 분석)",
+          "변동성 예측 MAE 9% 감소(비교 대상은 ARCH/GARCH 계열이고 HAR 계열은 제외), 합성 K-line 생성 충실도 22% 향상 보고",
+          "추론·파인튜닝 코드와 모델(최대 모델 large 제외) 공개(MIT, GitHub 약 5만 스타), 사전학습 코드와 데이터는 비공개"
+        ],
+        "why_now": "2025년 8월 arXiv 논문으로, W43~W46 4주 연속 뒤 W47~W49·W51에는 오르지 않았다가(W50은 미수집) 다시 올라 9번째 등장이다(▲64 -> 66, GitHub 스타 약 4.7만 -> 5만). 1차 카테고리 데이터는 W51 OTel에 이어 2주 연속이고, W51에 W42 이후 처음 비었던 financial-ai 키워드도 이 논문으로 다시 등장했다. W34 심층 분석대로 헤드라인 수치는 작은 절대값 위의 상대 개선이라, 성능 기록보다 금융 시계열 파운데이션 모델의 기준점으로 읽는 편이 맞다.",
+        "difficulty": "중급",
+        "recommended_reader": "시계열·파운데이션 모델·퀀트 금융에 관심 있는 학습자",
+        "field_tags": [
+          "시계열",
+          "파운데이션모델",
+          "금융AI",
+          "합성데이터"
+        ],
+        "interest": {
+          "upvotes": 66,
+          "num_comments": 5,
+          "github_stars": 50362
+        }
+      },
+      "tier2": {
+        "method_detail": "Kronos는 금융 K-line(캔들스틱) 데이터를 위한 2단계 파운데이션 모델로, 연속형 시장 정보를 이산 토큰으로 바꾸는 전용 토크나이저와 그 위에 얹은 자기회귀(autoregressive) 디코더 트랜스포머로 구성된다. 토크나이저는 3층 트랜스포머 오토인코더(d_model 256, d_ff 512, head 4)에 BSQ(Binary Spherical Quantization)를 결합해, 연속 잠재벡터를 학습 가능한 초평면에 사영하여 k비트 이진코드로 양자화한다(k=20, 총 어휘 2^20 = 1,048,576). 2^20을 그대로 예측하면 비용이 크므로 k비트를 동일 길이의 coarse/fine 두 서브토큰(k_c = k_f = k/2 = 10비트, 각 2^10)으로 인수분해하고, coarse 서브토큰만으로 복원하는 coarse loss, coarse+fine 전체 토큰으로 복원하는 fine loss, BSQ 정칙화용 양자화 loss(commitment weight beta = 0.05)를 합친 복합 목적함수로 학습해 coarse가 주요 구조를, fine이 잔차를 담도록 강제한다. 입력은 시점당 OHLCVA 6차원(Open, High, Low, Close, Volume, Amount)이며 차원별 z-score 정규화 후 [-5, 5]로 클리핑하고, 패치가 아니라 K-line 레코드 단위로 시점당 2개 서브토큰을 생성한다. 백본은 causal self-attention 기반 디코더로 RoPE 위치인코딩, Pre-LayerNorm + RMSNorm을 쓰고 최대 컨텍스트는 512 토큰이며, minute-of-day / hour-of-day / day-of-week / day-of-month / month-of-year 다섯 개 시간 특징을 각각 임베딩해 합산 후 입력 표현에 더한다. 예측은 dual-head 순차 방식으로, coarse head가 먼저 로짓을 내고 예측된 coarse 토큰 임베딩을 쿼리로 하는 cross-attention을 거쳐 fine head가 조건부 분포를 내며, 손실은 L_ar = -E[sum_t (log p(b_t^c | b_<t) + log p(b_t^f | b_<t, b_t^c))] 형태의 두 항 합이다. 모델 크기는 Kronos_small(8층, d_model 512, d_ff 1024, head 8, 24.7M), Kronos_base(12층, 832, 2048, head 16, 102.3M), Kronos_large(18층, 1664, 3072, head 32, 499.2M) 세 가지이며, AdamW + cosine 스케줄, peak LR 1e-3 / 5e-4 / 2e-4, weight decay 0.01-0.10으로 사전학습했다(총 학습 토큰 수, 스텝 수, 사용 하드웨어는 원문에 명시되지 않아 본문 확인 필요). 추론 시에는 temperature와 top-p를 둔 Monte Carlo 샘플링으로 복수 미래 경로를 뽑아 평균내는 앙상블을 쓴다(가격/수익률/투자시뮬레이션은 temp 0.6, top-p 0.90, 10 샘플; 변동성은 temp 0.9, top-p 0.90, 1 샘플; K-line 생성은 temp 1.0, top-p 0.95, 1 샘플).",
+        "experiment_setup": [
+          "평가 과제 5종: (1) 가격 시계열 예측(IC, RankIC), (2) 수익률 예측(IC, RankIC), (3) 실현변동성 예측(MAE, R2), (4) 합성 K-line 생성(다양성은 t-SNE 및 KDE 비교, 충실도는 LSTM 판별기 기반 discriminative score, 유용성은 TSTR(Train-on-Synthetic, Test-on-Real)의 IC/RankIC), (5) 투자 시뮬레이션(연율화 초과수익 AER, 정보비율 IR).",
+          "핵심 헤드라인 수치(초록 기준): zero-shot 가격 예측 RankIC가 최강 TSFM 대비 +93%, 최강 비사전학습 베이스라인 대비 +87%; 변동성 예측 MAE 약 9% 감소; 합성 K-line 생성 충실도 22% 개선. 개별 모델별 IC/RankIC 절대값 표는 부록 F(Full Experiment Results)로 넘겨져 있어 본문 확인 필요.",
+          "비교군 총 25개: 비사전학습 8종(iTransformer, TimesNet, PatchTST, NSTransformer, DLinear, FEDformer, TimeMixer, TimeXer), zero-shot TSFM 5종(TimeMOE, Moirai, TimesFM, Moment, Chronos), 계량경제 2종(ARCH, GARCH), 생성모형 3종(DiffusionTS, TimeVAE, TimeGAN), 그리고 ablation 변형 3종(Direct-AR, Prob-AR, Kronos-Parallel).",
+          "Ablation(Table 2, Kronos_small 기준) - 가격예측 IC 0.0431 / RankIC 0.0254, 수익률예측 IC 0.0665 / RankIC 0.0622, 변동성 MAE 0.0384 / R2 0.2490. 비교: Kronos-Parallel IC 0.0345 / RankIC 0.0226, Prob-AR IC 0.0179 / RankIC 0.0102. Direct-AR(연속공간 MSE 회귀) 수치는 본문 확인 필요.",
+          "Ablation 결론 3가지: (a) 이산 토큰 모델링이 연속형(Direct-AR의 MSE 회귀, Prob-AR의 Student-t 혼합분포)보다 뚜렷하게 우수, (b) coarse -> fine 순차 예측이 동시(parallel) 인수분해 예측보다 우수, (c) 어휘 크기를 키운 k=20 설정이 복원 품질과 다운스트림 예측 모두 개선.",
+          "스케일링: 24.7M -> 102.3M -> 499.2M로 모델을 키울수록 가격 예측, 변동성 예측, 생성 품질 전반에서 성능이 일관되게 개선되어 시계열 파운데이션 모델에서도 scaling law가 경험적으로 성립한다고 주장.",
+          "시간적 분리 프로토콜: 사전학습 데이터는 2024년 6월까지, 평가 구간은 2024년 7월 이후로 잘라 leakage를 차단. 다운스트림은 태스크별 파인튜닝 없이 zero-shot으로 평가.",
+          "룩백/예측 구간은 주기별로 다르게 설정(Table 8) - 예: 5분봉은 lookback 480 / horizon 96, 일봉은 lookback 40 / horizon 12.",
+          "투자 시뮬레이션: 중국 A주 대상 롱온리 전략, CSI 300에서 top-k=50 / n=5, CSI 800에서 top-k=200 / n=10, 일별 리밸런싱 제한과 거래당 0.15%의 보수적 거래비용 적용. Kronos가 AER과 IR 모두에서 최고라고 서술되나 구체 수치는 본문 확인 필요.",
+          "데이터 정제 파이프라인: 주기별 임계값(점프 0.10-0.50)으로 이상 가격 급등락 구간 제거, 거래량 0 또는 near-zero가 지속되는 저유동성 구간 제거, 종가가 장기간 고정된 정체 구간 제거. 가격 필드의 결측은 시퀀스 하드 경계로 처리하고 거래량/거래대금 결측은 0으로 대치."
+        ],
+        "datasets": [
+          {
+            "name": "Kronos 사전학습 코퍼스 (다중시장 K-line)",
+            "domain": "주식, 암호화폐, 선물, 외환 (금융 캔들스틱)",
+            "scale": "120억(12B) 개 이상 K-line 레코드, 45개 글로벌 거래소, 30개국 이상, 1분봉부터 주봉까지 7개 주기, 2024년 6월까지"
+          },
+          {
+            "name": "주식 평가 세트 (9개 거래소)",
+            "domain": "글로벌 주식",
+            "scale": "in-distribution 6곳(상하이, 나스닥, 일본, 인도, 한국, 홍콩) + out-of-distribution 3곳(인도네시아, 말레이시아, 대만). 거래소별 종목 수는 본문 확인 필요"
+          },
+          {
+            "name": "암호화폐 평가 세트 (Binance)",
+            "domain": "암호화폐 현물",
+            "scale": "Binance에서 거래 가능한 전체 현물 페어. Volume/Amount 제외, OHLC만 사용"
+          },
+          {
+            "name": "외환 평가 세트",
+            "domain": "FX",
+            "scale": "1,000개 이상 통화쌍, OHLC만 사용"
+          },
+          {
+            "name": "투자 시뮬레이션 유니버스",
+            "domain": "중국 A주",
+            "scale": "CSI 300(top-50 포트폴리오), CSI 800(top-200 포트폴리오), 거래비용 0.15%/거래"
+          },
+          {
+            "name": "평가 기간",
+            "domain": "공통 테스트 구간",
+            "scale": "2024년 7월 이후 (사전학습 컷오프 2024년 6월과 시간적으로 분리)"
+          }
+        ],
+        "limitations": {
+          "by_authors": [
+            "논문에 독립된 Limitations 섹션이 없다. 5장 Conclusion도 성과 요약만 하고 한계나 Future Work를 서술하지 않는다. 저자가 인정한 제약은 부록 곳곳에 흩어져 있다.",
+            "컨텍스트 길이 512 토큰 제한을 저자가 명시적으로 인정한다. 본문에 '자원 제약과 실제 배포 시나리오를 고려해' 최대 컨텍스트를 512로 제한했다고 적었고, 대신 주기(frequency)를 바꿔 임의 예측 지평을 커버할 수 있다고 주장한다(단기는 1분봉, 주간/월간은 일봉). 즉 긴 룩백은 아키텍처가 아니라 데이터 샘플링으로 우회한다.",
+            "서브토큰 분해 개수 n=2는 최적 탐색 결과가 아니라 파라미터 절감 대 추론 지연의 트레이드오프로 고른 값이다(Appendix H Q3, Table 12). n=4, n=5도 표에 있고 오히려 총 파라미터가 더 적지만(각각 100.5M, 101.1M 대 n=2의 102.3M), 성능 비교 없이 토큰당 추론 스텝 4배/5배라는 지연 비용만으로 배제했다.",
+            "Q1(K-line만으로 단기 가격 변동을 설명할 정보가 충분한가)에 대해 저자는 선행 문헌 인용에 그치고 '위 실증 증거에 대한 상세 논의는 본 논문의 범위를 벗어난다'고 명시적으로 회피한다. 모델의 근본 전제가 논증되지 않은 채로 남는다.",
+            "크립토와 외환 평가에서는 volume/amount를 의도적으로 제외하고 OHLC만 사용한다고 밝힌다. 다만 이를 단순한 설계 결함 자인으로 읽으면 과하다. 원문 Appendix C는 학습 중 volume과 amount를 전체 샘플의 5%에서 무작위로 0으로 만드는 정규화를 두어 '가격 정보만으로도 예측하도록' 명시적으로 훈련시킨다고 밝힌다. 따라서 OHLC 전용 평가는 신뢰할 volume 데이터가 없는 상황을 겨냥해 의도적으로 학습시킨 능력의 검증에 가깝다. 남는 한계는 6차원 OHLCVA 입력 설계가 모든 자산군에 동일하게 적용되지는 않는다는 점 자체다.",
+            "계층적(coarse/fine) 복원 손실은 표준 손실 대비 복원 품질을 개선하지 않는다. Table 9에서 MAE 0.0785 대 0.0781, MSE 0.0203 대 0.0202로 오히려 미세하게 나쁘다. 저자도 '거의 동일'(nearly identical)하다고 서술하며, 계층 구조의 목적은 정확도가 아니라 후속 자기회귀 모델의 편의라고 인정한다.",
+            "코드북 사용률이 coarse 97.66%, fine 85.25%로 fine 레벨은 14.75%가 미사용이다(Table 11, 각 서브코드북 크기 2^10). 어휘가 완전히 활용되지 않는다는 점을 저자가 표로 공개했다. 다만 저자는 이를 한계가 아니라 코드북 붕괴가 없다는 근거로 제시한다.",
+            "추론 하이퍼파라미터(temperature, top-p, 샘플 수 N)의 최적값이 태스크마다 달라(예측 T=0.6/N=10, 변동성 T=0.9/N=1, 생성 T=1.0/top-p 0.95) 별도 튜닝이 필요하다는 점을 Appendix E와 Table 6에서 인정한다.",
+            "GitHub README 면책: 제공된 파인튜닝 및 백테스트 파이프라인은 '데모이며 프로덕션 수준의 퀀트 트레이딩 시스템이 아니다'. 실전 전략에는 포트폴리오 최적화와 리스크 팩터 중립화가 추가로 필요하고, 모델이 내는 것은 원시 시그널이지 pure alpha가 아니라고 명시한다.",
+            "GitHub README 면책: finetune 디렉터리의 코드 주석 상당수가 AI 어시스턴트(Gemini 2.5 Pro)로 생성되어 부정확할 수 있으며 코드 자체를 정본으로 보라고 안내한다.",
+            "고성능 변종인 Kronos-large(499.2M)는 저장소 Model Zoo 표에서 미공개로 표시되어 있다. 논문의 최고 성능 수치를 그대로 재현할 수 있는 공개 가중치가 없다는 점을 저장소가 드러낸다.",
+            "고품질 금융 데이터가 일반 시계열과 달리 공개 풀링이 어렵다고 본문에서 밝히며, 그래서 자체 코퍼스를 처음부터 구축했다고 서술한다. 이는 곧 코퍼스 비공개의 사유이자 재현 장벽이다."
+          ],
+          "by_claude": [
+            "헤드라인 '+93% RankIC'는 절대값이 극히 작은 지표 위의 상대 개선이다. 원문 부록 실측치로 확정된다. Table 15(제로샷 TSFM) 평균 RankIC 최고값이 0.0138이고 같은 표에 0.0000, -0.0001, -0.0014, -0.0033 같은 값이 즐비하다. Table 14의 Kronos_large 평균 RankIC는 0.0267이다. 0.0138 x 1.93 = 0.0266으로 헤드라인 93%가 정확히 재현되고, 87%도 최고 full-shot 베이스라인 0.0143 x 1.87 = 0.0267로 재현된다. 즉 0.0138 -> 0.0267이라는 절대 0.013%p 수준의 이동을 93%로 표기한 것이다. 분모가 0에 가까운 상대 비율은 불안정하며 실무 의사결정에서의 의미는 완전히 별개다.",
+            "가격 시계열 IC/RankIC의 정의 자체가 퀀트 실무의 IC와 다르다. 원문 Appendix D는 '각 샘플에 대해 예측 시계열과 실제 시계열 사이의 IC/RankIC를 OHLC 4개 가격 채널 각각에 대해 계산하고 4채널 평균을 최종 지표로 보고한다'고 명시한다. 가격 레벨은 자기상관이 매우 높아 추세가 지속되기만 해도 높은 상관이 나온다. 실무의 횡단면 IC(같은 시점 종목 간 랭킹 상관)와 혼동될 여지가 큰데, 하필 헤드라인 93%가 붙은 지표가 이것이다. 반면 return forecasting 쪽은 예측 수익률 벡터와 실제 수익률 벡터 사이로 계산해 실무 IC에 훨씬 가까운데도 헤드라인에서 빠져 있다. 다만 이쪽도 '자산군-주기 내 전체 샘플 풀링'이라 엄밀한 시점별 횡단면 IC는 아니다.",
+            "실현변동성 예측이 전용 헤드가 아니라 예측된 종가 경로의 로그수익 제곱합으로 유도된다(원문 식 12). 게다가 Table 6에 따르면 이 태스크는 샘플 수 N=1, T=0.9로 단일 경로를 쓴다. 즉 변동성 추정치가 한 번의 확률적 샘플링 노이즈에 그대로 노출되고, 생성 경로의 변동성이 실제 변동성을 대리한다는 가정이 검증되지 않았다.",
+            "변동성 베이스라인이 ARCH와 GARCH뿐이다(둘 다 p,q in {1,2,3} 그리드에서 BIC로 선택). 원문 전체를 검색해도 HAR, HAR-RV, Log-HAR, EWMA는 단 한 번도 등장하지 않는다. 실현변동성 예측의 사실상 표준 벤치마크가 통째로 빠진 것이다. HAR은 GARCH보다 실현변동성에서 훨씬 강한 것으로 알려져 있어 '9% 낮은 MAE'는 약한 상대에게 얻은 우위일 수 있다. 독립 연구(arXiv 2607.05291)가 9개 TSFM을 8개 계량 벤치마크와 비교해 TTM만이 Log-HAR을 일관되게 이겼다고 보고한 점이 이 우려를 뒷받침한다(단 이 연구는 Kronos 자체를 다룬 후속 연구가 아니라 일반 TSFM 연구다).",
+            "통계적 유의성 검정과 신뢰구간이 사실상 없다. 메인 결과 표는 전부 단일 실행 점추정이다. 시드 5개와 표준편차가 등장하는 곳은 Figure 7(추론 샘플 수 절제)뿐이며 캡션에 '5회 실행 평균, 음영은 표준편차'라고 명시된다. 신호 대 잡음비가 낮다고 저자 스스로 강조한 도메인에서 이는 치명적이다. Diebold-Mariano 같은 예측 비교 검정도 없다.",
+            "백테스트 창이 짧고 단일 시장이다. 원문은 'Kronos의 사전학습 데이터가 2024년 6월까지이므로 모든 태스크의 테스트 기간은 2024년 7월에 시작한다'고만 적고 백테스트 종료일을 어디에도 명시하지 않는다(원문 확인 완료). 11개월이라는 기간은 오직 저장소 finetune/config.py의 backtest_time_range = 2024-07-01 ~ 2025-06-05에서만 나온다. 이 구간에는 중국 A주의 2024년 9-10월 급등 국면이 포함된다. 단일 시장(CSI300/CSI800), 단일 경로, 11개월로 산출한 연율화 초과수익과 IR은 레짐 의존성이 크다.",
+            "백테스트 현실성 가정이 얕다. 롱온리 top-k/drop-n에 최소 보유기간 5일과 일일 최대 n종목 매매 제한을 두고(CSI300은 k=50/n=5, CSI800은 k=200/n=10), 단일 거래비용 0.15%만 적용한다. 회전율 통제 장치는 있으나 슬리피지, 마켓 임팩트, 거래정지, A주 상하한가(+-10%) 제약은 모델링하지 않는다. 원문 전체 검색에서 slippage, market impact, price limit 관련 서술은 0건이다. 상한가 종목은 실제로 살 수 없는데 시그널 상위에 몰리기 쉬워 성과가 과대평가될 구조다. 참고로 README 면책은 포트폴리오 최적화와 리스크 팩터 중립화 부재만 인정할 뿐 이 미시구조 제약들은 언급하지 않는다.",
+            "예측 지표의 격차와 실제 포트폴리오 성과의 격차가 크게 어긋난다. Table 10에서 Kronos_large 평균 AER 0.2084 / IR 1.6491인데 Moment_large는 0.1681 / 1.3677, Moirai_large는 0.1577 / 1.2481이다. AER 기준 최고 베이스라인 대비 약 24% 우위로, 예측 단계의 93%가 투자 단계에서는 20-30% 수준으로 줄어든다. 이는 '예측 정확도가 투자 성과로 직결된다'는 본문 주장의 강도를 스스로 약화시킨다. 한편 Chronos_large는 평균 AER -0.0302 / IR -0.3384로 손실을 낸다.",
+            "이산화의 인과 기여가 분리되지 않았다. Table 2의 Kronos 대 Direct-AR/Prob-AR 비교에서 Kronos만 앙상블 샘플링(N=10)과 태스크별 T/top-p 튜닝의 혜택을 받는다. 연속형 베이스라인에 동등한 추론 예산을 준 통제 실험이 없어, 이득 중 얼마가 이산 토큰화 자체이고 얼마가 테스트타임 앙상블인지 알 수 없다. 실제로 독립 연구 VAIOM(arXiv 2607.13929)은 동일한 카테고리형 출력 목적함수 아래에서 연속 입력이 이산 토큰 입력보다 낫다고 보고한다.",
+            "Kronos 사전학습의 컴퓨트 예산이 보고되지 않는다. Table 5는 드롭아웃/LR/weight decay만 주고, 본문은 워밍업 15,000스텝과 AdamW + 코사인 스케줄, 하드웨어(3 pod x 8장 = RTX 4090D 24장)만 밝힌다. 주의할 점은 Appendix D에 'batch size 256'과 '최대 12 에폭'이 등장하지만 이는 베이스라인 모델 학습 설정이지 Kronos 사전학습 설정이 아니라는 것이다(원문 확인 완료). Kronos 자체의 총 학습 스텝, 총 학습 토큰, 배치 크기, 에폭 수, 학습 소요 시간은 전부 누락됐다. 코퍼스 규모 120억 봉만으로는 컴퓨트 대비 성능을 계산할 수 없고, 세 크기 점 3개만으로 '스케일링 법칙을 실증했다'(empirically validating the scaling laws)고 말하기에는 근거가 얇다. 각 크기가 동일 토큰 예산으로 학습됐는지도 불명이다.",
+            "누출과 생존 편향 통제가 2024년 6월 시점 컷오프 하나에 전적으로 의존한다. 원문은 이 시간 분리만 서술할 뿐 상장폐지 종목 포함 여부, 수정주가 처리 방식, 지수 구성종목의 point-in-time 반영 여부를 전혀 언급하지 않는다(원문 확인 완료, 누락 확정). 사전학습 코퍼스에 CSI300/CSI800 종목의 과거 일봉이 들어 있었을 가능성이 매우 높은데(상하이 XSHG가 in-distribution 거래소로 명시됨), 이 경우 백테스트 유니버스는 새롭지 않다.",
+            "정규화 통계의 산출 범위가 논문에 없다. 원문 Appendix C는 'D개 특징 차원 각각에 독립적으로 z-score 정규화를 적용한 뒤 [-5,5]로 클리핑한다'고만 적고, 평균/표준편차를 룩백 윈도우 내부에서 계산하는지 시계열 전체에서 계산하는지 명시하지 않는다(원문 확인 완료, 누락 확정). 전자면 문제없고 후자면 미래 정보 누출이다. 논문만으로는 판별 불가이며 코드 확인이 필요하다.",
+            "어휘 크기 결론과 실제 실험 설정이 어긋난다. 배포 토크나이저는 k=20(2^20)인데 Table 9의 토크나이저 아키텍처 절제는 명시적으로 2^18 어휘에서 수행됐다. Figure 6의 어휘-성능 곡선도 '어휘를 키우면 복원과 예측이 모두 개선된다'는 단조 개선만 서술할 뿐 포화점을 보여주지 않아 2^20이 최적이라는 근거가 되지 못한다.",
+            "저장소와 논문이 어긋난다. 논문에 없는 Kronos-mini(4.1M, 컨텍스트 2048, Kronos-Tokenizer-2k)가 저장소에 있고(원문 전체 검색에서 mini 변종 언급 0건), 논문 최고 성능인 large는 미공개다. 논문 표를 그대로 재현하려면 base까지만 가능하다.",
+            "실패 사례 분석이 전무하다. 어떤 자산군, 어떤 변동성 레짐, 어떤 유동성 구간에서 모델이 무너지는지에 대한 서술이 없다. Appendix H는 왜 잘 되는지의 사후 정당화(노이즈 억제, 이산 상태공간, 초구 기하)에 집중하고, 레짐 전환이나 극단 이벤트에서의 성능 저하는 다루지 않는다.",
+            "라이선스는 MIT지만 사전학습 데이터의 출처와 라이선스가 전혀 명시되지 않는다. 45개 거래소, 120억 봉 규모라면 유료 벤더 데이터가 섞였을 개연성이 높다. 코드/가중치가 MIT라는 사실이 데이터 유래 리스크까지 정리해주지는 않는다."
+          ]
+        },
+        "reproducibility": {
+          "code": "부분 공개. github.com/shiyu-coder/Kronos (MIT). 공개 범위는 추론 코드(model/kronos.py, KronosPredictor), 파인튜닝 파이프라인(finetune/config.py, train_tokenizer.py, train_predictor.py, qlib_data_preprocess.py, qlib_test.py), 예제 스크립트, Web UI, Qlib 기반 A주 백테스트 스크립트다. torchrun 다중 GPU 파인튜닝을 지원한다. 반면 사전학습 코드는 공개되지 않았다(저장소 최상위 디렉터리는 examples, figures, finetune, finetune_csv, model, tests, webui로 pretrain 계열 경로가 없음). 즉 파인튜닝은 재현 가능하지만 사전학습은 재현 불가.",
+          "data": "핵심 데이터 비공개. 45개 거래소, 7개 주기, 120억+ K-line 사전학습 코퍼스는 공개되지 않았고 출처 벤더도 명시되지 않는다. 저자 스스로 본문에서 '일반 시계열 파운데이션 모델 연구와 달리 잘 정제된 공개 금융 데이터가 제한적이어서 처음부터 구축했다'고 밝힌다. 평가용 데이터셋(9개 주식 거래소 = in-distribution XSHG/XNAS/XJPX/XNSE/XKRX/XHKG + OOD XIDX/XKLS/XTAI, Binance 전 현물 페어, 1000+ 외환 페어)도 비공개다. 재현 가능한 부분은 투자 시뮬레이션뿐으로, 이는 오픈소스 Qlib의 중국 A주 일봉 데이터를 사용하며 백테스트도 Qlib 엔진 안에서 수행한다. 저장소 config.py 기준 학습 2011-01-01~2022-12-31, 검증 2022-09-01~2024-06-30, 테스트 2024-04-01~2025-06-05, 백테스트 2024-07-01~2025-06-05, instrument=csi300, lookback_window=90. 주의: 논문 본문은 '테스트 기간이 2024년 7월에 시작한다'고만 적고 종료일을 명시하지 않으므로, 11개월이라는 백테스트 길이는 논문이 아니라 저장소에서만 확인된다.",
+          "weights": "부분 공개. Hugging Face NeoQuasar 조직에서 Kronos-mini(4.1M, 컨텍스트 2048, Kronos-Tokenizer-2k), Kronos-small(24.7M, 512, Kronos-Tokenizer-base), Kronos-base(102.3M, 512, Kronos-Tokenizer-base)와 각 토크나이저가 공개되어 있다. 논문 최고 성능 모델인 Kronos-large(499.2M)는 저장소 Model Zoo에 미공개로 표시되어 있어 논문 상단 수치(예: 가격 시계열 평균 RankIC 0.0267, 투자 시뮬레이션 평균 AER 0.2084 / IR 1.6491)를 그대로 재현할 수 없다. 참고로 Kronos-mini는 논문 본문에 전혀 등장하지 않는 저장소 전용 변종이다.",
+          "license": "코드 및 저장소: MIT License. 공개 체크포인트도 HF 모델 카드 기준 MIT. 사전학습 데이터의 라이선스와 출처는 논문/저장소 어디에도 명시되지 않음 -> 상업적 활용 시 데이터 유래 리스크는 별도 검토 필요.",
+          "note": "실험 환경은 이례적으로 상세하다. Kubernetes 클러스터, 동일 사양 pod 3개, pod당 CPU 96코어(Intel Xeon Gold 6330 @ 2.00GHz), RAM 200GB, NVIDIA GeForce RTX 4090D 8장 -> 총 24 GPU. Ubuntu 24.04.1 LTS, Python 3.13.2, PyTorch 2.7.0, NumPy 1.26.2, Pandas 2.2.2, Matplotlib 3.9.3, huggingface_hub 1.57.4. 하이퍼파라미터는 Table 5(드롭아웃, LR, weight decay: small 1e-3/0.01, base 5e-4/0.05, large 2e-4/0.10)와 Table 6(추론 T/top-p/N)에 공개. 옵티마이저는 AdamW + 코사인 스케줄, 워밍업은 피크의 10%에서 시작해 15,000스텝. 그러나 Kronos 사전학습의 총 스텝 수, 총 토큰 수, 배치 크기, 에폭 수, 학습 소요 시간이 모두 누락되어 컴퓨트 예산을 역산할 수 없다(원문 확인 완료). 주의: Appendix D에 나오는 'batch size 256'과 '최대 12 에폭, patience 3 조기종료'는 베이스라인 모델 학습 설정이지 Kronos 사전학습 설정이 아니다. 논문은 AAAI 2026에 채택되었고(저장소 뉴스 2025.11.10), arXiv v1은 2025.08.02 게재, 파인튜닝 스크립트는 2025.08.17 공개. 저장소는 별 약 37.5k, 포크 약 6.2k 규모다(수치는 조회 시점 의존)."
+        },
+        "my_learning_points": [
+          "비전 도메인의 양자화 기법(BSQ)을 금융 시계열로 이식한 것이 이 논문의 실질 기여다. 이산화가 회귀보다 나은 이유로 저자가 든 논거 - BSQ는 임베딩을 단위 초구에 사영한 뒤 이진화하므로 기대 왜곡이 상한으로 묶이고, 따라서 플래시 크래시 같은 이상치가 무한대 근사 오차를 만들지 못한다 - 는 노이즈가 큰 어떤 도메인에도 재사용 가능한 사고틀이다. 회귀 문제를 분류 문제로 바꾸면 이상치의 영향력에 천장이 생긴다.",
+          "대어휘 실용화 트릭: 2^20 어휘를 2^10 두 개로 인수분해하면 어휘 의존 파라미터가 1744.8M -> 3.4M로 99.8% 줄고 총 모델 크기가 1842.3M -> 102.3M으로 약 95% 감소한다(Table 12). 대가는 토큰당 추론 스텝 2배. 큰 어휘를 쓰고 싶은데 임베딩/출력 행렬이 감당 안 될 때 바로 꺼내 쓸 카드다.",
+          "서브토큰을 병렬로 예측하면 손해다. Kronos-Parallel의 RankIC 0.0226 대 순차 coarse->fine의 0.0254. 인수분해로 나눈 조각들은 조건부 의존성을 유지해야 하고, 이를 위해 예측된 coarse 토큰 임베딩을 쿼리로 하는 cross-attention을 끼워 넣었다. 인수분해는 공짜가 아니라 의존성 복원 장치를 요구한다.",
+          "계층적 손실이 복원 정확도를 올리지 않는다는 사실(Table 9: 0.0785 대 0.0781)이 오히려 교훈이다. 손실 설계의 목적이 항상 성능일 필요는 없다. 여기서는 'coarse만으로도 대략 복원되는' 표현 구조를 강제하기 위한 장치이고, 그 이득은 토크나이저가 아니라 후속 자기회귀 모델에서 회수된다. 손실 함수로 표현의 구조를 조각하는 사례로 기억해둘 만하다.",
+          "Test-time scaling이 시계열에도 통한다. 샘플 경로 N을 늘려 평균내면 IC/RankIC가 단조 개선된다(Figure 7). 생성형 예측기는 재학습 없이 추론 예산과 정확도를 맞바꿀 수 있다. 실서비스에서 지연 예산 대비 정확도 곡선을 그릴 수 있다는 뜻이라 실무적으로 가치가 크다.",
+          "샘플링 파라미터가 사실상 태스크 헤드 역할을 한다. 예측은 T=0.6/top-p 0.9/N=10, 변동성은 T=0.9/N=1, 생성은 T=1.0/top-p 0.95. 정밀도가 필요하면 분포를 날카롭게, 다양성이 필요하면 무디게. 하나의 사전학습 모델로 다목적을 커버하려면 이 축을 반드시 태스크별로 잡아야 한다. 저자는 top-p의 하드 절단보다 temperature의 전역 재조정이 더 효과적이라고 관찰했다.",
+          "사전학습 코퍼스의 도메인 혼합비를 명시적으로 조정했다. 원 코퍼스가 주식에 쏠려 있어 크립토/선물/외환의 샘플링 가중치를 올렸다. 파운데이션 모델에서 데이터 혼합비는 아키텍처만큼 중요한 하이퍼파라미터라는 점을 다시 확인.",
+          "데이터 클리닝 파이프라인이 논문의 숨은 자산이다. 주기별로 임계값을 다르게 둔다: 가격 점프 임계는 1분봉 0.10에서 주봉 0.50까지, 비유동/정체 연속 봉 허용치는 1분봉 15/45에서 주봉 0/2까지. 구조적 단절(전일 종가 대비 당일 시가 점프)로 시계열을 분할해 액면분할, 배당, 선물 롤오버 아티팩트를 격리한다. 금융 시계열 전처리 설계 시 그대로 참고할 수 있는 표다.",
+          "결측치 처리 철학이 인상적이다. 가격 필드의 결측을 채우지 않고 '경계'로 간주해 시계열을 유효 부분수열들로 쪼갠다. 부당한 보간으로 없는 패턴을 만들지 않겠다는 선택이며, 사전학습처럼 데이터가 남아도는 상황에서는 채우기보다 버리기가 옳다는 판단이다.",
+          "RoPE로 상대 위치를 주면서도, 캘린더 정보(minute/hour/weekday/day/month 다섯 개)는 별도 임베딩으로 합산해 주입한다. 금융처럼 절대 시각의 계절성(개장/폐장 효과, 월말 효과)이 실재하는 도메인에서는 상대 위치만으로 부족하다는 설계 판단.",
+          "평가 설계에서 배울 점과 반면교사가 함께 있다. 배울 점: in-distribution 거래소 6개와 OOD 거래소 3개(인도네시아, 말레이시아, 대만)를 나눠 일반화를 측정하고, 크립토/외환에서는 volume을 일부러 빼 OHLC만으로 테스트한 점. 반면교사: 메인 표 전부가 단일 실행 점추정이고 유의성 검정이 없다는 점.",
+          "헤드라인 퍼센트는 항상 절대값과 함께 읽어야 한다. RankIC 0.0254 같은 수준에서의 +93%와, 투자 시뮬레이션에서 AER 0.2084 대 0.1681(약 +24%)의 격차가 같은 모델에서 나온다. 예측 지표의 상대 개선은 포트폴리오 단계로 갈수록 급격히 희석된다는 사실 자체가 중요한 실무 지식이다.",
+          "실전 적용 시 컨텍스트 512가 첫 번째 제약이다. K-line 레코드 하나당 서브토큰 2개를 만들므로 유효 룩백은 대략 256봉 수준으로 봐야 한다(정확한 카운팅 방식은 코드 확인 필요). 5분봉 480봉 룩백 설정은 이 한계에 부딪히고, 저장소의 KronosPredictor는 초과분을 자동 절단한다. 긴 룩백이 필요하면 더 낮은 주기를 쓰거나 컨텍스트 2048인 Kronos-mini를 고려해야 한다.",
+          "재현성 실무 교훈: 코드와 가중치를 MIT로 풀어도 사전학습 코퍼스와 사전학습 코드가 없으면 '오픈'의 범위는 파인튜닝과 추론까지다. 오픈소스 파운데이션 모델을 평가할 때 확인할 체크리스트는 (1) 사전학습 코드, (2) 코퍼스, (3) 최상위 체크포인트, (4) 학습 예산 보고 네 가지이며 Kronos는 이 중 어느 것도 완전히 충족하지 않는다."
+        ],
+        "related_work": {
+          "prior": [
+            {
+              "title": "Image and Video Tokenization with Binary Spherical Quantization (BSQ)",
+              "authors": "Zhao, Xiong, Krahenbuhl (2024)",
+              "arxiv_id": "2406.07548",
+              "relation": "Kronos 토크나이저의 핵심 부품. 잠재벡터를 단위 초구에 사영 후 이진화해 암묵적 코드북을 만들고 기대 왜곡의 상한을 보장한다. Kronos는 저자 공식 구현의 하이퍼파라미터(commitment 0.05, entropy weight 1.0/1.1, entropy scale 0.05, group size 5)를 거의 그대로 가져왔다. 어휘가 커질수록 좋아진다는 관찰도 이 계열에서 물려받은 것."
+            },
+            {
+              "title": "Language Model Beats Diffusion: Tokenizer is Key to Visual Generation (LFQ / MAGVIT-v2)",
+              "authors": "Yu et al. (2023)",
+              "arxiv_id": "2310.05737",
+              "relation": "룩업 없는 양자화(LFQ)의 원류. BSQ의 직전 세대이며, Kronos는 LFQ가 정규화 없이 부호 기반 양자화를 해 이상치에 대한 오차 상한이 없다는 점을 BSQ 채택 근거로 든다. 어휘 인수분해 아이디어의 출처이기도 하다."
+            },
+            {
+              "title": "Neural Discrete Representation Learning (VQ-VAE)",
+              "authors": "van den Oord, Vinyals, Kavukcuoglu (2017)",
+              "arxiv_id": "1711.00937",
+              "relation": "이산 잠재 표현 학습의 원점. Kronos 관련연구 절이 시계열 토큰화 계보를 여기서 시작한다."
+            },
+            {
+              "title": "Chronos: Learning the Language of Time Series",
+              "authors": "Ansari et al. (2024)",
+              "arxiv_id": "2403.07815",
+              "relation": "시계열을 스케일링 + 균등 양자화로 토큰화한 TSFM. Kronos의 직접 선행이자 베이스라인. 흥미롭게도 Kronos의 투자 시뮬레이션에서 Chronos_large는 평균 AER -0.0302로 유일하게 음수를 기록해, 일반 시계열 토큰화가 금융에 그대로 이식되지 않음을 보여주는 대조군 역할을 한다."
+            },
+            {
+              "title": "Time-MoE: Billion-Scale Time Series Foundation Models with Mixture of Experts",
+              "authors": "Xiaoming et al. (2025)",
+              "arxiv_id": "2409.16040",
+              "relation": "논문이 '가장 강한 TSFM 베이스라인'으로 지목한 모델. 헤드라인 +93% RankIC의 비교 기준점이 바로 이 모델이다. 결측 가격 처리 시 시계열을 유효 부분수열로 분할하는 아이디어도 Time-MoE에서 차용했다고 밝힌다."
+            },
+            {
+              "title": "Unified Training of Universal Time Series Forecasting Transformers (Moirai)",
+              "authors": "Woo et al. (2024)",
+              "arxiv_id": "2402.02592",
+              "relation": "제로샷 TSFM 베이스라인. 투자 시뮬레이션에서 Moirai_large가 평균 AER 0.1577 / IR 1.2481로 상위권에 들어, Kronos와의 실제 포트폴리오 성과 격차가 예측 지표 격차보다 훨씬 작다는 사실을 드러낸다."
+            },
+            {
+              "title": "A decoder-only foundation model for time-series forecasting (TimesFM)",
+              "authors": "Das et al. (2024)",
+              "arxiv_id": "2310.10688",
+              "relation": "디코더 온리 TSFM 베이스라인. Kronos가 Table 3에서 지적하는 '기존 TSFM 사전학습 코퍼스 중 금융 데이터 비중이 1% 미만'이라는 논거의 대상 중 하나."
+            },
+            {
+              "title": "MOMENT: A Family of Open Time-series Foundation Models",
+              "authors": "Goswami et al. (2024)",
+              "arxiv_id": "2402.03885",
+              "relation": "제로샷 TSFM 베이스라인. 투자 시뮬레이션에서 Moment_large가 평균 AER 0.1681 / IR 1.3677로 제로샷 baseline 중 최고 성능을 냈다."
+            },
+            {
+              "title": "iTransformer: Inverted Transformers Are Effective for Time Series Forecasting",
+              "authors": "Liu et al. (2023)",
+              "arxiv_id": "2310.06625",
+              "relation": "논문이 '가장 강한 비사전학습 모델'로 지목한 풀샷 베이스라인. 헤드라인 +87%의 비교 기준점."
+            },
+            {
+              "title": "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers (PatchTST)",
+              "authors": "Nie et al. (2022)",
+              "arxiv_id": "2211.14730",
+              "relation": "패치 기반 시계열 트랜스포머. Kronos는 의도적으로 패치가 아니라 K-line 레코드 단위 토큰화를 택했으므로, 설계상 대조점이 되는 선행 연구다."
+            },
+            {
+              "title": "TOTEM: TOkenized Time series EMbeddings for General Time Series Analysis",
+              "authors": "Talukder, Yue, Gkioxari (2024)",
+              "arxiv_id": "확인 필요",
+              "relation": "VQ-VAE 기반 시계열 토큰화. Kronos 관련연구에서 코드북 기반 접근의 대표로 인용되며, Kronos가 명시적 코드북 대신 암묵적 코드북(BSQ)을 택한 이유의 비교 대상이다."
+            },
+            {
+              "title": "Qlib: An AI-oriented Quantitative Investment Platform",
+              "authors": "Yang et al. (2020)",
+              "arxiv_id": "2009.11189",
+              "relation": "투자 시뮬레이션의 데이터 소스이자 백테스트 엔진. 저장소의 파인튜닝 데모 파이프라인도 전적으로 Qlib에 의존한다. 표준화된 평가라는 장점과 동시에 슬리피지/마켓임팩트 미모델링이라는 한계를 함께 물려받는다."
+            },
+            {
+              "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding (RoPE)",
+              "authors": "Su et al. (2021/2024)",
+              "arxiv_id": "2104.09864",
+              "relation": "백본의 위치 인코딩. Pre-LN + RMSNorm과 함께 현대 LLM 표준 구성을 그대로 이식한 부분."
+            },
+            {
+              "title": "Time-series Generative Adversarial Networks (TimeGAN)",
+              "authors": "Yoon, Jarrett, van der Schaar (2019)",
+              "arxiv_id": "확인 필요",
+              "relation": "생성 태스크 베이스라인이자 평가 프로토콜(diversity/fidelity/usefulness, discriminative score, TSTR)의 출처. Kronos의 '생성 충실도 22% 개선' 주장이 이 프로토콜 위에서 계산된다."
+            },
+            {
+              "title": "Diffusion-TS: Interpretable Diffusion for General Time Series Generation",
+              "authors": "Yuan, Qiao (2024)",
+              "arxiv_id": "확인 필요",
+              "relation": "확산 기반 생성 베이스라인. TimeVAE(Desai et al. 2021)와 함께 생성 비교군을 이룬다."
+            }
+          ],
+          "followup": [
+            {
+              "title": "VAIOM: Continuous-Input, Discrete-Output Decoder-Only Financial Sequence Modeling",
+              "arxiv_id": "2607.13929",
+              "year": 2026,
+              "relation": "Kronos의 핵심 전제에 대한 가장 직접적인 반례. 입력 표현과 출력 우도를 분리해, 연속 다변량 금융 이벤트 벡터를 입력으로 쓰되 출력은 변동성 정규화 수익률 버킷에 대한 범주형 분포로 둔다. 검증 실험에서 '동일한 범주형 출력 목적함수 아래에서 연속 입력이 이산 토큰 입력보다 낫다'고 보고한다. 즉 Kronos의 이득이 이산 출력에서 오는지 이산 입력에서 오는지를 분리해 답한 셈이고, 결론은 입력까지 이산화할 필요는 없다는 쪽이다. 1시간 FX 봉, 0.9M 파라미터, 3시드, 2025년 두 구간 아웃오브샘플로 LightGBM 대비 이벤트당 0.029~0.043비트 개선."
+            },
+            {
+              "title": "Forecasting Realized Volatility with Time Series Foundation Models: A Comparison with Econometric Benchmarks",
+              "arxiv_id": "2607.05291",
+              "year": 2026,
+              "relation": "Kronos의 '변동성 예측 MAE 9% 개선' 주장을 재평가하게 만드는 연구. 9개 제로샷 TSFM 대 8개 계량경제 모델(HAR 계열 포함)을 주식/외환/선물 50자산, 3개 지평에서 형식적 예측 비교 검정과 함께 비교했다. 결론은 TSFM의 우위가 균일하지 않고 소수 아웃라이어 자산에 집중되며, 자산별 손실비를 평균하면 Tiny Time Mixers 하나만 근소하게 Log-HAR을 이긴다는 것. 게다가 단기 지평 우위의 상당 부분이 실제 동역학 예측이 아니라 스케일 보정 효과였다고 지적한다. Kronos가 HAR 계열을 베이스라인에서 뺀 것이 왜 문제인지를 보여준다."
+            },
+            {
+              "title": "RAVEN: A Regime-Aware Variable-context Expert Network for Financial Time Series Forecasting",
+              "arxiv_id": "2606.24062",
+              "year": 2026,
+              "relation": "Kronos의 고정 컨텍스트 512 제약을 정면으로 문제 삼는 후속 방향. 비정상 가격 프로세스에서는 최적 룩백이 시변하므로 고정 컨텍스트 윈도우가 구조적으로 부적합하다고 지적하고, 중첩 가변 길이 윈도우를 전문가에게 라우팅하는 MoE를 제안한다. Kronos가 '주기를 바꿔 우회하면 된다'고 넘어간 지점을 아키텍처로 푸는 시도."
+            },
+            {
+              "title": "Financial Numerical Prediction and Allocation as Token Generation (FinATOM)",
+              "arxiv_id": "2608.09880",
+              "year": 2026,
+              "relation": "Kronos의 '금융을 토큰 생성으로 본다'는 관점을 예측을 넘어 자산배분까지 확장. 별도 회귀/랭킹/정책 헤드 없이 인과 언어모델의 제약된 토큰 생성만으로 3스텝 수익률 예측과 5개 ETF 동적 배분을 수행한다. 2023-2025 테스트에서 5bp 거래비용 반영 순 샤프를 1.394 -> 1.494로 개선했다고 보고. Kronos가 예측에서 멈춘 지점을 의사결정까지 밀고 간 계열."
+            },
+            {
+              "title": "Time Series as Language: A Universal Tokenizer for General-Purpose Time Series Foundation Models",
+              "arxiv_id": "2606.09861",
+              "year": 2026,
+              "relation": "Kronos가 금융 전용으로 만든 토크나이저를 범용 시계열로 일반화하려는 방향. Kronos의 도메인 특화 전략과 범용 토크나이저 전략 중 어느 쪽이 옳은지에 대한 후속 논쟁의 한 축."
+            },
+            {
+              "title": "WindFM: An Open-Source Foundation Model for Zero-Shot Wind Power Forecasting",
+              "arxiv_id": "2509.06311",
+              "year": 2025,
+              "relation": "Kronos의 레시피(도메인 전용 토크나이저 + 자기회귀 사전학습 + 제로샷 다태스크)를 풍력 발전 예측으로 이식한 사례. 'K-line 전용'이라는 형식을 벗기면 이 방법론이 특정 도메인 시계열 일반에 적용 가능한 템플릿임을 보여준다."
+            },
+            {
+              "title": "Advancing Financial Engineering with Foundation Models: Progress, Applications, and Challenges",
+              "arxiv_id": "2507.18577",
+              "year": 2025,
+              "relation": "금융 파운데이션 모델 서베이. Kronos를 K-line 전용 FM의 대표 사례로 위치시키며, 이 분야의 공통 난점(데이터 비공개, 백테스트 신뢰성, 레짐 의존성)을 정리한다. Kronos를 큰 지형도 안에서 볼 때 참고할 문헌."
+            },
+            {
+              "title": "Are Foundation Models Useful for Bankruptcy Prediction?",
+              "arxiv_id": "2511.16375",
+              "year": 2025,
+              "relation": "금융 파운데이션 모델의 실효성을 회의적으로 검증하는 계열. Kronos류의 낙관적 주장에 대한 균형추 역할."
+            },
+            {
+              "title": "MEME: Modeling the Evolutionary Modes of Financial Markets",
+              "arxiv_id": "2602.11918",
+              "year": 2026,
+              "relation": "시장 레짐/모드 변화를 명시적으로 모델링하는 방향. Kronos가 다루지 않은 레짐 전환 하 성능 저하 문제에 대응하는 후속 흐름."
+            },
+            {
+              "title": "Unicorn: Scaling High-Dimensional Time Series Forecasting via Universal Correlation Modeling",
+              "arxiv_id": "2605.30376",
+              "year": 2026,
+              "relation": "Kronos가 단일 종목 시계열만 보고 종목 간 상관(횡단면 구조)을 모델링하지 않는다는 공백을 겨냥한 계열. 실제 퀀트 시그널은 횡단면 랭킹이므로 이 방향이 실무적으로 중요하다."
+            }
+          ]
+        },
+        "claude_note": "Kronos는 '금융 K-line 전용 파운데이션 모델'이라는 빈칸을 처음으로 제대로 채운 논문이고, 그 점에서 가치가 분명하다. 비전 양자화(BSQ)를 금융 시계열로 옮긴 선택, 2^20 어휘를 2^10 두 개로 인수분해해 파라미터를 99.8% 줄인 엔지니어링, coarse->fine 순차 예측으로 서브토큰 의존성을 유지한 설계, 그리고 추론 샘플 수로 정확도를 사는 test-time scaling은 모두 재사용 가치가 높다. 데이터 클리닝 파이프라인(주기별 임계값 표)과 결측을 보간하지 않고 시계열을 분할하는 처리 철학도 실무에서 그대로 가져다 쓸 만하다. 다만 검증한 결과, 이 논문의 신뢰도는 헤드라인 수치보다 상당히 낮게 잡아야 한다. 첫째, 독립된 Limitations 섹션이 아예 없고 Conclusion도 성과 요약만 한다. 저자가 인정한 한계는 컨텍스트 512 제약, n=2 인수분해가 비용 기반 선택이라는 점, 계층적 손실이 복원 품질을 개선하지 않는다는 점(Table 9), 크립토/외환에서는 volume을 빼야 한다는 점 정도로, 대부분 부록에 흩어져 있다. 오히려 GitHub README의 면책 문구가 논문보다 정직하다. 둘째, 헤드라인 '+93% RankIC'는 절대값이 0.02~0.05 수준인 지표 위의 상대 개선이고, 해당 지표(가격 시계열의 시간축 IC)는 가격 레벨의 자기상관 때문에 추세 지속만으로도 높게 나올 수 있어 퀀트 실무의 횡단면 IC와 성격이 다르다. 같은 모델의 투자 시뮬레이션에서는 Kronos_large 평균 AER 0.2084 대 Moment_large 0.1681로 격차가 20%대로 축소되는데, 이 대비가 헤드라인의 실질을 잘 보여준다. 셋째, 메인 결과가 전부 단일 실행 점추정이고 유의성 검정이 없다. 시드 5개는 Figure 7 한 곳뿐이다. 저자 스스로 신호 대 잡음비가 낮다고 강조한 도메인에서 이건 방법론적 결함에 가깝다. 넷째, 변동성 태스크는 실현변동성의 사실상 표준인 HAR 계열을 베이스라인에서 통째로 빼고 ARCH/GARCH만 썼다. 후속 연구 2607.05291이 9개 TSFM을 Log-HAR과 비교해 대부분 이기지 못한다고 보고한 것을 보면, '9% 낮은 MAE'는 약한 상대에게 얻은 우위일 개연성이 있다. 다섯째, 이산화의 인과 기여가 분리되지 않았다. Kronos만 N=10 앙상블과 태스크별 T/top-p 튜닝의 혜택을 받고 연속형 베이스라인에는 동등한 추론 예산이 주어지지 않았다. 후속 연구 VAIOM(2607.13929)이 동일한 범주형 출력 목적함수 아래에서 연속 입력이 이산 토큰 입력보다 낫다고 보고한 것은 이 의심에 실증을 붙인다. 여섯째, 백테스트가 단일 시장(중국 A주), 롱온리, 약 11개월(저장소 config 기준 2024-07-01~2025-06-05, 논문 본문에는 기간 명시 없음 -> 본문 확인 필요)이며 그 구간에 2024년 9-10월 급등이 포함된다. 상하한가와 거래정지를 모델링하지 않은 점은 A주에서 특히 성과를 부풀릴 수 있다. 재현성은 '부분 오픈'이 정확한 표현이다. MIT 라이선스로 추론과 파인튜닝 코드, mini/small/base 가중치가 풀렸고 Qlib 기반 A주 실험은 재현 가능하다. 반면 사전학습 코드는 저장소에 존재하지 않고(pretrain 경로 404 확인), 120억 봉 코퍼스와 9개 거래소 평가셋은 비공개이며, 논문 최고 성능인 large(499.2M)는 미공개다. 총 학습 스텝/토큰/배치/에폭이 전부 누락되어 컴퓨트 대비 성능도 역산할 수 없다(하드웨어는 RTX 4090D 24장으로 명시). 결국 세 크기 점 3개로 '스케일링 법칙 실증'을 주장하는 것은 과하다. 개인 학습 목적이라면 이 논문은 두 가지로 쓰는 게 좋다. 하나는 도메인 특화 토크나이저 설계의 교과서적 사례로 - BSQ 채택 논거, 어휘 인수분해 트릭, 손실로 표현 구조를 조각하는 발상 - 읽는 것. 다른 하나는 금융 ML 논문을 읽을 때의 체크리스트를 벼리는 반면교사로 읽는 것이다. 상대 % 뒤의 절대값, IC의 정확한 정의(시간축인가 횡단면인가), 베이스라인에 도메인 표준(HAR)이 들어 있는가, 시드와 신뢰구간이 있는가, 백테스트 기간과 시장이 몇 개인가, 거래 제약이 모델링되었는가. 이 여섯 개만 물어도 이 논문의 주장 강도는 상당히 조정된다. AAAI 2026 채택과 GitHub 별 37.5k는 이 모델의 실용적 수요를 보여주지만, 그것이 위 방법론적 공백을 메워주지는 않는다.",
+        "analyzed_at": "2026-08-17"
+      },
+      "learning": {
+        "key_terms": [
+          {
+            "term": "Tokenizer",
+            "gloss": "연속 데이터를 모델이 다룰 수 있는 이산 토큰으로 변환하는 모듈"
+          },
+          {
+            "term": "K-line",
+            "gloss": "시가·고가·저가·종가를 담은 캔들 차트 데이터"
+          },
+          {
+            "term": "RankIC",
+            "gloss": "예측 순위와 실제 순위의 상관. 퀀트에서 예측력 지표"
+          }
+        ],
+        "recall_quiz": {
+          "question": "Kronos 토크나이저는 20비트 코드를 어떻게 나눠 예측하는가?",
+          "answer": "BSQ로 만든 20비트 코드를 10비트 coarse와 10비트 fine 두 서브토큰으로 인수분해하고, coarse를 먼저 예측한 뒤 그 임베딩을 조건으로 fine을 예측한다(W34 심층 분석 기준)."
+        },
+        "spaced_review": {
+          "flag": false,
+          "review_due": null
+        }
+      }
+    }
+  ],
+  "week_summary": {
+    "headline_ko": "기존 비전 인코더를 360도 파노라마에 맞추는 360°-JEPA(▲279)가 최다 업보트를 받고 비전 신작 2편이 오른 주 — Freehand·Harness²는 2주째 나란히 올라 하니스 논쟁이 이어지고, Qwen-SVG는 코드 공개 없이 업보트가 ▲71 -> 97로 늘었다",
+    "clusters": [
+      {
+        "category": "Vision",
+        "paper_ranks": [
+          1,
+          2
+        ],
+        "theme_ko": "비전 신작 2편 — 안구·치아·혀까지 담은 3D 머리 모델 GNM Head와 360도 파노라마용 인코더 적응 360°-JEPA"
+      },
+      {
+        "category": "LLM/Agents",
+        "paper_ranks": [
+          3,
+          4
+        ],
+        "theme_ko": "하니스 논쟁 2주째 — 덜어내는 Freehand와 스스로 고치는 Harness²"
+      }
+    ],
+    "emerging_keywords": [],
+    "narrative_ko": "이번 주는 6편 중 2편이 처음 오른 논문이고 4편이 재등장이다. 최다 업보트는 우한대·DeepCybo 등 여러 기관이 함께 낸 360°-JEPA(▲279)로, 회전한 파노라마에서 같은 물리 광선의 표현을 예측하게 해 기존 비전 인코더를 라벨 없이 360도 영상에 맞추고 DINOv3-L의 깊이 정확도를 10점 넘게(-C 변형) 올렸다고 보고한다. 다른 신작 GNM Head는 안구·치아·혀까지 담은 Google의 파라메트릭 머리 모델로, 7월 논문이 ▲8로 순위 1위에 들었다. W51 신작 5편 가운데 Freehand(▲116)와 Qwen-SVG(▲97)가 2주 연속 올랐고, Harness²는 W51에 이어 9번째, Kronos는 W46 이후 처음 올라 9번째 등장했다. 관심도 합계 649는 25회 관측 중 7위로 W43(750) 이후 가장 높다.",
+    "recent_trend_ko": "누적 25회 관측 기준, 1차 카테고리 비전이 2편으로 W41(3편) 이후 가장 많고, LLM·에이전트는 2편으로 W41(1편) 이후 가장 적지만 25회 관측 내내 빠진 적이 없다. agent-harness는 W43부터 수집된 9회 관측에 모두 등장해 지속이고 W51부터는 Freehand가 더해져 두 편이다. self-refinement도 최근 4회 관측(W48·W49·W51·W52)에 모두 등장했지만 W44 이후로는 Harness² 한 편이다. token-efficiency는 이번 주 Freehand 재등장으로만 이어져 새 논문은 없다. 데이터 1차 카테고리는 W51 OTel에 이어 Kronos로 2주 연속이고, W51에 W42 이후 처음 비었던 financial-ai도 Kronos로 다시 등장해 25회 중 23회가 됐다. jepa는 W42~W43 RSI-Anything 이후 8회 관측 만에 다른 논문으로 다시 나왔지만 간격이 길어 부상으로 보지 않고, code-as-representation은 Qwen-SVG 한 편의 재등장이라 부상 기준에서 뺀다. code-generation도 W49 InCoder-32B 뒤 Qwen-SVG가 이어졌지만, W51과 같은 이유(산업용 코드 작성과 생성 결과를 코드로 표현하는 것은 뜻이 다름)로 같은 흐름으로 세지 않는다. 연속 등장 배지는 W51·W52에 연달아 오른 Freehand·Harness²·Qwen-SVG에 2주 연속으로 붙는다. Harness²는 W43~W49 7주 연속 뒤 W50이 미수집이라 배지가 다시 2주부터 세어진 것이다.",
+    "caveats_ko": "주 6편의 HuggingFace 트렌딩 표본은 인기·최신성 편향을 강하게 받으며, 업보트와 GitHub 스타는 연구 중요도가 아닌 관심도 지표이고, W37·W39·W50 미수집으로 추세 판정은 수집된 25회 관측끼리의 비교다. 순위 1위가 ▲8인 GNM Head이듯 HF 목록의 순위는 업보트 순서와 다르다. 재등장 4편이 같은 키워드와 카테고리를 다시 세어 집계를 부풀린다. GNM Head의 내용은 초록 기준 저자 보고이며 원문 확인 전이다. 360°-JEPA는 W52 심층 분석 기준, 깊이 정확도 10점 이상(연속 임베딩 변형 -C, 프로토타입 변형은 9.08점)과 극 부근 의미 보존 두 배가 DINOv3-L 한 백본 결과이고, 극 보존과 16개 백본 비교는 단일 시드다. 회전 분할 성능은 학습과 같은 0~90도 회전 범위에서 잰 값이고, 일반 원근 영상 분할(ADE20K)은 적응 후 최대 4.47점 떨어졌으며, 공개 가중치는 코드의 MIT가 아니라 DINOv3 License를 따른다. GNM Head의 '최고 성능'은 초록에 수치가 없고 본문 비교 대상은 FLAME이며, 공개 범위는 현재 GNM Head와 GNM Prediction이다. Freehand는 W51 심층 분석 기준 우위가 프런티어 모델·설정 평균 조건에 묶이고, Qwen-SVG는 12월 21일 확인 기준 코드·가중치가 공개되지 않았으며, Harness²와 Kronos는 각각 W43·W34 심층 분석의 조건(test-time 계산의 대가, 작은 절대값 위의 상대 개선)을 따른다."
+  }
+}

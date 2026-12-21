@@ -252,6 +252,17 @@ def first_sentence_or_full(text):
     return t
 
 
+def related_item(arrow, x):
+    """연결 연구 한 줄. 심층 분석마다 키 이름이 달라(name/title, relation/why/note/status) 모두 받는다."""
+    label = x.get("name") or x.get("title") or ""
+    ref = x.get("id") or x.get("arxiv_id") or x.get("arxiv") or x.get("ref") or ""
+    if label and ref:
+        label = f"{label} ({ref})"
+    reason = x.get("relation") or x.get("why") or x.get("note") or x.get("status") or ""
+    head = f"{arrow} {esc(label)}: " if label else f"{arrow} "
+    return f"<li>{head}{esc(reason)}</li>"
+
+
 def build_deep(t2):
     parts = ['<details class="deep"><summary><span class="caret">▸</span> 🔬 심층 분석 보기</summary><div class="deep__body">']
     if t2.get("method_detail"):
@@ -292,9 +303,9 @@ def build_deep(t2):
     if rw.get("prior") or rw.get("followup"):
         lis = ""
         for x in (rw.get("prior") or []):
-            lis += f'<li>← {esc(x.get("name",""))}: {esc(x.get("relation",""))}</li>'
+            lis += related_item("←", x)
         for x in (rw.get("followup") or []):
-            lis += f'<li>→ {esc(x.get("name",""))}: {esc(x.get("relation",""))}</li>'
+            lis += related_item("→", x)
         parts.append(f'<h4>연결 연구</h4><ul>{lis}</ul>')
     if t2.get("claude_note"):
         parts.append(f'<h4>Claude 종합 코멘트</h4>{paras(t2["claude_note"])}')

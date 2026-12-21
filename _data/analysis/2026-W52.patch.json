@@ -1,0 +1,440 @@
+{
+  "week_id": "2026-W52",
+  "papers": {
+    "2607.23687": {
+      "title_ko": "GNM Head: 안구·치아·혀까지 담은 사람 머리의 생성형 인체측정 파라메트릭 모델",
+      "classify": {
+        "categories": [
+          "Vision"
+        ],
+        "primary_category": "Vision",
+        "topic_tags": [
+          "parametric-head-model",
+          "3d-face-model",
+          "face-scan-fitting",
+          "controllable-generation"
+        ],
+        "method_tags": [
+          "data-centric",
+          "architecture"
+        ],
+        "modality": [
+          "3d"
+        ],
+        "confidence": "medium"
+      },
+      "tier1": {
+        "one_liner": "머리·얼굴·목에 안구·치아·혀까지 포함하고 고해상도 3D 스캔으로 만든 공개 파라메트릭 머리 모델.",
+        "problem": "사람 머리의 파라메트릭 모델은 애니메이션·렌더링·복원에 쓰여 왔고, 최근에는 생성형 대형 비전 모델에서 생성 이미지의 공간 배치를 세밀하게 제어하는 조건 신호로도 쓰인다. 그러나 공개된 모델은 대개 바깥 형상만 다루고 입안과 눈 구조를 빼며, 입력 데이터셋의 품질이 낮아 형상 품질도 떨어지는 경우가 많다고 저자들은 지적한다.",
+        "approach": "GNM(Generative aNthropometric Model, 인간 게놈 genome과 발음이 같도록 지은 이름)은 머리·얼굴·목·안구·치아·혀를 포괄하는 파라메트릭 모델이다. 대규모 고해상도 3D 스캔 데이터베이스와 아티스트가 해부 부위별로 만든 고품질 샘플을 함께 써서 만든다. 눈과 입안 구조에는 전용 하위 모델(sub-model)을 두며, 보고서는 데이터 출처, 모델 구조, 3D 얼굴 스캔 맞춤(fitting) 성능을 다룬다.",
+        "contributions": [
+          "머리·얼굴·목에 안구·치아·혀까지 포함하고, 눈과 입안에 전용 하위 모델을 둔 파라메트릭 머리 모델",
+          "고해상도 3D 스캔 데이터베이스와 부위별 아티스트 제작 샘플을 결합한 데이터 구성과 그 출처 문서화",
+          "3D 얼굴 스캔 맞춤에서 최고 성능(SotA)을 보고(초록에는 수치와 비교 대상이 없고, arXiv 본문은 학습에서 뺀 고해상도 3D 스캔 1만 5천 개로 FLAME과 비교)",
+          "GNM Head의 코드와 모델 가중치 공개(Google GitHub 저장소, 상업 이용도 허용하는 Apache-2.0, 약 4.1천 스타. 가중치는 Hugging Face·Kaggle에서 내려받음)"
+        ],
+        "why_now": "7월 26일에 나온 Google 논문이 업보트 ▲8로 이번 주 순위에 들었다. 지난주 OTel(8월 논문, ▲0)처럼 몇 달 전 논문이 낮은 업보트로 오른 경우이고 업보트보다 GitHub 스타(약 4.1천)가 훨씬 많으며, 저장소는 12월 17일 RGB 이미지·단안 영상을 GNM Head 3D 메시로 바꾸는 GNM Prediction을 추가로 공개했다. 초록은 파라메트릭 머리 모델이 생성형 비전 모델의 공간 제어 신호로 쓰인다는 점을 동기로 들어, 생성 모델을 3D 형상으로 제어하는 데 쓸 공개 기반 모델로 읽을 수 있다.",
+        "difficulty": "중급",
+        "recommended_reader": "3D 얼굴·아바타·그래픽스와 생성형 비전 모델의 제어 신호에 관심 있는 학습자",
+        "field_tags": [
+          "3D얼굴모델",
+          "파라메트릭모델",
+          "아바타",
+          "그래픽스"
+        ],
+        "interest": {
+          "upvotes": 8,
+          "num_comments": 1,
+          "github_stars": 4090
+        }
+      },
+      "learning": {
+        "key_terms": [
+          {
+            "term": "Parametric Head Model",
+            "gloss": "형상·표정 같은 적은 수의 매개변수로 사람 머리의 3D 형상을 만들고 조절하는 모델"
+          },
+          {
+            "term": "Intra-oral / Ocular Structures",
+            "gloss": "치아·혀 같은 입안 구조와 안구 같은 눈 구조. 기존 공개 머리 모델은 대개 이 부분을 뺀다"
+          },
+          {
+            "term": "Scan Fitting",
+            "gloss": "모델의 매개변수를 조절해 실제 3D 스캔 형상에 최대한 가깝게 맞추는 것. 파라메트릭 모델의 표현력을 재는 기본 평가다"
+          }
+        ],
+        "recall_quiz": {
+          "question": "GNM이 기존 공개 머리 모델과 달리 포함하는 구조는 무엇이고, 그 구조는 어떻게 모델링하는가?",
+          "answer": "머리·얼굴·목에 더해 안구, 치아, 혀를 포함하며, 눈과 입안 구조에는 전용 하위 모델을 둔다."
+        },
+        "spaced_review": {
+          "flag": true,
+          "review_due": "2027-W01"
+        }
+      }
+    },
+    "2612.22573": {
+      "title_ko": "360°-JEPA: 잠재 예측만으로 기존 비전 인코더를 360도 파노라마에 맞추다",
+      "classify": {
+        "categories": [
+          "Vision"
+        ],
+        "primary_category": "Vision",
+        "topic_tags": [
+          "jepa",
+          "panoramic-vision",
+          "self-supervised-learning",
+          "vision-backbone",
+          "semantic-segmentation"
+        ],
+        "method_tags": [
+          "finetuning",
+          "data-centric"
+        ],
+        "modality": [
+          "image"
+        ],
+        "confidence": "high"
+      },
+      "tier1": {
+        "one_liner": "회전한 파노라마에서 같은 물리 광선의 표현을 예측하게 해, 기존 비전 인코더를 라벨 없이 360도 영상에 맞춘다.",
+        "problem": "구면 파노라마를 2D 등장방형(equirectangular) 격자에 펼치면, 카메라가 회전할 때 같은 시선 방향이라도 비선형으로 찌그러져 보인다. 저자들은 이 투영 때문에 일반 사전학습 비전 인코더의 특징이 흔들린다고 보고, 구조를 바꾸지 않은 인코더가 잠재 예측만으로 360도 기하를 익힐 수 있는지를 묻는다.",
+        "approach": "구 위에서는 3D 카메라 회전이 표면을 가리지도 장면 깊이에 의존하지도 않아, 각 시선 방향(광선)이 회전 전후에 정확히 대응한다. 360°-JEPA는 학생 인코더에만 임의 축 0~90도 회전과 50% 블록 가림을 준 파노라마를 넣고, 회전하지 않은 전체 파노라마를 보는 모멘텀 교사(momentum teacher)의 표현을 같은 물리 광선 위치에서 뽑아 가린 패치와 보이는 패치 모두에서 예측하게 한다(W52 심층 분석 기준). 예측 대상은 연속 임베딩(-C, L1 손실)이나 학습된 프로토타입 분포(-P)이며, 배포 때는 예측기와 교사를 버려 추론 비용이 그대로다. 저자들은 회전된 프레임 사이에서 이미 보이는 광선을 예측하는 것이 투영으로 인한 특징 표류(feature drift)를 억제해 이득의 대부분을 낸다고 분석하는데, 회전 분할 기준으로 이 몫은 V-JEPA 2.1-L에서 크고(+13.65점 중 +13.06점) DINOv3-L에서는 약 +1.2점에 그치지만, DINOv3-L에서도 극 위도(60~90도) 특징 일치도는 코사인 0.73에서 0.87로 뚜렷이 오른다(-C, 3시드).",
+        "contributions": [
+          "광선 대응을 이용한 잠재 예측으로 구조 변경 없이 사전학습 비전 인코더를 파노라마에 적응시키는 방법. 파노라마 8.5만 장 1회 학습이 RTX PRO 6000 8장 기준 1.5 GPU시간(1장으로는 24.6분, 최대 10.09 GiB)이고 배포 시 추론 비용은 그대로라고 보고",
+          "DINOv3-L에서 극 부근 의미 보존을 두 배 넘게(단일 시드) 높이고 깊이 정확도를 10점 넘게(-C 변형 3시드 평균, -P는 9.08점) 올렸으며, 사전학습 백본 16개 중 15개에서 회전 상태 분할을 개선했다고 보고(단일 시드). 반면 일반 원근 영상 분할(ADE20K)은 적응 후 최대 4.47점 떨어졌다(같은 원근 영상의 NYUv2 깊이는 상승, W52 심층 분석 기준)",
+          "2,100만~67억 파라미터 DINOv3 6종에서 규모가 클수록 분할 성능이 올라, 67억 모델이 정방향 54.98, 회전 54.49 mIoU로 방향 차이를 거의 없앴다고 보고. 회전 평가는 학습과 같은 0~90도 범위이고, 깊이는 규모에 따라 단조롭게 오르지 않는다",
+          "고정 표현을 14개 트랙으로 평가하는 360RepBench와 3만 쌍 PanoEnhance-10K 데이터셋 제안. 코드(MIT)와 ViT-L/16 가중치 3종(DINOv3 License), PanoEnhance-10K(CC BY-SA 4.0)를 공개했고(가중치·데이터는 12월 18일), GitHub 약 1.1천 스타, 프로젝트 페이지가 있다"
+        ],
+        "why_now": "12월 14일에 나온 우한대·중관춘 아카데미·DeepCybo 등 여러 기관의 공동 논문(저장소는 DeepCybo-PhysAI)으로 이번 주 최다 업보트(▲279)를 받았다. jepa 태그는 W42~W43 RSI-Anything 이후 두 번째 논문이고, 깊이 정확도 개선을 함께 보고해 W48 Depth Pro 2 이후 다시 기하 인식을 다루는 비전 논문이 올랐다. 새 모델을 처음부터 학습하지 않고 이미 있는 비전 인코더를 짧은 자기지도 적응으로 새 기하에 맞춘다는 점에서, 적은 계산으로 기존 백본을 재활용하는 방식이다.",
+        "difficulty": "고급",
+        "recommended_reader": "자기지도 표현 학습, 파노라마·로보틱스 비전, DINO 계열 백본에 관심 있는 학습자",
+        "field_tags": [
+          "파노라마비전",
+          "자기지도학습",
+          "표현학습",
+          "JEPA"
+        ],
+        "interest": {
+          "upvotes": 279,
+          "num_comments": 2,
+          "github_stars": 1137
+        }
+      },
+      "learning": {
+        "key_terms": [
+          {
+            "term": "JEPA (Joint-Embedding Predictive Architecture)",
+            "gloss": "픽셀을 복원하지 않고, 다른 시점이나 다른 부분의 잠재 표현을 예측하도록 학습하는 자기지도 구조"
+          },
+          {
+            "term": "Equirectangular Projection",
+            "gloss": "구면 영상을 위도·경도 격자로 펼친 2D 표현. 극 부근이 크게 늘어나 왜곡된다"
+          },
+          {
+            "term": "Momentum Teacher",
+            "gloss": "학생 네트워크 가중치의 지수이동평균으로 만든 교사 네트워크. 학생이 예측할 목표 표현을 제공한다"
+          }
+        ],
+        "recall_quiz": {
+          "question": "360°-JEPA가 이용하는 구면 회전의 성질은 무엇이고, 저자들이 꼽은 이득의 주된 원인은?",
+          "answer": "구 위에서 3D 카메라 회전은 표면을 가리지 않고 장면 깊이와 무관해 각 시선 방향이 회전 전후에 정확히 대응한다. 저자들은 회전된 프레임 사이에서 이미 보이는 광선의 표현을 예측하는 것이 투영으로 인한 특징 표류를 억제해 이득의 대부분을 낸다고 분석한다. 회전 분할 이득으로 보면 이 몫은 V-JEPA 2.1-L에서 뚜렷하고 DINOv3-L에서는 작지만, DINOv3-L도 극 위도 특징 일치도는 뚜렷이 좋아진다."
+        },
+        "spaced_review": {
+          "flag": true,
+          "review_due": "2027-W01"
+        }
+      }
+    },
+    "2612.02442": {
+      "title_ko": "Freehand: 에이전트 하니스에 찾아온 쓰라린 교훈, 모델에게 셸·메모리·계량기만 주다",
+      "classify": {
+        "categories": [
+          "LLM/Agents",
+          "Efficiency/Inference"
+        ],
+        "primary_category": "LLM/Agents",
+        "topic_tags": [
+          "agent-harness",
+          "agentic-workflow",
+          "memory-systems",
+          "token-efficiency"
+        ],
+        "method_tags": [
+          "inference-time",
+          "prompting"
+        ],
+        "modality": [
+          "text"
+        ],
+        "confidence": "high"
+      },
+      "tier1": {
+        "one_liner": "모델에게 셸·자기 메모리·계량기만 주고 나머지는 스스로 정하게 하는 최소 하니스로, 공식 하니스보다 낫고 싸다고 보고한다.",
+        "problem": "주류 에이전트 하니스는 프롬프트로 과제 접근법을, 도구 묶음과 타임아웃으로 행동 방식을, 임계값 기반 압축(threshold compaction)으로 기억할 내용을 모델 대신 정한다. 이런 결정은 모두 모델이 과제를 보기 전에 고정되는데, 저자들은 약한 모델에게 버팀목이던 이 사전 설정이 프런티어 모델에게는 족쇄가 된다고 주장한다.",
+        "approach": "Freehand는 '모델에게 셸, 자기 메모리, 계량기(meter)를 주고 나머지는 모두 모델이 정하게 한다'는 한 가지 규칙으로 만든 범용 하니스다. 셸은 모델이 타임아웃을 직접 정하는 bash 도구 하나이고, 메모리는 모델이 직접 편집하는 대화 기록 파일이며, 계량기는 매 턴 컨텍스트 크기·누적 토큰·비용·경과 시간을 한 줄로 보여 주는 표시다(W51 심층 분석 기준). 사람이 넣은 지식은 처음엔 돕지만 결국 일반적 방법에 추월당한다는 'Bitter Lesson'이 이제 에이전트 하니스에도 적용된다는 관점이다. 5개 도메인에서 GPT-6-astra와 Claude Opus 5.5(Gemini 4 Carbon은 Terminal-Bench 4만)로 각 모델의 공식 하니스(Codex, Claude Code, Gemini CLI)와 OpenCode, Pi, DeepSeek Harness와 비교하고, 워크플로와 타임아웃을 고정한 bash 전용 하니스와는 Terminal-Bench 4의 GPT-6-astra 설정 하나에서만 비교한다.",
+        "contributions": [
+          "프롬프트·도구 묶음·타임아웃·압축 같은 사전 결정을 걷어 내고 셸·메모리·계량기만 주는 최소 하니스 설계 원칙",
+          "11개 설정 모두에서 각 모델의 공식 하니스(Codex, Claude Code, Gemini CLI)보다 평균 점수가 높고(전체 +5.1점) 작업당 비용은 45% 낮다고 보고(12월 9일 v2 기준, 12월 1일 v1은 49%). 설정별로 다중비교 보정을 통과한 것은 11개 중 4개다",
+          "44개 공통 과제 통제 재실행에서 다른 하니스들이 평균 17-62% 더 오래 걸렸고, OpenCode·Pi·DeepSeek Harness·bash 전용 하니스보다도 평균 점수가 높다고 보고. 단 하위 티어 모델(TB4)에서는 공식 하니스가 다시 이긴다",
+          "Microsoft가 MIT 라이선스로 코드 공개(PyPI freehand-ai, GitHub 약 1.4만 스타)와 프로젝트 페이지. 저장소는 알파 단계이며 샌드박스가 없다고 밝힌다"
+        ],
+        "why_now": "W51에 처음 오른 뒤 2주 연속 등장했다(▲119 -> 116, GitHub 스타 약 1.1만 -> 1.4만). W51 심층 분석 기준 우위는 프런티어 모델·high effort에서 설정을 평균한 결과이고 작업당 비용 45% 절감은 12월 9일 v2 수치라, 인용할 때 이 조건을 함께 적어야 한다. 같은 주 Harness²도 다시 올라, 하니스를 덜어내는 쪽과 스스로 고치는 쪽이 2주째 나란히 순위에 있다.",
+        "difficulty": "중급",
+        "recommended_reader": "Claude Code·Codex 같은 코딩 에이전트를 쓰며 하니스 설계와 비용에 관심 있는 개발자",
+        "field_tags": [
+          "에이전트하니스",
+          "최소설계",
+          "비용절감",
+          "ClaudeCode비교"
+        ],
+        "interest": {
+          "upvotes": 116,
+          "num_comments": 9,
+          "github_stars": 13836
+        }
+      },
+      "learning": {
+        "key_terms": [
+          {
+            "term": "Agent Harness",
+            "gloss": "모델을 감싸 프롬프트·도구·메모리·실행 루프를 제공하는 실행 골격. Claude Code·Codex·Gemini CLI가 대표적인 공식 하니스다"
+          },
+          {
+            "term": "Threshold Compaction",
+            "gloss": "컨텍스트가 정해진 길이를 넘으면 자동으로 요약·압축해, 무엇을 기억할지 하니스가 정하는 방식"
+          },
+          {
+            "term": "Bitter Lesson",
+            "gloss": "사람이 시스템에 넣은 지식은 처음엔 도움이 되지만 결국 계산을 활용하는 일반적 방법에 추월당한다는 관점"
+          }
+        ],
+        "recall_quiz": {
+          "question": "Freehand의 '자기 메모리'는 실제로 무엇이며, 자기관리(대화 기록 편집과 상태 줄)를 90% 자동 요약으로 바꾼 실험에서는 무엇이 달라졌는가?",
+          "answer": "별도 메모리 도구가 아니라 모델이 bash로 직접 편집하는 대화 기록 파일(transcript.json)이다. 자동 요약으로 바꿔도 점수 차는 보이지 않았고 비용만 늘어(ALE에서 18%), 정확도 장치라기보다 비용 장치에 가깝다(W51 심층 분석 기준)."
+        },
+        "spaced_review": {
+          "flag": false,
+          "review_due": null
+        }
+      }
+    },
+    "2610.14224": {
+      "title_ko": "Harness²: 열린 세계를 위한 재귀적 에이전트 하니스 개선",
+      "classify": {
+        "categories": [
+          "LLM/Agents"
+        ],
+        "primary_category": "LLM/Agents",
+        "topic_tags": [
+          "agent-harness",
+          "self-refinement",
+          "agentic-workflow",
+          "test-time-compute"
+        ],
+        "method_tags": [
+          "inference-time",
+          "prompting"
+        ],
+        "modality": [
+          "text"
+        ],
+        "confidence": "high"
+      },
+      "tier1": {
+        "one_liner": "정답 검증기 없이 대조적 제안-시험 실행-조합으로 하니스를 고치고, 그 경험을 다음 과제용 개선 하니스에 쌓는다.",
+        "problem": "LLM 에이전트의 능력은 모델뿐 아니라 실행 하니스에도 달려 있고, 재귀적 자기개선(RSI)은 이 하니스를 자동으로 진화시키는 유망한 방법이다. 그러나 열린 세계의 과제는 하니스 설계 단계에서 보지 못한 새 과제라 온라인 수정을 이끌 정답 검증기가 없고, RSI 과정 자체도 과제마다 특화돼 새 상황으로 일반화되지 않는다.",
+        "approach": "Harness²는 서로 연결된 두 단계의 재귀로 이 문제를 다루는 플러그인형 프레임워크다. 과제 수준 재귀(task-level recursion)는 대조적 Propose-Probe-Compose 단계로 정답 검증기 없이 현재 과제의 하니스 수정을 이끌고, 병렬 또는 순차 재귀로 더 늘릴 수 있다. 하니스 수준 재귀(harnessing-level recursion)는 이런 수정에서 경험을 뽑아 지속 개선 하니스(continual improvement harness)를 갱신해, 에이전트가 이후 과제에 더 잘 적응하게 한다.",
+        "contributions": [
+          "정답 검증기가 없는 열린 세계 과제를 위한 2단계 재귀 하니스 개선 프레임워크(과제 수준·하니스 수준)",
+          "3개 전문 벤치마크와 4개 모델-하니스 구성에서 한 번의 단계(k=1)만으로 GLM-5와 Gemini 3.5 Flash를 기본 하니스보다 일관되게 개선했다고 보고. 단 k=1에도 과제당 실행 4회와 Claude Opus 4.8 편집 세션 3회가 들어간다(W43 심층 분석)",
+          "WorkBuddy-Bench 최대 +11.5점, JobBench 최대 +4.5점, LAB 최대 +11.8%p를 보고했고, 과제 수준 재귀 예산을 늘리면 추가로 개선된다고 밝힘",
+          "Google Research 코드 공개(Apache-2.0, GitHub 약 3.1만 스타)와 프로젝트 페이지"
+        ],
+        "why_now": "W43~W49 7주 연속 오른 뒤 W50은 수집하지 않았고 W51·W52에 연달아 올라 9번째 등장이다(▲82 -> 83, GitHub 스타 약 2.9만 -> 3.1만). 같은 주 Freehand도 2주 연속 올라, 하니스를 스스로 고치는 쪽과 덜어내는 쪽을 계속 나란히 볼 수 있다. W43 심층 분석대로 Harness²의 이득은 더 강한 편집기와 추가 실행을 쓰는 test-time 계산의 대가라는 조건을 함께 읽어야 한다.",
+        "difficulty": "고급",
+        "recommended_reader": "에이전트 하니스나 스킬을 반복 개선하는 개발자, 검증기 없는 자기개선에 관심 있는 학습자",
+        "field_tags": [
+          "에이전트하니스",
+          "재귀적자기개선",
+          "검증기없는개선",
+          "지속개선"
+        ],
+        "interest": {
+          "upvotes": 83,
+          "num_comments": 5,
+          "github_stars": 30673
+        }
+      },
+      "learning": {
+        "key_terms": [
+          {
+            "term": "Execution Harness",
+            "gloss": "에이전트를 둘러싼 프롬프트·도구·제어 흐름·메모리 같은 실행 골격. 같은 모델이라도 하니스에 따라 성능이 달라진다"
+          },
+          {
+            "term": "Propose-Probe-Compose",
+            "gloss": "범위가 다른 수정 후보 2개(절차 INV, 도메인 DOM)를 제안하고(Propose), 각 후보를 같은 과제에서 1회 실행해 기본 실행과 행동을 대조한 뒤(Probe), 그 근거로 병합·채택·수정·유지를 정하는(Compose) 단계. 정답을 검증하는 대신 LLM이 실행 기록을 읽고 판단한다"
+          },
+          {
+            "term": "Continual Improvement Harness",
+            "gloss": "과제별 하니스 수정에서 얻은 경험을 모아 이후 과제의 하니스 개선에 쓰는 상위 하니스"
+          }
+        ],
+        "recall_quiz": {
+          "question": "Harness²의 하니스 편집이 다루는 8개 파일 구성요소 가운데 매 호출 상시 주입되는 네 가지는?",
+          "answer": "systemprompt.md, guardrails.md, LongTermMEMORY.md, tool_guidance.md다(W43 심층 분석 기준)."
+        },
+        "spaced_review": {
+          "flag": false,
+          "review_due": null
+        }
+      }
+    },
+    "2612.15631": {
+      "title_ko": "Qwen-SVG: 실행 가능한 코드 하나로 글자·이미지·영상·소리를 함께 생성하다",
+      "classify": {
+        "categories": [
+          "Multimodal",
+          "Vision"
+        ],
+        "primary_category": "Multimodal",
+        "topic_tags": [
+          "multimodal-generation",
+          "code-as-representation",
+          "svg-generation",
+          "audio-generation",
+          "code-generation"
+        ],
+        "method_tags": [
+          "architecture"
+        ],
+        "modality": [
+          "multi"
+        ],
+        "confidence": "medium"
+      },
+      "tier1": {
+        "one_liner": "실행 가능한 코드를 공통 표현으로 삼아 글자·이미지·영상·소리 생성을 하나의 코드 생성 문제로 묶는다.",
+        "problem": "언어는 단어와 구 수준의 명시적 의미를 갖지만, 이미지·영상은 픽셀로, 소리는 파형으로 기록돼 그런 의미 단위가 없다. 그래서 멀티모달 모델은 보통 시각·음향 신호를 잠재 표현으로 압축한 뒤 언어와 정렬하는데, 저자들은 이 표현 사이의 의미 간극을 문제로 본다.",
+        "approach": "Qwen-SVG는 무엇을 그릴지 명시하고 결과를 조절하는 매개변수를 드러내는 실행 가능한 코드를 공통 표현으로 쓴다. CodeLanguage는 여러 언어의 텍스트를 조판된 글자나 서예 윤곽선으로, CodeImage는 경로(path)와 그라디언트로 물체를, CodeVideo는 그 물체가 움직이는 방식을 코드로 기술한다. 소리는 수정 이산 코사인 변환(MDCT)에 기반한 압축 표현 CodeAudio로 같은 코드 문서에 넣고, JavaScript 렌더러가 코드에 저장된 양자화 코사인 계수·이득·대역 에너지에서 파형을 합성한다. 9개 과제에서 공통 코드 생성 방식이 통합 멀티모달 생성을 뒷받침함을 보인다고 밝힌다.",
+        "contributions": [
+          "실행 가능한 코드를 시각·언어·오디오 생성의 공통 표현으로 제안",
+          "CodeLanguage·CodeImage·CodeVideo와 MDCT 기반 CodeAudio로 네 모달리티를 하나의 코드 문서에 담는 형식",
+          "9개 과제에서 하나의 코드 생성 방식으로 통합 멀티모달 생성을 시연(초록에는 수치가 없음)",
+          "QwenLM GitHub 저장소(약 3.7천 스타)와 Qwen 블로그 공개(저장소에는 기술 보고서 PDF와 README만 있고 코드·가중치·라이선스는 없음, 12월 21일 확인)"
+        ],
+        "why_now": "W51에 처음 오른 뒤 2주 연속 등장했고, 업보트가 ▲71 -> 97로 이번 주 재등장 논문 중 가장 많이 늘었다(GitHub 스타 약 3.1천 -> 3.7천). 다만 12월 21일 확인 기준 저장소에는 여전히 기술 보고서 PDF와 README만 있어, 관심은 늘었지만 직접 돌려 볼 코드나 모델은 아직 없다. 1차 카테고리가 멀티모달인 논문은 이번 주 이 한 편이다.",
+        "difficulty": "중급",
+        "recommended_reader": "멀티모달 생성, SVG·벡터 그래픽, 코드 기반 생성에 관심 있는 학습자",
+        "field_tags": [
+          "멀티모달생성",
+          "코드표현",
+          "SVG",
+          "오디오생성"
+        ],
+        "interest": {
+          "upvotes": 97,
+          "num_comments": 6,
+          "github_stars": 3700
+        }
+      },
+      "learning": {
+        "key_terms": [
+          {
+            "term": "SVG (Scalable Vector Graphics)",
+            "gloss": "도형을 경로·색·그라디언트 같은 명령으로 기술하는 벡터 그래픽 형식. 해상도와 무관하게 렌더링되고 코드로 읽고 고칠 수 있다"
+          },
+          {
+            "term": "MDCT (Modified Discrete Cosine Transform)",
+            "gloss": "오디오 신호를 주파수 성분의 계수로 바꾸는 변환. MP3·AAC 같은 오디오 압축에 쓰이며, CodeAudio는 이 계수를 코드에 담는다"
+          },
+          {
+            "term": "Code as Representation",
+            "gloss": "생성 결과를 픽셀이나 잠재 벡터 대신, 실행하면 결과물이 나오는 코드로 표현하는 방식"
+          }
+        ],
+        "recall_quiz": {
+          "question": "Qwen-SVG의 CodeLanguage·CodeImage·CodeVideo는 각각 무엇을 코드로 기술하는가?",
+          "answer": "CodeLanguage는 여러 언어의 텍스트를 조판된 글자나 서예 윤곽선으로, CodeImage는 경로(path)와 그라디언트로 물체를, CodeVideo는 그 물체가 움직이는 방식을 기술한다."
+        },
+        "spaced_review": {
+          "flag": false,
+          "review_due": null
+        }
+      }
+    },
+    "2508.02739": {
+      "classify": {
+        "categories": [
+          "Data"
+        ],
+        "primary_category": "Data",
+        "topic_tags": [
+          "time-series-foundation-model",
+          "financial-ai",
+          "synthetic-data",
+          "autoregressive-objective"
+        ],
+        "method_tags": [
+          "pretraining",
+          "architecture"
+        ],
+        "modality": [
+          "multi"
+        ],
+        "confidence": "medium"
+      },
+      "tier1": {
+        "one_liner": "45개 거래소의 120억 캔들(K-line)로 사전학습한 금융 시계열 파운데이션 모델.",
+        "problem": "LLM식 사전학습이 시계열 파운데이션 모델(TSFM)로 확장됐지만, 금융 캔들(K-line)에는 적용이 제한적이고 비사전학습 모델보다 못한 경우도 많았다. 변동성 예측·합성데이터 생성 같은 핵심 다운스트림도 간과됐다.",
+        "approach": "연속적인 시장 정보를 토큰 시퀀스로 이산화하는 전용 토크나이저로 가격 동역학과 거래 활동을 보존하고, 45개 거래소의 120억+ K-line으로 자기회귀 목적함수로 사전학습한다. W34 심층 분석 기준으로 토크나이저는 비전 양자화 기법(BSQ)을 옮겨 와 2^20 어휘를 2^10 두 개로 인수분해했고, 거친 토큰에서 세밀한 토큰 순으로 예측해 서브토큰 사이의 의존성을 유지한다. 가격·수익률 예측에서는 여러 샘플 경로를 평균내 정확도를 높이는 방식(test-time scaling)을 쓴다.",
+        "contributions": [
+          "금융 K-line 전용 사전학습 프레임워크와 전용 토크나이저(BSQ 기반, 어휘 인수분해로 어휘 관련 파라미터 99.8% 절감)",
+          "제로샷 가격 예측 RankIC를 선도 TSFM 대비 +93%로 보고. 단 절대값 0.02~0.05 수준 지표 위의 상대 개선이고 주요 결과는 단일 실행 점추정이다(W34 심층 분석)",
+          "변동성 예측 MAE 9% 감소(비교 대상은 ARCH/GARCH 계열이고 HAR 계열은 제외), 합성 K-line 생성 충실도 22% 향상 보고",
+          "추론·파인튜닝 코드와 모델(최대 모델 large 제외) 공개(MIT, GitHub 약 5만 스타), 사전학습 코드와 데이터는 비공개"
+        ],
+        "why_now": "2025년 8월 arXiv 논문으로, W43~W46 4주 연속 뒤 W47~W49·W51에는 오르지 않았다가(W50은 미수집) 다시 올라 9번째 등장이다(▲64 -> 66, GitHub 스타 약 4.7만 -> 5만). 1차 카테고리 데이터는 W51 OTel에 이어 2주 연속이고, W51에 W42 이후 처음 비었던 financial-ai 키워드도 이 논문으로 다시 등장했다. W34 심층 분석대로 헤드라인 수치는 작은 절대값 위의 상대 개선이라, 성능 기록보다 금융 시계열 파운데이션 모델의 기준점으로 읽는 편이 맞다.",
+        "difficulty": "중급",
+        "recommended_reader": "시계열·파운데이션 모델·퀀트 금융에 관심 있는 학습자",
+        "field_tags": [
+          "시계열",
+          "파운데이션모델",
+          "금융AI",
+          "합성데이터"
+        ],
+        "interest": {
+          "upvotes": 66,
+          "num_comments": 5,
+          "github_stars": 50362
+        }
+      },
+      "learning": {
+        "key_terms": [
+          {
+            "term": "Tokenizer",
+            "gloss": "연속 데이터를 모델이 다룰 수 있는 이산 토큰으로 변환하는 모듈"
+          },
+          {
+            "term": "K-line",
+            "gloss": "시가·고가·저가·종가를 담은 캔들 차트 데이터"
+          },
+          {
+            "term": "RankIC",
+            "gloss": "예측 순위와 실제 순위의 상관. 퀀트에서 예측력 지표"
+          }
+        ],
+        "recall_quiz": {
+          "question": "Kronos 토크나이저는 20비트 코드를 어떻게 나눠 예측하는가?",
+          "answer": "BSQ로 만든 20비트 코드를 10비트 coarse와 10비트 fine 두 서브토큰으로 인수분해하고, coarse를 먼저 예측한 뒤 그 임베딩을 조건으로 fine을 예측한다(W34 심층 분석 기준)."
+        },
+        "spaced_review": {
+          "flag": false,
+          "review_due": null
+        }
+      },
+      "title_ko": "Kronos: 금융 시장의 언어를 위한 파운데이션 모델"
+    }
+  }
+}

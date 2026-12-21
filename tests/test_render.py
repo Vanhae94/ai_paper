@@ -117,6 +117,26 @@ class DeepRenderingTests(unittest.TestCase):
         self.assertIn("<p>첫 문단 &lt;a&gt;.</p><p>둘째 문단.</p>", deep)
         self.assertIn("<p>한 문단뿐.</p>", deep)
 
+    def test_related_work_shows_title_and_reason_across_key_variants(self):
+        t2 = {
+            "related_work": {
+                "prior": [
+                    {"name": "옛 형식", "relation": "이름 키"},
+                    {"title": "BSQ", "id": "2406.07548", "relation": "토크나이저 부품"},
+                    {"title": "Why 형식", "why": "이유 키"},
+                ],
+                "followup": [{"title": "후속", "arxiv_id": "2601.00001", "note": "메모 키"}],
+            }
+        }
+
+        deep = render.build_deep(t2)
+
+        self.assertIn("<li>← 옛 형식: 이름 키</li>", deep)
+        self.assertIn("<li>← BSQ (2406.07548): 토크나이저 부품</li>", deep)
+        self.assertIn("<li>← Why 형식: 이유 키</li>", deep)
+        self.assertIn("<li>→ 후속 (2601.00001): 메모 키</li>", deep)
+        self.assertNotIn("← :", deep)
+
 
 if __name__ == "__main__":
     unittest.main()
