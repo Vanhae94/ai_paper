@@ -86,6 +86,82 @@ def load_weeks(root):
     return weeks
 
 
+def year_of(week):
+    """연도는 월 폴더와 같은 기준(그 주 월요일)을 쓴다. 월 폴더가 두 해로 갈리지 않게 하기 위함."""
+    return str(week.get("month_folder") or week.get("week_id") or "")[:4]
+
+
+def iso_monday(week_id):
+    y, w = week_id.split("-W")
+    return datetime.date.fromisocalendar(int(y), int(w), 1)
+
+
+def missing_weeks_by_year(week_ids):
+    """처음과 마지막 수집 주 사이에서 수집하지 않은 달력 주를 연도별로 모은다."""
+    mondays = {iso_monday(w) for w in week_ids}
+    out = {}
+    day, last = min(mondays), max(mondays)
+    while day < last:
+        if day not in mondays:
+            iso = day.isocalendar()
+            out.setdefault(str(day.year), []).append(f"{iso[0]}-W{iso[1]:02d}")
+        day += datetime.timedelta(days=7)
+    return out
+
+
+def build_per_year(weeks, alias_map):
+    """연간 페이지와 연도 탭이 쓰는 연도별 롤업. 자리 수와 서로 다른 논문 수를 함께 센다."""
+    if not weeks:
+        return {}
+    missing = missing_weeks_by_year([w["week_id"] for w in weeks])
+    by_year = {}
+    for w in sorted(weeks, key=lambda x: x["week_id"]):
+        by_year.setdefault(year_of(w), []).append(w)
+
+    out = {}
+    for year, yweeks in by_year.items():
+        papers, keywords, categories, by_month = {}, {}, {}, {}
+        slots = upvotes = 0
+        for w in yweeks:
+            wid, month = w["week_id"], w.get("month_folder")
+            for p in (w.get("papers") or []):
+                pid, cat = p.get("id"), primary_category(p)
+                up = int(p.get("raw", {}).get("upvotes") or 0)
+                slots += 1
+                upvotes += up
+                month_cats = by_month.setdefault(month, {})
+                month_cats[cat] = month_cats.get(cat, 0) + 1
+                c = categories.setdefault(cat, {"count": 0, "ids": set()})
+                c["count"] += 1
+                c["ids"].add(pid)
+                for t in paper_tags(p, alias_map):
+                    k = keywords.setdefault(t, {"count": 0, "ids": set(), "weeks": set()})
+                    k["count"] += 1
+                    k["ids"].add(pid)
+                    k["weeks"].add(wid)
+                rec = papers.setdefault(pid, {"id": pid, "title": p.get("title"), "weeks": 0, "first": wid,
+                                              "max_upvotes": 0, "deep": False})
+                rec.update(last=wid, category=cat)
+                rec["weeks"] += 1
+                rec["max_upvotes"] = max(rec["max_upvotes"], up)
+                rec["deep"] = rec["deep"] or bool(p.get("tier2"))
+        out[year] = {
+            "weeks": [w["week_id"] for w in yweeks],
+            "missing_weeks": missing.get(year, []),
+            "papers": slots,
+            "unique_papers": len(papers),
+            "deep_papers": sum(1 for r in papers.values() if r["deep"]),
+            "total_upvotes": upvotes,
+            "category_by_month": by_month,
+            "categories": {k: {"count": v["count"], "papers": len(v["ids"])} for k, v in categories.items()},
+            "keywords": {k: {"count": v["count"], "papers": len(v["ids"]), "weeks": len(v["weeks"])}
+                         for k, v in keywords.items()},
+            "top_papers": sorted((r for r in papers.values() if r["weeks"] > 1),
+                                 key=lambda r: (-r["weeks"], -r["max_upvotes"], r["id"])),
+        }
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True)
@@ -165,6 +241,7 @@ def main():
         "paper_week_map": paper_week_map,
         "paper_weeks": paper_weeks,
         "per_week": per_week,
+        "per_year": build_per_year(weeks, alias_map),
         "totals": {"papers": total_papers, "weeks": len(weeks)},
     }
 

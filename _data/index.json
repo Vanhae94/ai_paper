@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T13:44:41+09:00",
+  "generated_at": "2026-12-28T11:46:53+09:00",
   "weeks_covered": [
     "2026-W25",
     "2026-W26",
@@ -26,7 +26,8 @@
     "2026-W48",
     "2026-W49",
     "2026-W51",
-    "2026-W52"
+    "2026-W52",
+    "2026-W53"
   ],
   "category_timeseries": {
     "LLM/Agents": {
@@ -54,7 +55,8 @@
       "2026-W48": 4,
       "2026-W49": 4,
       "2026-W51": 3,
-      "2026-W52": 2
+      "2026-W52": 2,
+      "2026-W53": 4
     },
     "Data": {
       "2026-W25": 1,
@@ -88,7 +90,8 @@
       "2026-W48": 1,
       "2026-W49": 1,
       "2026-W51": 1,
-      "2026-W52": 1
+      "2026-W52": 1,
+      "2026-W53": 1
     },
     "Efficiency/Inference": {
       "2026-W25": 1,
@@ -123,7 +126,8 @@
       "2026-W44": 1,
       "2026-W48": 1,
       "2026-W51": 1,
-      "2026-W52": 2
+      "2026-W52": 2,
+      "2026-W53": 1
     },
     "Reasoning": {
       "2026-W34": 1,
@@ -163,7 +167,8 @@
       "2026-W48": 413,
       "2026-W49": 436,
       "2026-W51": 227,
-      "2026-W52": 199
+      "2026-W52": 199,
+      "2026-W53": 327
     },
     "Data": {
       "2026-W25": 41,
@@ -197,7 +202,8 @@
       "2026-W48": 110,
       "2026-W49": 113,
       "2026-W51": 71,
-      "2026-W52": 97
+      "2026-W52": 97,
+      "2026-W53": 184
     },
     "Efficiency/Inference": {
       "2026-W25": 5,
@@ -232,7 +238,8 @@
       "2026-W44": 103,
       "2026-W48": 37,
       "2026-W51": 208,
-      "2026-W52": 287
+      "2026-W52": 287,
+      "2026-W53": 14
     },
     "Reasoning": {
       "2026-W34": 642,
@@ -248,7 +255,7 @@
   },
   "keyword_freq": {
     "agentic-workflow": {
-      "count": 64,
+      "count": 68,
       "weeks": [
         "2026-W25",
         "2026-W26",
@@ -274,7 +281,8 @@
         "2026-W48",
         "2026-W49",
         "2026-W51",
-        "2026-W52"
+        "2026-W52",
+        "2026-W53"
       ],
       "first_seen": "2026-W25"
     },
@@ -376,7 +384,7 @@
       "first_seen": "2026-W25"
     },
     "self-refinement": {
-      "count": 16,
+      "count": 17,
       "weeks": [
         "2026-W25",
         "2026-W26",
@@ -392,7 +400,8 @@
         "2026-W48",
         "2026-W49",
         "2026-W51",
-        "2026-W52"
+        "2026-W52",
+        "2026-W53"
       ],
       "first_seen": "2026-W25"
     },
@@ -497,7 +506,7 @@
       "first_seen": "2026-W25"
     },
     "document-parsing": {
-      "count": 13,
+      "count": 14,
       "weeks": [
         "2026-W25",
         "2026-W27",
@@ -508,16 +517,18 @@
         "2026-W34",
         "2026-W45",
         "2026-W48",
-        "2026-W49"
+        "2026-W49",
+        "2026-W53"
       ],
       "first_seen": "2026-W25"
     },
     "vision-language": {
-      "count": 4,
+      "count": 5,
       "weeks": [
         "2026-W25",
         "2026-W27",
-        "2026-W28"
+        "2026-W28",
+        "2026-W53"
       ],
       "first_seen": "2026-W25"
     },
@@ -622,14 +633,15 @@
       "first_seen": "2026-W26"
     },
     "memory-systems": {
-      "count": 6,
+      "count": 8,
       "weeks": [
         "2026-W26",
         "2026-W27",
         "2026-W42",
         "2026-W44",
         "2026-W51",
-        "2026-W52"
+        "2026-W52",
+        "2026-W53"
       ],
       "first_seen": "2026-W26"
     },
@@ -692,18 +704,20 @@
       "first_seen": "2026-W27"
     },
     "coarse-to-fine": {
-      "count": 2,
+      "count": 3,
       "weeks": [
         "2026-W27",
-        "2026-W28"
+        "2026-W28",
+        "2026-W53"
       ],
       "first_seen": "2026-W27"
     },
     "two-stage-parsing": {
-      "count": 2,
+      "count": 3,
       "weeks": [
         "2026-W27",
-        "2026-W28"
+        "2026-W28",
+        "2026-W53"
       ],
       "first_seen": "2026-W27"
     },
@@ -780,10 +794,11 @@
       "first_seen": "2026-W29"
     },
     "real-time": {
-      "count": 2,
+      "count": 3,
       "weeks": [
         "2026-W29",
-        "2026-W33"
+        "2026-W33",
+        "2026-W53"
       ],
       "first_seen": "2026-W29"
     },
@@ -1254,7 +1269,7 @@
       "first_seen": "2026-W35"
     },
     "test-time-compute": {
-      "count": 11,
+      "count": 12,
       "weeks": [
         "2026-W35",
         "2026-W36",
@@ -1266,12 +1281,13 @@
         "2026-W48",
         "2026-W49",
         "2026-W51",
-        "2026-W52"
+        "2026-W52",
+        "2026-W53"
       ],
       "first_seen": "2026-W35"
     },
     "agent-harness": {
-      "count": 14,
+      "count": 16,
       "weeks": [
         "2026-W36",
         "2026-W40",
@@ -1283,7 +1299,8 @@
         "2026-W48",
         "2026-W49",
         "2026-W51",
-        "2026-W52"
+        "2026-W52",
+        "2026-W53"
       ],
       "first_seen": "2026-W36"
     },
@@ -1355,7 +1372,7 @@
       "first_seen": "2026-W38"
     },
     "software-engineering": {
-      "count": 9,
+      "count": 10,
       "weeks": [
         "2026-W38",
         "2026-W40",
@@ -1364,7 +1381,8 @@
         "2026-W46",
         "2026-W47",
         "2026-W49",
-        "2026-W51"
+        "2026-W51",
+        "2026-W53"
       ],
       "first_seen": "2026-W38"
     },
@@ -1617,11 +1635,12 @@
       "first_seen": "2026-W42"
     },
     "gui-agent": {
-      "count": 3,
+      "count": 4,
       "weeks": [
         "2026-W42",
         "2026-W44",
-        "2026-W48"
+        "2026-W48",
+        "2026-W53"
       ],
       "first_seen": "2026-W42"
     },
@@ -1661,13 +1680,14 @@
       "first_seen": "2026-W44"
     },
     "token-efficiency": {
-      "count": 6,
+      "count": 8,
       "weeks": [
         "2026-W45",
         "2026-W46",
         "2026-W47",
         "2026-W51",
-        "2026-W52"
+        "2026-W52",
+        "2026-W53"
       ],
       "first_seen": "2026-W45"
     },
@@ -1833,37 +1853,42 @@
       "first_seen": "2026-W51"
     },
     "code-rewriting": {
-      "count": 1,
+      "count": 2,
       "weeks": [
-        "2026-W51"
+        "2026-W51",
+        "2026-W53"
       ],
       "first_seen": "2026-W51"
     },
     "parametric-head-model": {
-      "count": 1,
+      "count": 2,
       "weeks": [
-        "2026-W52"
+        "2026-W52",
+        "2026-W53"
       ],
       "first_seen": "2026-W52"
     },
     "3d-face-model": {
-      "count": 1,
+      "count": 2,
       "weeks": [
-        "2026-W52"
+        "2026-W52",
+        "2026-W53"
       ],
       "first_seen": "2026-W52"
     },
     "face-scan-fitting": {
-      "count": 1,
+      "count": 2,
       "weeks": [
-        "2026-W52"
+        "2026-W52",
+        "2026-W53"
       ],
       "first_seen": "2026-W52"
     },
     "controllable-generation": {
-      "count": 1,
+      "count": 2,
       "weeks": [
-        "2026-W52"
+        "2026-W52",
+        "2026-W53"
       ],
       "first_seen": "2026-W52"
     },
@@ -1887,6 +1912,13 @@
         "2026-W52"
       ],
       "first_seen": "2026-W52"
+    },
+    "full-duplex": {
+      "count": 1,
+      "weeks": [
+        "2026-W53"
+      ],
+      "first_seen": "2026-W53"
     }
   },
   "paper_week_map": {
@@ -1953,7 +1985,8 @@
     "2608.15436": "2026-W51",
     "2612.10354": "2026-W51",
     "2607.23687": "2026-W52",
-    "2612.22573": "2026-W52"
+    "2612.22573": "2026-W52",
+    "2612.35593": "2026-W53"
   },
   "paper_weeks": {
     "2412.20138": [
@@ -2036,7 +2069,8 @@
     ],
     "2509.22186": [
       "2026-W27",
-      "2026-W28"
+      "2026-W28",
+      "2026-W53"
     ],
     "2604.14141": [
       "2026-W27",
@@ -2181,7 +2215,8 @@
       "2026-W48",
       "2026-W49",
       "2026-W51",
-      "2026-W52"
+      "2026-W52",
+      "2026-W53"
     ],
     "2610.20571": [
       "2026-W43"
@@ -2217,7 +2252,8 @@
     ],
     "2612.02442": [
       "2026-W51",
-      "2026-W52"
+      "2026-W52",
+      "2026-W53"
     ],
     "2612.05429": [
       "2026-W51"
@@ -2226,13 +2262,18 @@
       "2026-W51"
     ],
     "2612.10354": [
-      "2026-W51"
+      "2026-W51",
+      "2026-W53"
     ],
     "2607.23687": [
-      "2026-W52"
+      "2026-W52",
+      "2026-W53"
     ],
     "2612.22573": [
       "2026-W52"
+    ],
+    "2612.35593": [
+      "2026-W53"
     ]
   },
   "per_week": {
@@ -2610,10 +2651,1336 @@
       ],
       "headline_ko": "기존 비전 인코더를 360도 파노라마에 맞추는 360°-JEPA(▲279)가 최다 업보트를 받고 비전 신작 2편이 오른 주 — Freehand·Harness²는 2주째 나란히 올라 하니스 논쟁이 이어지고, Qwen-SVG는 코드 공개 없이 업보트가 ▲71 -> 97로 늘었다",
       "analyzed": true
+    },
+    "2026-W53": {
+      "month_folder": "2026.12",
+      "date_range_ko": "2026-12-28 ~ 2027-01-03",
+      "paper_count": 6,
+      "total_upvotes": 525,
+      "top_tags": [
+        "agentic-workflow",
+        "agent-harness",
+        "memory-systems",
+        "token-efficiency",
+        "3d-face-model"
+      ],
+      "headline_ko": "신작은 사용자가 말하는 도중에도 화면을 조작하는 에이전트 MiniSkydive(▲92) 한 편 — 7월 이후 처음 돌아온 문서 파싱 모델 MinerU2.5(▲184)가 최다 업보트를 받았고, Freehand·Harness²는 3주 연속 나란히 올랐다",
+      "analyzed": true
+    }
+  },
+  "per_year": {
+    "2026": {
+      "weeks": [
+        "2026-W25",
+        "2026-W26",
+        "2026-W27",
+        "2026-W28",
+        "2026-W29",
+        "2026-W30",
+        "2026-W31",
+        "2026-W32",
+        "2026-W33",
+        "2026-W34",
+        "2026-W35",
+        "2026-W36",
+        "2026-W38",
+        "2026-W40",
+        "2026-W41",
+        "2026-W42",
+        "2026-W43",
+        "2026-W44",
+        "2026-W45",
+        "2026-W46",
+        "2026-W47",
+        "2026-W48",
+        "2026-W49",
+        "2026-W51",
+        "2026-W52",
+        "2026-W53"
+      ],
+      "missing_weeks": [
+        "2026-W37",
+        "2026-W39",
+        "2026-W50"
+      ],
+      "papers": 156,
+      "unique_papers": 65,
+      "deep_papers": 49,
+      "total_upvotes": 16304,
+      "category_by_month": {
+        "2026.06": {
+          "LLM/Agents": 10,
+          "Data": 3,
+          "Multimodal": 3,
+          "Efficiency/Inference": 1,
+          "Embodied/World Models": 1
+        },
+        "2026.07": {
+          "Multimodal": 7,
+          "LLM/Agents": 10,
+          "Embodied/World Models": 5,
+          "Data": 1,
+          "Vision": 1
+        },
+        "2026.08": {
+          "LLM/Agents": 11,
+          "Multimodal": 5,
+          "Data": 3,
+          "Vision": 4,
+          "Reasoning": 3,
+          "Efficiency/Inference": 2,
+          "Safety": 1,
+          "Evaluation/Benchmarks": 1
+        },
+        "2026.09": {
+          "LLM/Agents": 7,
+          "Multimodal": 2,
+          "Efficiency/Inference": 2,
+          "Vision": 1
+        },
+        "2026.10": {
+          "Efficiency/Inference": 6,
+          "Vision": 5,
+          "LLM/Agents": 10,
+          "Multimodal": 1,
+          "Data": 2
+        },
+        "2026.11": {
+          "LLM/Agents": 18,
+          "Data": 2,
+          "Multimodal": 4,
+          "Efficiency/Inference": 4,
+          "Embodied/World Models": 1,
+          "Vision": 1
+        },
+        "2026.12": {
+          "Multimodal": 3,
+          "LLM/Agents": 9,
+          "Vision": 4,
+          "Data": 2
+        }
+      },
+      "categories": {
+        "LLM/Agents": {
+          "count": 75,
+          "papers": 23
+        },
+        "Data": {
+          "count": 13,
+          "papers": 3
+        },
+        "Multimodal": {
+          "count": 25,
+          "papers": 13
+        },
+        "Efficiency/Inference": {
+          "count": 15,
+          "papers": 6
+        },
+        "Embodied/World Models": {
+          "count": 7,
+          "papers": 4
+        },
+        "Vision": {
+          "count": 16,
+          "papers": 13
+        },
+        "Reasoning": {
+          "count": 3,
+          "papers": 1
+        },
+        "Safety": {
+          "count": 1,
+          "papers": 1
+        },
+        "Evaluation/Benchmarks": {
+          "count": 1,
+          "papers": 1
+        }
+      },
+      "keywords": {
+        "agentic-workflow": {
+          "count": 68,
+          "papers": 19,
+          "weeks": 26
+        },
+        "multi-agent": {
+          "count": 25,
+          "papers": 3,
+          "weeks": 21
+        },
+        "financial-ai": {
+          "count": 30,
+          "papers": 2,
+          "weeks": 23
+        },
+        "tool-use": {
+          "count": 35,
+          "papers": 6,
+          "weeks": 21
+        },
+        "agent-skills": {
+          "count": 8,
+          "papers": 3,
+          "weeks": 8
+        },
+        "self-refinement": {
+          "count": 17,
+          "papers": 4,
+          "weeks": 16
+        },
+        "text-space-optimizer": {
+          "count": 4,
+          "papers": 1,
+          "weeks": 4
+        },
+        "transfer-learning": {
+          "count": 4,
+          "papers": 1,
+          "weeks": 4
+        },
+        "time-series-foundation-model": {
+          "count": 12,
+          "papers": 2,
+          "weeks": 11
+        },
+        "synthetic-data": {
+          "count": 11,
+          "papers": 3,
+          "weeks": 11
+        },
+        "autoregressive-objective": {
+          "count": 12,
+          "papers": 2,
+          "weeks": 11
+        },
+        "ai-agents": {
+          "count": 9,
+          "papers": 2,
+          "weeks": 8
+        },
+        "code-execution": {
+          "count": 12,
+          "papers": 3,
+          "weeks": 9
+        },
+        "document-parsing": {
+          "count": 14,
+          "papers": 4,
+          "weeks": 11
+        },
+        "vision-language": {
+          "count": 5,
+          "papers": 3,
+          "weeks": 4
+        },
+        "post-training": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "reinforcement-learning": {
+          "count": 6,
+          "papers": 5,
+          "weeks": 6
+        },
+        "kv-cache": {
+          "count": 13,
+          "papers": 3,
+          "weeks": 12
+        },
+        "cache-offloading": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "large-language-models": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "prefill-decode-disaggregation": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "zero-shot": {
+          "count": 3,
+          "papers": 1,
+          "weeks": 3
+        },
+        "forecasting": {
+          "count": 3,
+          "papers": 1,
+          "weeks": 3
+        },
+        "agentic-engineering": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "vibe-coding": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "long-context": {
+          "count": 4,
+          "papers": 3,
+          "weeks": 4
+        },
+        "memory-systems": {
+          "count": 8,
+          "papers": 4,
+          "weeks": 7
+        },
+        "long-horizon-reasoning": {
+          "count": 6,
+          "papers": 5,
+          "weeks": 5
+        },
+        "agentic-retrieval": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "personalization": {
+          "count": 3,
+          "papers": 2,
+          "weeks": 3
+        },
+        "end-to-end-ocr": {
+          "count": 9,
+          "papers": 1,
+          "weeks": 9
+        },
+        "sliding-window-attention": {
+          "count": 9,
+          "papers": 1,
+          "weeks": 9
+        },
+        "coarse-to-fine": {
+          "count": 3,
+          "papers": 1,
+          "weeks": 3
+        },
+        "two-stage-parsing": {
+          "count": 3,
+          "papers": 1,
+          "weeks": 3
+        },
+        "3d-reconstruction": {
+          "count": 5,
+          "papers": 2,
+          "weeks": 5
+        },
+        "slam": {
+          "count": 4,
+          "papers": 1,
+          "weeks": 4
+        },
+        "geometric-context-transformer": {
+          "count": 4,
+          "papers": 1,
+          "weeks": 4
+        },
+        "world-model": {
+          "count": 7,
+          "papers": 3,
+          "weeks": 7
+        },
+        "pdf-processing": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "ocr": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "causal-pretraining": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "agentic-harness": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "real-time": {
+          "count": 3,
+          "papers": 3,
+          "weeks": 3
+        },
+        "video-foundation-model": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "mixture-of-experts": {
+          "count": 10,
+          "papers": 4,
+          "weeks": 10
+        },
+        "embodied-intelligence": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "physical-realism": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "autonomous-agents": {
+          "count": 4,
+          "papers": 1,
+          "weeks": 4
+        },
+        "audio-language-model": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "continuous-representation": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "consistency-modeling": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "audio-generation": {
+          "count": 5,
+          "papers": 4,
+          "weeks": 5
+        },
+        "automatic-speech-recognition": {
+          "count": 2,
+          "papers": 2,
+          "weeks": 1
+        },
+        "edge-devices": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "monolingual": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "encoder-decoder": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "rotary-position-embedding": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "live-transcription": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "image-generation": {
+          "count": 2,
+          "papers": 2,
+          "weeks": 2
+        },
+        "image-editing": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "diffusion-transformer": {
+          "count": 6,
+          "papers": 4,
+          "weeks": 5
+        },
+        "rectified-flow": {
+          "count": 2,
+          "papers": 2,
+          "weeks": 2
+        },
+        "native-resolution": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "frontier-model": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "text-to-video": {
+          "count": 3,
+          "papers": 2,
+          "weeks": 3
+        },
+        "long-video": {
+          "count": 3,
+          "papers": 2,
+          "weeks": 3
+        },
+        "block-sparse-attention": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "3d-generation": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "structured-latents": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "voxel": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "flow-matching": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "speech-synthesis": {
+          "count": 3,
+          "papers": 2,
+          "weeks": 3
+        },
+        "next-token-diffusion": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "continuous-tokenizer": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "long-form-audio": {
+          "count": 3,
+          "papers": 2,
+          "weeks": 3
+        },
+        "video-editing": {
+          "count": 2,
+          "papers": 2,
+          "weeks": 2
+        },
+        "autoregressive-diffusion": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "distillation": {
+          "count": 2,
+          "papers": 2,
+          "weeks": 2
+        },
+        "linear-attention": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "task-state-management": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "in-context-learning": {
+          "count": 4,
+          "papers": 2,
+          "weeks": 4
+        },
+        "latent-reasoning": {
+          "count": 3,
+          "papers": 1,
+          "weeks": 3
+        },
+        "recurrent-memory": {
+          "count": 3,
+          "papers": 1,
+          "weeks": 3
+        },
+        "arc-agi": {
+          "count": 3,
+          "papers": 1,
+          "weeks": 3
+        },
+        "cost-efficiency": {
+          "count": 3,
+          "papers": 1,
+          "weeks": 3
+        },
+        "knowledge-distillation": {
+          "count": 2,
+          "papers": 2,
+          "weeks": 2
+        },
+        "moe-serving": {
+          "count": 9,
+          "papers": 2,
+          "weeks": 9
+        },
+        "edge-inference": {
+          "count": 9,
+          "papers": 2,
+          "weeks": 9
+        },
+        "cpu-gpu-offloading": {
+          "count": 3,
+          "papers": 1,
+          "weeks": 3
+        },
+        "agentic-state-reuse": {
+          "count": 3,
+          "papers": 1,
+          "weeks": 3
+        },
+        "4d-reconstruction": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "gaussian-splatting": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "video-diffusion": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "novel-view-synthesis": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "red-teaming": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "agent-security": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "model-context-protocol": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "supply-chain-audit": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "verification": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "llm-as-judge": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "test-time-compute": {
+          "count": 12,
+          "papers": 3,
+          "weeks": 12
+        },
+        "agent-harness": {
+          "count": 16,
+          "papers": 5,
+          "weeks": 12
+        },
+        "recursive-language-model": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "subagents": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "multimodal-embedding": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "retrieval": {
+          "count": 2,
+          "papers": 2,
+          "weeks": 2
+        },
+        "interleaved-input": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "environment-scaling": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "autonomous-research": {
+          "count": 4,
+          "papers": 2,
+          "weeks": 4
+        },
+        "evidence-grounded": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "experiment-auditing": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "software-engineering": {
+          "count": 10,
+          "papers": 5,
+          "weeks": 9
+        },
+        "sandboxing": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "music-generation": {
+          "count": 2,
+          "papers": 2,
+          "weeks": 2
+        },
+        "lyrics-to-song": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "audio-editing": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "multimodal-generation": {
+          "count": 3,
+          "papers": 2,
+          "weeks": 3
+        },
+        "out-of-distribution-generalization": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "regularization": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "speculative-decoding": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "benchmark": {
+          "count": 4,
+          "papers": 2,
+          "weeks": 4
+        },
+        "llm-serving": {
+          "count": 4,
+          "papers": 2,
+          "weeks": 3
+        },
+        "inference-acceleration": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "motion-generation": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "character-animation": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "graph-aware-attention": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "paged-attention": {
+          "count": 3,
+          "papers": 1,
+          "weeks": 3
+        },
+        "memory-management": {
+          "count": 3,
+          "papers": 1,
+          "weeks": 3
+        },
+        "routing-prediction": {
+          "count": 6,
+          "papers": 1,
+          "weeks": 6
+        },
+        "quantization": {
+          "count": 6,
+          "papers": 1,
+          "weeks": 6
+        },
+        "vision-backbone": {
+          "count": 2,
+          "papers": 2,
+          "weeks": 2
+        },
+        "nested-learning": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "test-time-training": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "self-modifying-memory": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "jepa": {
+          "count": 3,
+          "papers": 2,
+          "weeks": 3
+        },
+        "ai-for-science": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "distributed-training": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "data-parallelism": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "communication-overlap": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "gradient-bucketing": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "symbolic-music": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "mixture-of-transformers": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "personal-agent": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "gui-agent": {
+          "count": 4,
+          "papers": 3,
+          "weeks": 4
+        },
+        "scene-memory": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "cross-shot-consistency": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "text-rendering": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "layout-control": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "prompt-enhancement": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "token-efficiency": {
+          "count": 8,
+          "papers": 3,
+          "weeks": 6
+        },
+        "scientific-writing": {
+          "count": 3,
+          "papers": 1,
+          "weeks": 3
+        },
+        "tactile-sensing": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "dexterous-manipulation": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "vision-language-action": {
+          "count": 2,
+          "papers": 2,
+          "weeks": 2
+        },
+        "diffusion-policy": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "cross-sensor-representation": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "monocular-depth-estimation": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "metric-depth": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "video-depth": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "temporal-consistency": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "game-agent": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "code-generation": {
+          "count": 3,
+          "papers": 2,
+          "weeks": 3
+        },
+        "industrial-code": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "code-as-representation": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "svg-generation": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "streaming-video-generation": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "avatar-generation": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "code-driven-gaming": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "domain-specific-llm": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "reranking": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "instruction-tuning": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "telecom": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "code-rewriting": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "parametric-head-model": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "3d-face-model": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "face-scan-fitting": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "controllable-generation": {
+          "count": 2,
+          "papers": 1,
+          "weeks": 2
+        },
+        "panoramic-vision": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "self-supervised-learning": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "semantic-segmentation": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        },
+        "full-duplex": {
+          "count": 1,
+          "papers": 1,
+          "weeks": 1
+        }
+      },
+      "top_papers": [
+        {
+          "id": "2412.20138",
+          "title": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
+          "weeks": 21,
+          "first": "2026-W25",
+          "max_upvotes": 169,
+          "deep": true,
+          "last": "2026-W49",
+          "category": "LLM/Agents"
+        },
+        {
+          "id": "2610.14224",
+          "title": "Harness^2: Recursive Agent Harnessing for an Open World",
+          "weeks": 10,
+          "first": "2026-W43",
+          "max_upvotes": 123,
+          "deep": true,
+          "last": "2026-W53",
+          "category": "LLM/Agents"
+        },
+        {
+          "id": "2606.23050",
+          "title": "Unlimited OCR Works",
+          "weeks": 9,
+          "first": "2026-W27",
+          "max_upvotes": 113,
+          "deep": true,
+          "last": "2026-W49",
+          "category": "Multimodal"
+        },
+        {
+          "id": "2508.02739",
+          "title": "Kronos: A Foundation Model for the Language of Financial Markets",
+          "weeks": 9,
+          "first": "2026-W25",
+          "max_upvotes": 66,
+          "deep": true,
+          "last": "2026-W52",
+          "category": "Data"
+        },
+        {
+          "id": "2407.16741",
+          "title": "OpenDevin: An Open Platform for AI Software Developers as Generalist\n  Agents",
+          "weeks": 7,
+          "first": "2026-W25",
+          "max_upvotes": 89,
+          "deep": true,
+          "last": "2026-W40",
+          "category": "LLM/Agents"
+        },
+        {
+          "id": "2609.18063",
+          "title": "The Other Half of the Memory Wall: Serving 35B MoEs from SSD with Trained Routing Prediction",
+          "weeks": 6,
+          "first": "2026-W41",
+          "max_upvotes": 32,
+          "deep": true,
+          "last": "2026-W47",
+          "category": "Efficiency/Inference"
+        },
+        {
+          "id": "2605.23904",
+          "title": "SkillOpt: Executive Strategy for Self-Evolving Agent Skills",
+          "weeks": 4,
+          "first": "2026-W25",
+          "max_upvotes": 262,
+          "deep": true,
+          "last": "2026-W31",
+          "category": "LLM/Agents"
+        },
+        {
+          "id": "2604.14141",
+          "title": "Geometric Context Transformer for Streaming 3D Reconstruction",
+          "weeks": 4,
+          "first": "2026-W27",
+          "max_upvotes": 33,
+          "deep": true,
+          "last": "2026-W31",
+          "category": "Embodied/World Models"
+        },
+        {
+          "id": "2403.08299",
+          "title": "AutoDev: Automated AI-Driven Development",
+          "weeks": 4,
+          "first": "2026-W29",
+          "max_upvotes": 22,
+          "deep": true,
+          "last": "2026-W42",
+          "category": "LLM/Agents"
+        },
+        {
+          "id": "2608.09888",
+          "title": "BDH-CQ: In-Context Learning with Recurrent Latent Reasoning",
+          "weeks": 3,
+          "first": "2026-W34",
+          "max_upvotes": 765,
+          "deep": true,
+          "last": "2026-W36",
+          "category": "Reasoning"
+        },
+        {
+          "id": "2509.22186",
+          "title": "MinerU2.5: A Decoupled Vision-Language Model for Efficient\n  High-Resolution Document Parsing",
+          "weeks": 3,
+          "first": "2026-W27",
+          "max_upvotes": 184,
+          "deep": true,
+          "last": "2026-W53",
+          "category": "Multimodal"
+        },
+        {
+          "id": "2612.02442",
+          "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+          "weeks": 3,
+          "first": "2026-W51",
+          "max_upvotes": 122,
+          "deep": true,
+          "last": "2026-W53",
+          "category": "LLM/Agents"
+        },
+        {
+          "id": "2608.16157",
+          "title": "FreeToken: Efficient Edge-Native MoE Serving with Bandwidth-Adaptive Execution",
+          "weeks": 3,
+          "first": "2026-W35",
+          "max_upvotes": 111,
+          "deep": true,
+          "last": "2026-W46",
+          "category": "Efficiency/Inference"
+        },
+        {
+          "id": "2309.06180",
+          "title": "Efficient Memory Management for Large Language Model Serving with\n  PagedAttention",
+          "weeks": 3,
+          "first": "2026-W40",
+          "max_upvotes": 78,
+          "deep": true,
+          "last": "2026-W49",
+          "category": "Efficiency/Inference"
+        },
+        {
+          "id": "2310.10688",
+          "title": "A decoder-only foundation model for time-series forecasting",
+          "weeks": 3,
+          "first": "2026-W26",
+          "max_upvotes": 37,
+          "deep": true,
+          "last": "2026-W34",
+          "category": "Data"
+        },
+        {
+          "id": "2604.05018",
+          "title": "PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing",
+          "weeks": 3,
+          "first": "2026-W47",
+          "max_upvotes": 22,
+          "deep": true,
+          "last": "2026-W49",
+          "category": "LLM/Agents"
+        },
+        {
+          "id": "2610.22732",
+          "title": "TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents",
+          "weeks": 3,
+          "first": "2026-W45",
+          "max_upvotes": 16,
+          "deep": true,
+          "last": "2026-W47",
+          "category": "LLM/Agents"
+        },
+        {
+          "id": "2607.24653",
+          "title": "Kimi K3: Open Frontier Intelligence",
+          "weeks": 2,
+          "first": "2026-W32",
+          "max_upvotes": 486,
+          "deep": true,
+          "last": "2026-W33",
+          "category": "LLM/Agents"
+        },
+        {
+          "id": "2508.19205",
+          "title": "VibeVoice Technical Report",
+          "weeks": 2,
+          "first": "2026-W32",
+          "max_upvotes": 184,
+          "deep": true,
+          "last": "2026-W46",
+          "category": "Multimodal"
+        },
+        {
+          "id": "2610.08699",
+          "title": "nanoMuse: An Open-Source Personal Agent for Every Device You Own",
+          "weeks": 2,
+          "first": "2026-W42",
+          "max_upvotes": 120,
+          "deep": true,
+          "last": "2026-W44",
+          "category": "LLM/Agents"
+        },
+        {
+          "id": "2612.15631",
+          "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+          "weeks": 2,
+          "first": "2026-W51",
+          "max_upvotes": 97,
+          "deep": false,
+          "last": "2026-W52",
+          "category": "Multimodal"
+        },
+        {
+          "id": "2610.13912",
+          "title": "RSI-Anything: Unlocking Recursive Self-Improvement with World Models",
+          "weeks": 2,
+          "first": "2026-W42",
+          "max_upvotes": 50,
+          "deep": true,
+          "last": "2026-W43",
+          "category": "LLM/Agents"
+        },
+        {
+          "id": "2510.22200",
+          "title": "LongCat-Video Technical Report",
+          "weeks": 2,
+          "first": "2026-W32",
+          "max_upvotes": 43,
+          "deep": false,
+          "last": "2026-W41",
+          "category": "Vision"
+        },
+        {
+          "id": "2612.10354",
+          "title": "Nanolize Code with Agents",
+          "weeks": 2,
+          "first": "2026-W51",
+          "max_upvotes": 30,
+          "deep": true,
+          "last": "2026-W53",
+          "category": "LLM/Agents"
+        },
+        {
+          "id": "2609.05415",
+          "title": "UniMate: One Unified Model to Animate Diverse Skeletons",
+          "weeks": 2,
+          "first": "2026-W40",
+          "max_upvotes": 22,
+          "deep": false,
+          "last": "2026-W41",
+          "category": "Vision"
+        },
+        {
+          "id": "2607.23687",
+          "title": "GNM Head: A Generative aNthropometric Model of the human head",
+          "weeks": 2,
+          "first": "2026-W52",
+          "max_upvotes": 14,
+          "deep": true,
+          "last": "2026-W53",
+          "category": "Vision"
+        },
+        {
+          "id": "2601.02163",
+          "title": "EverMemOS: A Self-Organizing Memory Operating System for Structured Long-Horizon Reasoning",
+          "weeks": 2,
+          "first": "2026-W26",
+          "max_upvotes": 9,
+          "deep": false,
+          "last": "2026-W27",
+          "category": "LLM/Agents"
+        }
+      ]
     }
   },
   "totals": {
-    "papers": 150,
-    "weeks": 25
+    "papers": 156,
+    "weeks": 26
   }
 }

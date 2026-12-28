@@ -20,7 +20,7 @@ description: >-
 - 스크립트: `<ROOT>\.claude\skills\ai-paper-trends\scripts\` 의 `fetch_papers.py`,
   `merge_analysis.py`, `rollup.py`, `render.py`.
 - 데이터: `<ROOT>\_data\` (weeks/, analysis/, months/, taxonomy.json, index.json).
-- 산출물: `<ROOT>\<YYYY.MM>\<week>_주간리포트.html`, 각 월 `index.html`, 루트 `index.html`.
+- 산출물: `<ROOT>\<YYYY.MM>\<week>_주간리포트.html`, 각 월 `index.html`, 연간 `<YYYY>\index.html`, 루트 `index.html`(연도 탭).
 - 명세: 같은 폴더의 `schema.json`(논문 객체), `<ROOT>\_data\taxonomy.json`(분류 체계).
 
 > Windows/PowerShell. 경로에 한글·공백이 있으니 **항상 따옴표 + 절대경로**. Python은 `py` 로 실행.
@@ -105,6 +105,19 @@ py "<ROOT>\.claude\skills\ai-paper-trends\scripts\render.py" --root "<ROOT>" --w
      "synthesis":[ {"title":"...","tag":"persist|emerging|cooling","body":"..."}, ... ] }
    ```
 4. `render.py`를 (`--week` 없이 또는 최신 주차로) 실행 → 월간 `index.html`에 종합 섹션이 임베드된다.
+
+---
+
+## 연간 종합 (그 해의 마지막 주 또는 "연간 종합" 요청 시)
+
+다음 주 월요일이 새해로 넘어가면 그 해의 마지막 주다. 연도 탭과 `<YYYY>/index.html`은 스크립트가 자동으로 만들고, 글만 Claude가 쓴다.
+
+1. 근거: `index.json`의 `per_year.<YYYY>`(자리 수와 **서로 다른 논문 수**를 함께), 그 해의 `months/*.json`, 심층 분석(tier2).
+2. `<ROOT>\_data\years\<YYYY>.json` 작성(형식은 README '연도 분리와 연간 종합'). `synthesis`는 그 해를 관통한 흐름, `industry`는 논문으로 본 산업 흐름.
+3. 산업 절의 집계는 `years\<YYYY>.orgs.json`(논문별 주도 기관·라이선스·가중치 공개)로 만든다. 논문 첫 페이지와 저장소에서 확인하고, 모르면 `unknown`으로 둔다.
+4. `render.py`를 실행하면 임베드된다.
+- 본문에서 부르는 이름이 논문 제목과 다르면(예: Edge0) `taxonomy.json`의 `paper_short_titles`에 더해 차트와 맞춘다.
+- 수집을 시작한 시점, 미수집 주, 재등장 비중을 반드시 밝힌다. 해석과 집계 사실을 구분해 쓴다.
 
 ---
 

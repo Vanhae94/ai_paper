@@ -1,0 +1,1166 @@
+{
+ "2006.15704": {
+  "name": "PyTorch Distributed",
+  "lead_org": "Meta",
+  "affiliations": [
+   "Facebook AI",
+   "University of Warsaw"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2020-06-28",
+  "code": "open",
+  "code_license": "BSD-3-Clause (BSD-style text, multiple copyright holders)",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "Affiliations: arxiv.org/pdf/2006.15704 p.1 (printed as Facebook AI; normalized to Meta). License: pytorch/pytorch/HEAD/LICENSE, three-clause BSD text. Training library module, no released model."
+ },
+ "2309.06180": {
+  "name": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+  "lead_org": "UC Berkeley",
+  "affiliations": [
+   "UC Berkeley",
+   "Stanford University",
+   "Independent Researcher",
+   "UC San Diego"
+  ],
+  "org_type": "academia",
+  "industry_involved": false,
+  "region": "US",
+  "first_submitted": "2023-09-12",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "Affiliations: arxiv.org/pdf/2309.06180 p.1. Paper names github.com/vllm-project/vllm as its source code. License: vllm-project/vllm/HEAD/LICENSE (Apache-2.0). Serving system, no trained model."
+ },
+ "2310.10688": {
+  "name": "A decoder-only foundation model for time-series forecasting",
+  "lead_org": "Google",
+  "affiliations": [
+   "Google Research"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2023-10-14",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "open",
+  "weights_license": "Apache-2.0 (TimesFM 1.0 to 2.5); TimesFM 3.0 is timesfm-non-commercial-license-v1.0",
+  "evidence": "Affiliation: arxiv.org/pdf/2310.10688v1 p1. Code: raw google-research/timesfm LICENSE. Weights: HF API google/timesfm-1.0-200m and timesfm-2.5-200m-pytorch = apache-2.0, timesfm-3.0-pytorch = other (non-commercial); README license notice. Judged on the paper's own 1.0 model. Date: arXiv API."
+ },
+ "2403.08299": {
+  "name": "AutoDev",
+  "lead_org": "Microsoft",
+  "affiliations": [
+   "Microsoft"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2024-03-13",
+  "code": "none",
+  "code_license": "",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF p.1: all authors Microsoft, Redmond. Full-text search finds no code release or repo of its own. Listed repo vxcontrol/pentagi (MIT) is a third-party pentest project whose README only cites this arXiv id, under the wrong title."
+ },
+ "2407.16741": {
+  "name": "OpenDevin",
+  "lead_org": "All Hands AI",
+  "affiliations": [
+   "University of Illinois Urbana-Champaign (UIUC)",
+   "Carnegie Mellon University (CMU)",
+   "Yale University",
+   "UC Berkeley",
+   "Contextual AI",
+   "KAUST",
+   "Alibaba",
+   "All Hands AI"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2024-07-23",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "v1 PDF p.1: first author (UIUC) and corresponding author (CMU) both also list All Hands AI; ANU and HCMUT also printed (cut by the 8-item limit). arXiv API date. raw LICENSE at HEAD: MIT, OpenHands contributors (opendevin/opendevin serves the same files as OpenHands/OpenHands).",
+  "note": "공동 소속(UIUC·CMU·All Hands AI)"
+ },
+ "2410.15608": {
+  "name": "Moonshine",
+  "lead_org": "Moonshine AI",
+  "affiliations": [
+   "Useful Sensors"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2024-10-21",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "open",
+  "weights_license": "MIT (English Tiny/Base from the paper); some legacy non-English models use the non-commercial Moonshine Community License",
+  "evidence": "Affiliation: arxiv.org/pdf/2410.15608v1 p1. Code: raw usefulsensors/moonshine LICENSE (same content as moonshine-ai/moonshine; copyright Useful Sensors, Inc. dba Moonshine AI; Community License governed by California law). Weights: HF API moonshine-ai/moonshine and moonshine-tiny = mit. US region inferred from the license text; no headquarters page found. Date: arXiv API."
+ },
+ "2412.20138": {
+  "name": "TradingAgents",
+  "lead_org": "Tauric Research",
+  "affiliations": [
+   "University of California, Los Angeles (UCLA)",
+   "Massachusetts Institute of Technology (MIT)",
+   "Tauric Research"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2024-12-28",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF v7 p.1 (all four authors carry MIT/UCLA plus, for three of them, Tauric Research; paper is Tauric-branded, footnote links tauric.ai); repo LICENSE. Region inferred from tauric.ai/terms (California law); HQ not stated. LLM-agent framework, no trained model.",
+  "note": "v1에는 UCLA·MIT만 적혀 있고 현재 판에 Tauric Research가 적혀 있음"
+ },
+ "2502.18443": {
+  "name": "olmOCR",
+  "lead_org": "Ai2",
+  "affiliations": [
+   "Allen Institute for AI"
+  ],
+  "org_type": "nonprofit",
+  "industry_involved": false,
+  "region": "US",
+  "first_submitted": "2025-02-25",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "open",
+  "weights_license": "Apache-2.0",
+  "evidence": "PDF v3 p.1 (Allen Institute for AI, Seattle); allenai/olmocr LICENSE; HF API allenai/olmOCR-7B-0225-preview (the paper's model) and olmOCR-2-7B-1025-FP8, both apache-2.0."
+ },
+ "2503.08638": {
+  "name": "YuE",
+  "lead_org": "HKUST",
+  "affiliations": [
+   "HKUST",
+   "Multimodal Art Projection (M-A-P)",
+   "Moonshot AI",
+   "Geely",
+   "Meituan",
+   "Xiaohongshu",
+   "Queen Mary University of London",
+   "Carnegie Mellon University"
+  ],
+  "org_type": "academia",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2025-03-11",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "open",
+  "weights_license": "Apache-2.0",
+  "evidence": "PDF v2 p.1 ('HKUST and MAP') and section 15 (more affiliations than the 8 listed). YuE-v1 branch README: co-led by HKUST and M-A-P, Apache-2.0 including weights; HF API m-a-p/YuE-s1-7B-anneal-en-cot and YuE-s2-1B-general apache-2.0. Repo main branch is now YuE2, a later project whose weights are CC BY-NC 4.0."
+ },
+ "2508.02739": {
+  "name": "Kronos",
+  "lead_org": "Tsinghua University",
+  "affiliations": [
+   "Tsinghua University (Institute for Interdisciplinary Information Sciences)",
+   "Tsinghua University (Department of Automation)"
+  ],
+  "org_type": "academia",
+  "industry_involved": false,
+  "region": "China",
+  "first_submitted": "2025-08-02",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "restricted",
+  "weights_license": "MIT for mini/small/base; Kronos-large (499.2M) not released",
+  "evidence": "Affiliations: arxiv.org/pdf/2508.02739v1 p1. Code: raw shiyu-coder/Kronos LICENSE (first author's repo). Weights: HF API NeoQuasar/Kronos-mini, -small, -base = mit; README Model Zoo marks Kronos-large as not open-source, so classed as partial release. Date: arXiv API."
+ },
+ "2508.19205": {
+  "name": "VibeVoice Technical Report",
+  "lead_org": "Microsoft",
+  "affiliations": [
+   "Microsoft Research"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2025-08-26",
+  "code": "restricted",
+  "code_license": "MIT",
+  "weights": "restricted",
+  "weights_license": "MIT for VibeVoice-1.5B; VibeVoice-Large withdrawn (partial release)",
+  "evidence": "PDF p.1; raw LICENSE (MIT). README 2025-09-05 note: VibeVoice-TTS code, the subject of this paper, was removed from the repo. docs/vibevoice-tts.md lists the Large weights as 'Disabled'; HF API microsoft/VibeVoice-1.5B license: mit.",
+  "note": "논문의 TTS 코드는 2025-09-05 저장소에서 삭제됨"
+ },
+ "2509.02523": {
+  "name": "Flavors of Moonshine",
+  "lead_org": "Moonshine AI",
+  "affiliations": [
+   "Moonshine AI"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2025-09-02",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "restricted",
+  "weights_license": "Moonshine AI Community License (commercial use limited to under USD 1M annual revenue)",
+  "evidence": "Affiliation: arxiv.org/pdf/2509.02523 p.1. License: moonshine-ai/moonshine/HEAD/LICENSE: code MIT; legacy non-English non-streaming models (Arabic, Japanese, Korean, Mandarin, Spanish, Ukrainian, Vietnamese) under the Community License. Weights: HF API UsefulSensors/moonshine-tiny-ko, -tiny-ja, -base-ar (license other), tiny-ko LICENSE.txt. The paper text itself says 'permissive' license, which does not match. US region inferred from Useful Sensors, Inc. and California governing law in the license; no HQ address read."
+ },
+ "2509.06926": {
+  "name": "Continuous Audio Language Models",
+  "lead_org": "Kyutai",
+  "affiliations": [
+   "Kyutai",
+   "UMR STMS, IRCAM-CNRS, Sorbonne University"
+  ],
+  "org_type": "nonprofit",
+  "industry_involved": false,
+  "region": "Europe",
+  "first_submitted": "2025-09-08",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "restricted",
+  "weights_license": "CC-BY-4.0 (Pocket TTS only; partial release)",
+  "evidence": "PDF v3 p.1; kyutai.org (Paris). Abstract names kyutai-labs/pocket-tts as the paper's own release; LICENSE is MIT text. HF kyutai/pocket-tts is cc-by-4.0 with auto gating and a prohibited-use prompt; the no-voice-cloning variant is ungated. No weights found for the paper's speech/music CALM models."
+ },
+ "2509.22186": {
+  "name": "MinerU2.5",
+  "lead_org": "Shanghai AI Laboratory",
+  "affiliations": [
+   "Shanghai Artificial Intelligence Laboratory",
+   "Peking University",
+   "Shanghai Jiao Tong University"
+  ],
+  "org_type": "nonprofit",
+  "industry_involved": false,
+  "region": "China",
+  "first_submitted": "2025-09-26",
+  "code": "restricted",
+  "code_license": "MinerU Open Source License (Apache-2.0 plus commercial thresholds and attribution terms); was AGPL-3.0 in the paper-era tags",
+  "weights": "restricted",
+  "weights_license": "AGPL-3.0",
+  "evidence": "Affiliations: arxiv.org/pdf/2509.22186v1 p1 and HTML. Code: raw opendatalab/MinerU HEAD LICENSE.md; tags mineru-2.5.0/2.5.3/2.5.4-released LICENSE.md = AGPL-3.0. Weights: HF API opendatalab/MinerU2.5-2509-1.2B = agpl-3.0 (copyleft). Date: arXiv API."
+ },
+ "2510.09665": {
+  "name": "LMCache",
+  "lead_org": "Tensormesh",
+  "affiliations": [
+   "Tensormesh Inc.",
+   "University of Chicago"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2025-10-08",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "Affiliations: arxiv.org/pdf/2510.09665 v1/v2 p.1; all authors carry Tensormesh, about half also UChicago; v1 gives Foster City, CA; correspondence is a uchicago.edu address (Junchen Jiang, both affiliations in v1). License: LMCache/LMCache/HEAD/LICENSE (Apache-2.0). KV cache software, no trained model."
+ },
+ "2510.22200": {
+  "name": "LongCat-Video Technical Report",
+  "lead_org": "Meituan",
+  "affiliations": [
+   "Meituan (LongCat Team)"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2025-10-25",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "open",
+  "weights_license": "MIT",
+  "evidence": "Affiliation: arxiv.org/pdf/2510.22200 v1/v2 p.1 'Meituan LongCat Team'. License: meituan-longcat/LongCat-Video/HEAD/LICENSE (MIT, Meituan). Weights: huggingface.co/api/models/meituan-longcat/LongCat-Video (mit, not gated)."
+ },
+ "2512.14692": {
+  "name": "Native and Compact Structured Latents for 3D Generation",
+  "lead_org": "Microsoft",
+  "affiliations": [
+   "Tsinghua University",
+   "Microsoft Research",
+   "University of Science and Technology of China (USTC)",
+   "Microsoft AI"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2025-12-16",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "open",
+  "weights_license": "MIT",
+  "evidence": "arxiv.org/pdf/2512.14692v1 p1 and HTML: first author is Tsinghua/Microsoft Research (internship at Microsoft Research), corresponding author Jiaolong Yang is Microsoft Research. Code: raw microsoft/TRELLIS.2 LICENSE (dependencies nvdiffrast/nvdiffrec have separate licenses). Weights: HF API microsoft/TRELLIS.2-4B = mit. Date: arXiv API."
+ },
+ "2601.02163": {
+  "name": "EverMemOS",
+  "lead_org": "Shanda Group",
+  "affiliations": [
+   "EverMind",
+   "Shanda Group"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-01-05",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF v2 p.1 (EverMind + Shanda Group, @shanda.com emails); EverMind-AI/EverMemOS LICENSE (README now brands the project EverOS). Region: Wikipedia gives Shanda HQ as Menlo Park, CA; shanda.com contact page lists Redwood City, CA. Founded in Shanghai 1999. Memory system on existing LLMs, no trained model found.",
+  "note": "EverMind(Shanda Group 산하)로도 볼 수 있음. 본거지는 Shanda 기준"
+ },
+ "2602.15763": {
+  "name": "GLM-5",
+  "lead_org": "Zhipu AI",
+  "affiliations": [
+   "Zhipu AI",
+   "Tsinghua University"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-02-17",
+  "code": "none",
+  "code_license": "Apache-2.0 LICENSE, but the repo holds no source code (model code is in Transformers, training in THUDM/slime)",
+  "weights": "open",
+  "weights_license": "MIT",
+  "evidence": "arXiv v1 HTML and PDF p.1 affiliation line; raw LICENSE of zai-org/GLM-5 (Apache-2.0); HF API zai-org/GLM-5 license: mit, not gated."
+ },
+ "2603.16790": {
+  "name": "InCoder-32B",
+  "lead_org": "Beihang University",
+  "affiliations": [
+   "Beihang University",
+   "IQuest Research",
+   "Shanghai Jiao Tong University",
+   "University of Manchester",
+   "Shanghai Artificial Intelligence Laboratory",
+   "Sichuan University",
+   "Renmin University of China (Gaoling School of AI)",
+   "Langboat"
+  ],
+  "org_type": "academia",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-03-17",
+  "code": "restricted",
+  "code_license": "none at repo root or in sft/; Apache-2.0 only in some evaluation subfolders",
+  "weights": "open",
+  "weights_license": "Apache-2.0",
+  "evidence": "PDF v3 p.1 (also prints ELLIS, omitted for the 8 limit). CSJianYang/Industrial-Coder: LICENSE variants 404, GitHub root lists only README and folders, README has no license section. HF API Multilingual-Multimodal-NLP/IndustrialCoder (now InCoder) and -Base: apache-2.0."
+ },
+ "2604.05018": {
+  "name": "PaperOrchestra",
+  "lead_org": "Google",
+  "affiliations": [
+   "Google Cloud AI Research"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-04-06",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF v2 p.1 (all authors @google.com); google-research/paper-orchestra LICENSE; README states it is not an officially supported Google product. Multi-agent framework, no trained model."
+ },
+ "2604.09557": {
+  "name": "SPEED-Bench",
+  "lead_org": "NVIDIA",
+  "affiliations": [
+   "NVIDIA"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-02-10",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF p.1 footnote; Model-Optimizer raw LICENSE (Apache-2.0), with the benchmark code in examples/specdec_bench. HF dataset nvidia/SPEED-Bench uses the custom nvidia-evaluation-dataset-license. EAGLE3 drafters are trained only for an ablation. The date is as returned by the arXiv API although the id is 2604."
+ },
+ "2604.14141": {
+  "name": "Geometric Context Transformer for Streaming 3D Reconstruction",
+  "lead_org": "Ant Group",
+  "affiliations": [
+   "Ant Group",
+   "Robbyant"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-04-15",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "open",
+  "weights_license": "Apache-2.0",
+  "evidence": "PDF p.1 (v3) shows the Ant Group and Robbyant logos; no per-author affiliations are printed. raw LICENSE.txt (Apache-2.0); HF API robbyant/lingbot-map license: apache-2.0, not gated."
+ },
+ "2605.23904": {
+  "name": "SkillOpt",
+  "lead_org": "Microsoft",
+  "affiliations": [
+   "Microsoft",
+   "Shanghai Jiao Tong University",
+   "Tongji University",
+   "Fudan University"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-05-22",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "Affiliations: arxiv.org/pdf/2605.23904 v1 and v2 p.1 (first author: Microsoft). License: raw.githubusercontent.com/microsoft/SkillOpt/HEAD/LICENSE (MIT, Microsoft). README/abstract: optimizes a skill text for a frozen agent, model weights untouched. Repo README cites this paper as its own."
+ },
+ "2605.31264": {
+  "name": "COLLEAGUE.SKILL",
+  "lead_org": "Shanghai AI Laboratory",
+  "affiliations": [
+   "Shanghai Artificial Intelligence Laboratory"
+  ],
+  "org_type": "nonprofit",
+  "industry_involved": false,
+  "region": "China",
+  "first_submitted": "2026-05-29",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF p.1 affiliation and pjlab.org.cn emails; the abstract names titanwings/colleague-skill as its own repo; raw LICENSE (MIT, titanwings)."
+ },
+ "2606.03264": {
+  "name": "PaddleOCR-VL-1.6",
+  "lead_org": "Baidu",
+  "affiliations": [
+   "PaddlePaddle Team, Baidu Inc."
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-06-02",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "open",
+  "weights_license": "Apache-2.0",
+  "evidence": "PDF v1 p.1; PaddlePaddle/PaddleOCR LICENSE; HF API PaddlePaddle/PaddleOCR-VL-1.6 (license apache-2.0, ungated, tagged arxiv:2606.03264)."
+ },
+ "2606.23050": {
+  "name": "Unlimited OCR Works",
+  "lead_org": "Baidu",
+  "affiliations": [
+   "Baidu Inc."
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-06-22",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "open",
+  "weights_license": "MIT",
+  "evidence": "Affiliation: arxiv.org/pdf/2606.23050 p.1. License: baidu/Unlimited-OCR/HEAD/LICENSE (MIT, Baidu). Weights: huggingface.co/api/models/baidu/Unlimited-OCR (license mit, not gated). Repo now also hosts Unlimited OCR 2 (2610.39308)."
+ },
+ "2606.31227": {
+  "name": "Securing the AI Agent",
+  "lead_org": "Tencent",
+  "affiliations": [
+   "Tencent Zhuque Lab"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-06-30",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "not_applicable",
+  "weights_license": "not applicable",
+  "evidence": "Affiliation: arxiv.org/pdf/2606.31227v1 p1. Code: raw Tencent/AI-Infra-Guard LICENSE and README (asks users to retain LICENSE and NOTICE). Text search of the paper found no model trained by the authors; it is a red-teaming framework. Date: arXiv API."
+ },
+ "2607.05391": {
+  "name": "LLM-as-a-Verifier",
+  "lead_org": "Stanford University",
+  "affiliations": [
+   "Stanford University",
+   "UC Berkeley",
+   "NVIDIA Research"
+  ],
+  "org_type": "academia",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-07-06",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF p.1; corresponding author Jacky Kwok (stanford.edu); raw LICENSE (MIT). The method needs no training; pi0 and Qwen3-8B are fine-tuned only in side experiments."
+ },
+ "2607.07534": {
+  "name": "Infinite Worlds with Versatile Interactions",
+  "lead_org": "Ant Group",
+  "affiliations": [
+   "Robbyant (Ant Group)"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-07-08",
+  "code": "restricted",
+  "code_license": "CC BY-NC-SA 4.0",
+  "weights": "restricted",
+  "weights_license": "CC BY-NC-SA 4.0",
+  "evidence": "Affiliation: Ant Group and Robbyant logos on rendered p.1 of arxiv.org/pdf/2607.07534 (no affiliation text); README says 'Robbyant Team'; robbyant.com describes itself as Ant Group's embodied intelligence company. License: robbyant/lingbot-world-v2/HEAD/LICENSE.txt and README (non-commercial). Weights: HF API for robbyant/lingbot-world-v2-14b-causal-fast, -14b-bid, -1.3b-causal-fast (cc-by-nc-sa-4.0). README says deployment code will not be released."
+ },
+ "2607.07675": {
+  "name": "Scaling Mixture-of-Experts Video Pretraining for Embodied Intelligence",
+  "lead_org": "Ant Group",
+  "affiliations": [
+   "Robbyant (from project links only; the paper prints no affiliation line)"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-07-08",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "open",
+  "weights_license": "Apache-2.0",
+  "evidence": "arxiv.org/pdf/2607.07675v1 p1 and HTML list authors without affiliations, only technology.robbyant.com, GitHub and HF robbyant links. huggingface.co/robbyant states Robbyant is a company under Ant Group. Code: raw robbyant/lingbot-video LICENSE. Weights: HF API lingbot-video-dense-1.3b, moe-30b-a3b, moe-dmd-30b-a3b = apache-2.0. Date: arXiv API."
+ },
+ "2607.19064": {
+  "name": "Mage-Flow",
+  "lead_org": "Microsoft",
+  "affiliations": [
+   "Microsoft"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-07-21",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "none",
+  "weights_license": "MIT as stated in README; official weight repos no longer reachable",
+  "evidence": "PDF p.1 'Microsoft Mage Team'; raw LICENSE (MIT). README says weights were released 2026-07-22, but the five microsoft/Mage-Flow* HF repos tested return 401 and the official Mage collection lists only Mage-VL and Mage-ViT. GitHub issues #26 (2026-07-30) and #37 report them gone. Third-party copies tagged MIT remain (e.g. mage-flow-community)."
+ },
+ "2607.23687": {
+  "name": "GNM Head",
+  "lead_org": "Google",
+  "affiliations": [
+   "Google"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-07-26",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "open",
+  "weights_license": "Apache-2.0",
+  "evidence": "Affiliation: arxiv.org/pdf/2607.23687v1 p1. Code: raw google/GNM LICENSE. Model data: HF API google/gnm-v3 and google/gnm-v4 = apache-2.0, both tagged with this arXiv id; gnm/shape/README_HEAD.md describes the hosted model files. Date: arXiv API."
+ },
+ "2607.24653": {
+  "name": "Kimi K3",
+  "lead_org": "Moonshot AI",
+  "affiliations": [
+   "Kimi Team (Moonshot AI)"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-07-27",
+  "code": "restricted",
+  "code_license": "Kimi K3 License (custom)",
+  "weights": "restricted",
+  "weights_license": "Kimi K3 License (custom)",
+  "evidence": "PDF v2 p.1 prints only 'Kimi Team'; Moonshot AI from repo LICENSE and HF org. LICENSE: separate agreement needed for model-as-a-service firms above USD 20M revenue over 12 months; attribution above 100M MAU or USD 20M monthly revenue. HF API moonshotai/Kimi-K3 license other/kimi-k3; README section 7 applies it to code and weights."
+ },
+ "2608.01964": {
+  "name": "LongHorizon-Harness",
+  "lead_org": "Alibaba",
+  "affiliations": [
+   "AMAP, Alibaba Group (v2)",
+   "DreamX Team, Alibaba Group (v1)"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-08-03",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "Affiliations: arxiv.org/pdf/2608.01964v1 p.1 (DreamX Team) and v2 p.1 (AMAP); same single employer, team label changed. License: AMAP-ML/LongHorizon-Harness/HEAD/LICENSE (MIT, 'LongHorizon-Harness contributors'). Agent harness on existing backbones (Qwen 3.7-Plus, Claude Opus 4.7), no trained model."
+ },
+ "2608.03974": {
+  "name": "JoyAI-Video-Edit",
+  "lead_org": "JD.com",
+  "affiliations": [
+   "Joy Future Academy, JD"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-08-04",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "open",
+  "weights_license": "Apache-2.0",
+  "evidence": "PDF v1 p.1; jd-opensource/JoyAI-Video-Edit LICENSE and README; HF API jdopensource/JoyAI-Video-Edit (apache-2.0, ungated)."
+ },
+ "2608.09888": {
+  "name": "BDH-CQ",
+  "lead_org": "Pathway",
+  "affiliations": [
+   "Pathway",
+   "Bielik AI",
+   "New York University"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-08-10",
+  "code": "none",
+  "code_license": "No BDH-CQ code found; the companion arc-task-gen repo (evaluation task generator only) is MIT",
+  "weights": "none",
+  "weights_license": "not released",
+  "evidence": "Affiliations: arxiv.org/pdf/2608.09888v1 p1. The listed repo is the paper's own companion, but its file tree and README show only an ARC task generator. pathwaycom/bdh holds only a toy implementation of the original BDH. Paper p4: auditors had no access to model weights; HF search found none. HQ: pathway.com blog of 2026-08-11 says Palo Alto, California. Date: arXiv API."
+ },
+ "2608.15436": {
+  "name": "OTel",
+  "lead_org": "AT&T",
+  "affiliations": [
+   "AT&T Chief Data Office",
+   "GSMA",
+   "RelationalAI",
+   "Khalifa University",
+   "University of Leeds",
+   "Yale University",
+   "The University of Texas at Dallas"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-08-15",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "restricted",
+  "weights_license": "Apache-2.0 plus upstream base-model terms (Gemma, LFM and others)",
+  "evidence": "PDF v1 p.1 (first/corresponding author @att.com); farbodtavakkoli/OTel LICENSE and README license section; HF API: all OTel 1.0 LLM/embedding/reranker models tagged apache-2.0 and ungated. OTel-LLM-27B-IT card says users must also comply with base-model terms (gemma-3-27b-it)."
+ },
+ "2608.16157": {
+  "name": "FreeToken",
+  "lead_org": "UC Berkeley",
+  "affiliations": [
+   "University of California, Berkeley (from correspondence email)",
+   "University of Texas at Austin (from correspondence email)"
+  ],
+  "org_type": "academia",
+  "industry_involved": false,
+  "region": "US",
+  "first_submitted": "2026-08-17",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF p.1 (rendered) and arXiv HTML print NO affiliations; only correspondence emails andy_yang@berkeley.edu (first author) and xuchenfeng@utexas.edu. Lead inferred from the first author's email and HF org hint. FlashML-org/FreeToken LICENSE. Serving system, no trained model."
+ },
+ "2608.17906": {
+  "name": "AutoResearch",
+  "lead_org": "EvoMap",
+  "affiliations": [
+   "Infinite Evolution Lab, EvoMap"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "Unknown",
+  "first_submitted": "2026-08-18",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF p.1 (v4) and v1 HTML; raw LICENSE (Apache-2.0). HQ not confirmed: evomap.ai names the operator as EVOMAP PTE. LTD.; a search summary cites a San Francisco press-release dateline. v1 also lists a corresponding author with a sz.tsinghua.edu.cn email.",
+  "note": "본거지 확인 안 됨(운영사는 싱가포르 법인 형태)"
+ },
+ "2608.20335": {
+  "name": "4DAnyone",
+  "lead_org": "Zhejiang University",
+  "affiliations": [
+   "State Key Lab of CAD&CG, Zhejiang University",
+   "Robbyant",
+   "Ant Group",
+   "Chinese University of Hong Kong",
+   "Hong Kong University of Science and Technology"
+  ],
+  "org_type": "academia",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-08-20",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "restricted",
+  "weights_license": "Apache-2.0 for the paper's own checkpoint; default pipeline also loads CC BY-NC-SA 4.0 and research-only checkpoints",
+  "evidence": "Affiliations: arxiv.org/pdf/2608.20335 p.1 and arxiv.org/html/2608.20335v1. 5 of 9 authors, incl. both equal-contribution first authors and corresponding author Xiaowei Zhou, are at Zhejiang University; first author Yudong Jin is also at Robbyant. License: ant-research/4DAnyone/HEAD/LICENSE (Apache-2.0); that URL now redirects to robbyant-research/4DAnyone. Weights: huggingface.co/AntResearch/4DAnyone LICENSE.md: checkpoint Apache-2.0, but Turbo LoRA CC BY-NC-SA 4.0, GVHMR research/non-profit, YOLOv8 AGPL-3.0."
+ },
+ "2608.23283": {
+  "name": "Apodex 1.1",
+  "lead_org": "Apodex",
+  "affiliations": [
+   "Apodex"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-08-24",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "restricted",
+  "weights_license": "Apache-2.0 for Apodex-1.1-mini (35B) only; the larger 397B model is not released",
+  "evidence": "Byline 'Apodex Team': arxiv.org/pdf/2608.23283v1 p1. Paper mentions a 397B model and a 35B mini. HF collection apodex-11 and author listing contain only Apodex-1.1-mini variants (apache-2.0), so classed as partial release. Code: raw ApodexAI/FrontierAgent LICENSE. HQ: apodex.ai About text says Redwood City, CA, with a co-R&D and operational hub in Singapore. Date: arXiv API."
+ },
+ "2608.23552": {
+  "name": "Prime Agent",
+  "lead_org": "Prime Intellect",
+  "affiliations": [
+   "Princeton University",
+   "Prime Intellect",
+   "MIT"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-08-24",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF v1 p.1 (all 11 authors marked Prime Intellect; paper says first published 2026-08-05, arXiv v1 is 2026-08-24); prime-agent LICENSE. Region from careers page (San Francisco listed first). Agent harness, no trained model."
+ },
+ "2608.24053": {
+  "name": "WeMM-Embedding",
+  "lead_org": "Tencent",
+  "affiliations": [
+   "WeChat Vision, Tencent Inc."
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-08-25",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "open",
+  "weights_license": "Apache-2.0",
+  "evidence": "Affiliation: arxiv.org/pdf/2608.24053 p.1. License: Tencent/WeMM-Embedding/HEAD/LICENSE (Apache-2.0). Weights: HF API tencent/WeMM-Embedding-2B, -4B, -9B: license tag 'other' with license_name apache-2.0; the 2B LICENSE file says Apache-2.0 for code, parameters and weights, third-party components under their own terms. Repo main page now leads with the later Omni paper (2612.15097) but also covers this one."
+ },
+ "2609.05415": {
+  "name": "UniMate",
+  "lead_org": "Princeton University",
+  "affiliations": [
+   "Princeton University",
+   "University of California, Berkeley",
+   "Massachusetts Institute of Technology",
+   "Nanyang Technological University"
+  ],
+  "org_type": "academia",
+  "industry_involved": false,
+  "region": "US",
+  "first_submitted": "2026-09-04",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "restricted",
+  "weights_license": "CC-BY-NC-4.0",
+  "evidence": "PDF v1 p.1; Friedrich-M/UniMate LICENSE (MIT, Linzhan Mou) and README license section; HF API Linzhan/UniMate cc-by-nc-4.0 (preview checkpoints released 2026-09-27)."
+ },
+ "2609.08936": {
+  "name": "AuK Technical Report",
+  "lead_org": "Tencent",
+  "affiliations": [
+   "Shanghai Jiao Tong University",
+   "Tencent Hunyuan (Tencent HY)",
+   "Shanghai Innovation Institute"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-09-08",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "open",
+  "weights_license": "MIT",
+  "evidence": "Affiliations: read only from the three header logos on rendered p.1 of arxiv.org/pdf/2609.08936; no per-author affiliations are printed, so the lead is taken from the publishing lab (Tencent-Hunyuan repo, tencent HF org). License: Tencent-Hunyuan/AuK/HEAD/LICENSE (MIT, covers training/inference code and weights). Weights: HF API tencent/AuK and tencent/AuK-Flash (mit, not gated).",
+  "note": "Tencent와 상하이교통대의 공동 작업으로 볼 수 있음"
+ },
+ "2609.18063": {
+  "name": "The Other Half of the Memory Wall",
+  "lead_org": "AutoArk",
+  "affiliations": [
+   "AutoArk"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-09-16",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "open",
+  "weights_license": "Apache-2.0 (35B and 8B preview tiers in the paper); later 145B/120B use Edge0 Community Model License 1.0",
+  "evidence": "Affiliation: arxiv.org/pdf/2609.18063v1 p1 (AutoArk, autoark.ai emails; Edge0 is its project/HF brand). Code: raw Edge0-AI/edge0 LICENSE. Weights: HF API Edge0/Edge0-35B-A3B-preview and Edge0-8B-A1B-preview = apache-2.0; Edge0-145B-q3k = other. Region: autoark.ai footer carries a Guangdong ICP registration. Date: arXiv API."
+ },
+ "2609.24972": {
+  "name": "RRSI",
+  "lead_org": "Google",
+  "affiliations": [
+   "Google Cloud AI Research",
+   "University of North Carolina at Chapel Hill",
+   "Stanford University",
+   "Washington University in St. Louis"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-09-21",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "not_applicable",
+  "weights_license": "not applicable",
+  "evidence": "arxiv.org/pdf/2609.24972v1 p1: first author is Google/UNC-Chapel Hill (student researcher at Google Cloud AI Research); corresponding authors at UNC and Google. The harness evolves around a frozen backbone, so no model is trained. Code: raw google-research/rrsi LICENSE (third_party/ has its own licenses). Date: arXiv API."
+ },
+ "2609.33325": {
+  "name": "VisionHOPE",
+  "lead_org": "CASIA",
+  "affiliations": [
+   "Mininglamp Technology",
+   "MAIS, Institute of Automation, Chinese Academy of Sciences (CASIA)",
+   "SAI, University of Chinese Academy of Sciences (UCAS)",
+   "SCSE, FIE, Macau University of Science and Technology (M.U.S.T.)"
+  ],
+  "org_type": "academia",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-09-27",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "open",
+  "weights_license": "MIT",
+  "evidence": "Rendered PDF p.1: both co-first authors and one of two corresponding authors are CASIA/UCAS; the other corresponding author is Mininglamp; the first author interned at Mininglamp. raw LICENSE (MIT); HF API PSRben/VisionHOPE license: mit.",
+  "note": "첫 소속은 Mininglamp, 공동 1저자는 중국과학원 자동화연구소"
+ },
+ "2609.33757": {
+  "name": "YuE2",
+  "lead_org": "HKUST",
+  "affiliations": [
+   "Hong Kong University of Science and Technology (HKUST)",
+   "HKGAI",
+   "Multimodal Art Projection (M-A-P)",
+   "Tokenwave.AI",
+   "New York University",
+   "Stanford University",
+   "MBZUAI",
+   "ACE Studio"
+  ],
+  "org_type": "academia",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-09-27",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "restricted",
+  "weights_license": "CC BY-NC 4.0 with additional creator permission",
+  "evidence": "arxiv.org/pdf/2609.33757v1 cover and p22: lead Ruibin Yuan is HKUST/ACE Studio/M-A-P; both corresponding authors (Wei Xue, Yike Guo) are HKUST. Repo and weights are published under M-A-P. p22 also lists StepFun, NOIZ.ai and others. Code: raw multimodal-art-projection/YuE LICENSE. Weights: HF API m-a-p/YuE2-3B = cc-by-nc-4.0; README license section. Region is Hong Kong, coded as China. Date: arXiv API."
+ },
+ "2610.08699": {
+  "name": "nanoMuse",
+  "lead_org": "Zhejiang University",
+  "affiliations": [
+   "Zhejiang University"
+  ],
+  "org_type": "academia",
+  "industry_involved": false,
+  "region": "China",
+  "first_submitted": "2026-10-06",
+  "code": "open",
+  "code_license": "GPL-3.0-or-later",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF p.1; raw LICENSE (GPLv3) and README license section (GPL-3.0-or-later). Copyleft, but OSI-approved. The abstract calls it software, not a model."
+ },
+ "2610.13912": {
+  "name": "RSI-Anything",
+  "lead_org": "PhAI Labs",
+  "affiliations": [
+   "PhAI Labs",
+   "The Chinese University of Hong Kong",
+   "University of Macau",
+   "Shanghai Jiao Tong University",
+   "Fudan University",
+   "University of Oxford",
+   "Stanford University",
+   "Peking University"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-10-09",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "restricted",
+  "weights_license": "Mixed: Qwen Research License (non-commercial) for world-model adapters, MIT upstream terms for others",
+  "evidence": "PDF v1 Appendix A (first author and 3 of 4 corresponding authors at PhAI Labs); Gen-Verse/RSI-Anything LICENSE. Weights sit in HF dataset repo Gen-Verse/RSI-Anything: THIRD_PARTY_NOTICES.md gives terms, MODEL_INDEX.json marks immune_science 'planned' (partial). Region inferred from a Beijing job listing on phai-labs.com; HQ not stated."
+ },
+ "2610.14224": {
+  "name": "Harness²",
+  "lead_org": "Google",
+  "affiliations": [
+   "Northwestern University",
+   "Google Cloud AI Research"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-10-09",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF v1 p.1-2 (first author from Northwestern, work done while interning at Google Cloud AI Research; all other authors Google); google-research/harness2 LICENSE. README: model weights kept fixed."
+ },
+ "2610.20571": {
+  "name": "Any Time, Any Space",
+  "lead_org": "Zhejiang University",
+  "affiliations": [
+   "Zhejiang University",
+   "Monash University",
+   "BAIR, UC Berkeley",
+   "Adelaide University"
+  ],
+  "org_type": "academia",
+  "industry_involved": false,
+  "region": "China",
+  "first_submitted": "2026-10-14",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "Affiliations and correspondence (zju.edu.cn): arxiv.org/pdf/2610.20571 p.1, which names github.com/ziplab/ATAS as its code. License: ziplab/ATAS/HEAD/LICENSE (MIT). Paper and README use existing models (Wan 2.7/3.0, MiniMax-H3, HappyHorse, Pi3X, SAM3); no training of an own model found in the text."
+ },
+ "2610.22732": {
+  "name": "TokenEconomizer",
+  "lead_org": "Microsoft",
+  "affiliations": [
+   "UC Berkeley",
+   "Microsoft Research",
+   "Microsoft Security"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-10-15",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF p.1: first and corresponding author is UC Berkeley, work done during a Microsoft Research internship; 8 of 11 authors are Microsoft and the repo is under microsoft/. raw LICENSE (MIT, Microsoft).",
+  "note": "1저자·교신저자는 UC Berkeley, 저자 11명 중 8명이 Microsoft"
+ },
+ "2610.23374": {
+  "name": "MOSS-Image Technical Report",
+  "lead_org": "MOSI Intelligence",
+  "affiliations": [
+   "MOSI Intelligence",
+   "SII (Shanghai Innovation Institute)",
+   "Fudan University",
+   "Shanghai Jiao Tong University"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-10-16",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "open",
+  "weights_license": "Apache-2.0",
+  "evidence": "Byline MOSI.AI, affiliation 1 MOSI Intelligence: arxiv.org/pdf/2610.23374v1 p1 (printed as 'SII'). Released under the OpenMOSS brand, which is tied to SII and Fudan. Shanghai base: web search summary of 36kr/ifeng coverage. Code: raw OpenMOSS/MOSS-Image LICENSE. Weights: HF API OpenMOSS-Team/MOSS-Image-Base and -SFT = apache-2.0. Date: arXiv API."
+ },
+ "2611.12806": {
+  "name": "Learning Heterogeneous Tactile Representation for General Dexterous Manipulation",
+  "lead_org": "Ant Group",
+  "affiliations": [
+   "Robbyant (Ant Group)"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-11-09",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "open",
+  "weights_license": "Apache-2.0",
+  "evidence": "Affiliation: Ant Group and Robbyant logos on rendered p.1 of arxiv.org/pdf/2611.12806 (no affiliation text). License: Robbyant/lingbot-touch/HEAD/LICENSE (Apache-2.0). Weights: HF API robbyant/lingbot-touch-tiny and -small (apache-2.0, not gated). README describes an inference release (frozen target encoder); no training code seen in the repo file list."
+ },
+ "2611.18397": {
+  "name": "Gamer",
+  "lead_org": "miHoYo",
+  "affiliations": [
+   "miHoYo Honkai AI R&D Team",
+   "National University of Singapore",
+   "Tsinghua University",
+   "University of Chinese Academy of Sciences",
+   "University of Science and Technology of China",
+   "Xi'an Jiaotong University"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-11-13",
+  "code": "none",
+  "code_license": "Apache-2.0 LICENSE file, but no code published yet",
+  "weights": "restricted",
+  "weights_license": "Partial release: GameScaling CPT checkpoints Apache-2.0; Gamer SFT/RL checkpoints withheld",
+  "evidence": "PDF Contributions section (v3). RainBowLuoCS/Gamer holds only LICENSE, readme, assets and a streaming-vllm folder marked 'Coming soon'. The paper says checkpoints trained on Honkai: Star Rail data are not released; the readme links the THUSI-Lab GameScaling models (HF license: apache-2.0)."
+ },
+ "2611.26603": {
+  "name": "Depth Pro 2",
+  "lead_org": "Apple",
+  "affiliations": [
+   "Apple"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-11-19",
+  "code": "restricted",
+  "code_license": "Apple custom software license (non-OSI); inference code only",
+  "weights": "restricted",
+  "weights_license": "apple-amlr (Apple Machine Learning Research Model license, research use only)",
+  "evidence": "Affiliation: arxiv.org/pdf/2611.26603v1 p1. Code: raw apple-aiml-research/ml-depth-pro-2 LICENSE; README says training and evaluation code are not included. Weights: LICENSE_MODEL and HF API apple/DepthPro2 = other / apple-amlr. Date: arXiv API."
+ },
+ "2612.02442": {
+  "name": "Freehand",
+  "lead_org": "Microsoft",
+  "affiliations": [
+   "Xi'an Jiaotong University",
+   "Zhejiang University",
+   "Fudan University",
+   "Microsoft Research",
+   "State Key Laboratory of Human-Machine Hybrid Augmented Intelligence, Xi'an Jiaotong University"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-12-01",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "not_applicable",
+  "weights_license": "not applicable",
+  "evidence": "arxiv.org/pdf/2612.02442v1 p1: first author is Xi'an Jiaotong University; the paper notes work done during an internship at MSRA; correspondence goes to Yifan Yang (Microsoft Research) and Jihua Zhu (Xi'an Jiaotong). Lead set to Microsoft because it hosts the project and code. Harness paper, no trained model found. Code: raw microsoft/FreeHand LICENSE. Date: arXiv API.",
+  "note": "공동 1저자는 시안교통대·저장대 소속(MSRA 인턴)"
+ },
+ "2612.05429": {
+  "name": "Vidu S3",
+  "lead_org": "Shengshu Technology",
+  "affiliations": [
+   "Tsinghua University",
+   "Shengshu Technology"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-12-03",
+  "code": "restricted",
+  "code_license": "Vidu S3 Community Model License Agreement (custom)",
+  "weights": "restricted",
+  "weights_license": "Vidu S3 Community Model License Agreement (custom)",
+  "evidence": "PDF p.1; raw LICENSE: licensor Beijing Shengshu Technology; excludes the EU, UK, US and South Korea, and needs separate authorization above USD 1M annual revenue. HF API GensPI/Vidu-S3 license: other. README covers Avatar and Editing; no S3-Game release seen there.",
+  "note": "첫 소속은 칭화대, 공개 주체는 Shengshu Technology"
+ },
+ "2612.10354": {
+  "name": "Nanolize Code with Agents",
+  "lead_org": "NVIDIA",
+  "affiliations": [
+   "NVIDIA",
+   "MIT",
+   "HKU (University of Hong Kong)",
+   "Independent"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "US",
+  "first_submitted": "2026-12-07",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "Affiliations: arxiv.org/pdf/2612.10354 p.1 ('NVIDIA Research Efficient AI Team and Singapore Lab') and the Contributors section before the references. License: NVlabs/nanolize/HEAD/LICENSE (Apache-2.0); README says bundled third-party assets differ. Agent tool, no trained model."
+ },
+ "2612.15631": {
+  "name": "Qwen-SVG",
+  "lead_org": "Alibaba",
+  "affiliations": [
+   "Qwen-Image Team, Qwen (Alibaba)"
+  ],
+  "org_type": "bigtech",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-12-09",
+  "code": "none",
+  "code_license": "",
+  "weights": "none",
+  "weights_license": "",
+  "evidence": "Affiliation: arxiv.org/pdf/2612.15631 p.1 prints 'Qwen-Image Team' with Qwen logo; corresponding address is alibaba-inc.com. Repo page github.com/QwenLM/Qwen-SVG lists only README.md, README.zh-CN.md and the PDF: no code and no LICENSE (404). Weights: none linked in README, none found on HF (author=Qwen search 'svg' empty, no model tagged with this arXiv id). The paper text does not describe training or name a base model, so 'none' here means no weights released."
+ },
+ "2612.22573": {
+  "name": "360°-JEPA",
+  "lead_org": "DeepCybo",
+  "affiliations": [
+   "Wuhan University",
+   "Zhongguancun Academy",
+   "Huazhong University of Science and Technology",
+   "Harbin Institute of Technology",
+   "Nanjing University",
+   "East China Normal University",
+   "Zhongguancun Institute of Artificial Intelligence",
+   "DeepCybo"
+  ],
+  "org_type": "company",
+  "industry_involved": true,
+  "region": "China",
+  "first_submitted": "2026-12-14",
+  "code": "open",
+  "code_license": "MIT",
+  "weights": "restricted",
+  "weights_license": "DINOv3 License (custom); MTPano variant also Apache-2.0",
+  "evidence": "PDF p.1 (v3): most authors list DeepCybo, first author Wuhan University with a DeepCybo internship; SCUT, BUAA and ZJU also printed (cut by the 8-item limit). raw LICENSE (MIT, code and docs only); HF README of Sydelora/360-JEPA states the weight terms. Beijing HQ from web search results only.",
+  "note": "1저자 첫 소속은 우한대, 공개 주체는 DeepCybo"
+ },
+ "2612.35593": {
+  "name": "MiniSkydive",
+  "lead_org": "Nanjing University",
+  "affiliations": [
+   "MiG Team, Nanjing University"
+  ],
+  "org_type": "academia",
+  "industry_involved": false,
+  "region": "China",
+  "first_submitted": "2026-12-21",
+  "code": "open",
+  "code_license": "Apache-2.0",
+  "weights": "not_applicable",
+  "weights_license": "",
+  "evidence": "PDF v1 p.1 (abstract calls it a training-free agent); MiG-NJU/MiniSkydive LICENSE and README license section."
+ }
+}

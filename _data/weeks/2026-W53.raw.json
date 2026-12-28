@@ -1,0 +1,1268 @@
+[
+  {
+    "paper": {
+      "id": "2607.23687",
+      "authors": [
+        {
+          "_id": "6a68213e73f69d5af2bec810",
+          "name": "Stylianos Ploumpis",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec811",
+          "name": "Jan Bednarik",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec812",
+          "name": "Gaspard Zoss",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec813",
+          "name": "Ruslan Guseinov",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec814",
+          "name": "Luca Prasso",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec815",
+          "name": "Prashanth Chandran",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec816",
+          "name": "Oliver Boyne",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec817",
+          "name": "Vasileios Choutas",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec818",
+          "name": "Timo Bolkart",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec819",
+          "name": "Daoye Wang",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec81a",
+          "name": "Menglei Chai",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec81b",
+          "name": "Di Qiu",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec81c",
+          "name": "Sebastian Winberg",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec81d",
+          "name": "Gilles Rainer",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec81e",
+          "name": "Lewis Bridgeman",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec81f",
+          "name": "Delio Vicini",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec820",
+          "name": "Jérémy Riviere",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec821",
+          "name": "Yannick Boetzel",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec822",
+          "name": "Alexander Koumis",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec823",
+          "name": "Jay Busch",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec824",
+          "name": "Cynthia Herrera",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec825",
+          "name": "Jacob Still",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec826",
+          "name": "Scott Ysebert",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec827",
+          "name": "Peter Lincoln",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec828",
+          "name": "Sergio Orts Escolano",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec829",
+          "name": "Christoph Rhemann",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec82a",
+          "name": "Erroll Wood",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec82b",
+          "name": "Thabo Beeler",
+          "hidden": false
+        },
+        {
+          "_id": "6a68213e73f69d5af2bec82c",
+          "name": "Stefanos Zafeiriou",
+          "hidden": false
+        }
+      ],
+      "publishedAt": "2026-07-26T00:00:00.000Z",
+      "submittedOnDailyAt": "2026-07-28T00:00:00.000Z",
+      "title": "GNM Head: A Generative aNthropometric Model of the human head",
+      "submittedOnDailyBy": {
+        "_id": "6039478ab3ecf716b1a5fd4d",
+        "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6039478ab3ecf716b1a5fd4d/_Thy4E7taiSYBLKxEKJbT.jpeg",
+        "isPro": true,
+        "fullname": "taesiri",
+        "user": "taesiri",
+        "type": "user",
+        "name": "taesiri"
+      },
+      "summary": "Parametric models of the human head are essential tools traditionally used in computer vision and graphics for animation, rendering, and reconstruction. More recently, they serve as crucial conditioning signals within generative large vision models, allowing for tight spatial control of generated imagery. However, existing publicly available models are typically limited in anatomical scope, modeling only outer geometry while ignoring intra-oral and ocular structures, and frequently suffer from reduced geometric quality stemming from low-fidelity input datasets. In this report we introduce a new parametric model dubbed Generative aNthropometric Model (GNM), named as a homophone of the human genome. GNM encompasses the head, face, neck, eyeballs, teeth, and tongue, and it is built on an extensive database of high-resolution 3D scans combined with high-quality anatomy specific artist-made samples. This report details the data provenance, the model architecture including the specialized sub-models for the ocular and intra-oral structures, and shows its SotA performance on fitting target 3D face scans. To foster community innovation, the complete GNM framework is made publicly available.",
+      "upvotes": 14,
+      "discussionId": "6a68213f73f69d5af2bec82d",
+      "githubRepo": "https://github.com/google/GNM",
+      "githubRepoAddedBy": "user",
+      "ai_summary": "A new parametric human head model called GNM integrates high-resolution 3D scans with detailed ocular and intra-oral anatomy to improve geometric fidelity and generative conditioning.",
+      "ai_keywords": [
+        "parametric model",
+        "generative vision models",
+        "conditioning signals",
+        "intra-oral structures",
+        "ocular structures",
+        "3D scans",
+        "sub-models",
+        "3D face scans"
+      ],
+      "ai_summary_model": "thinkingmachines/Inkling-Small",
+      "githubStars": 10475,
+      "organization": {
+        "_id": "5e6aca39878b8b2bf9806447",
+        "name": "google",
+        "fullname": "Google",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png"
+      }
+    },
+    "publishedAt": "2026-07-25T20:00:00.000Z",
+    "title": "GNM Head: A Generative aNthropometric Model of the human head",
+    "summary": "Parametric models of the human head are essential tools traditionally used in computer vision and graphics for animation, rendering, and reconstruction. More recently, they serve as crucial conditioning signals within generative large vision models, allowing for tight spatial control of generated imagery. However, existing publicly available models are typically limited in anatomical scope, modeling only outer geometry while ignoring intra-oral and ocular structures, and frequently suffer from reduced geometric quality stemming from low-fidelity input datasets. In this report we introduce a new parametric model dubbed Generative aNthropometric Model (GNM), named as a homophone of the human genome. GNM encompasses the head, face, neck, eyeballs, teeth, and tongue, and it is built on an extensive database of high-resolution 3D scans combined with high-quality anatomy specific artist-made samples. This report details the data provenance, the model architecture including the specialized sub-models for the ocular and intra-oral structures, and shows its SotA performance on fitting target 3D face scans. To foster community innovation, the complete GNM framework is made publicly available.",
+    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2607.23687.png",
+    "numComments": 1,
+    "submittedBy": {
+      "_id": "6039478ab3ecf716b1a5fd4d",
+      "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6039478ab3ecf716b1a5fd4d/_Thy4E7taiSYBLKxEKJbT.jpeg",
+      "fullname": "taesiri",
+      "name": "taesiri",
+      "type": "user",
+      "isPro": true,
+      "isHf": false,
+      "isHfAdmin": false,
+      "isMod": false,
+      "followerCount": 417,
+      "isUserFollowing": false
+    },
+    "organization": {
+      "_id": "5e6aca39878b8b2bf9806447",
+      "name": "google",
+      "fullname": "Google",
+      "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png"
+    },
+    "isAuthorParticipating": false
+  },
+  {
+    "paper": {
+      "id": "2612.10354",
+      "authors": [
+        {
+          "_id": "6b1791268e1feba890ddd2aa",
+          "name": "Yukang Chen",
+          "hidden": false
+        },
+        {
+          "_id": "6b1791268e1feba890ddd2ab",
+          "name": "Weian Mao",
+          "hidden": false
+        },
+        {
+          "_id": "6b1791268e1feba890ddd2ac",
+          "name": "Yi Ge",
+          "hidden": false
+        },
+        {
+          "_id": "6b1791268e1feba890ddd2ad",
+          "name": "Tianhe Ren",
+          "hidden": false
+        },
+        {
+          "_id": "6b1791268e1feba890ddd2ae",
+          "name": "Wei Huang",
+          "hidden": false
+        },
+        {
+          "_id": "6b1791268e1feba890ddd2af",
+          "name": "Bohan Zhang",
+          "hidden": false
+        },
+        {
+          "_id": "6b1791268e1feba890ddd2b0",
+          "name": "Shuai Yang",
+          "hidden": false
+        },
+        {
+          "_id": "6b1791268e1feba890ddd2b1",
+          "name": "Zhengqin Li",
+          "hidden": false
+        },
+        {
+          "_id": "6b1791268e1feba890ddd2b2",
+          "name": "Shaoteng Liu",
+          "hidden": false
+        },
+        {
+          "_id": "6b1791268e1feba890ddd2b3",
+          "name": "Zeming Li",
+          "hidden": false
+        },
+        {
+          "_id": "6b1791268e1feba890ddd2b4",
+          "name": "Haotong Lin",
+          "hidden": false
+        },
+        {
+          "_id": "6b1791268e1feba890ddd2b5",
+          "name": "Xihui Liu",
+          "hidden": false
+        },
+        {
+          "_id": "6b1791268e1feba890ddd2b6",
+          "name": "Xiaojuan Qi",
+          "hidden": false
+        },
+        {
+          "_id": "6b1791268e1feba890ddd2b7",
+          "name": "Song Han",
+          "hidden": false
+        }
+      ],
+      "mediaUrls": [
+        "https://cdn-uploads.huggingface.co/production/uploads/656db3f53dc1d277e5a64410/4RgfpQ9gTbcxYoxtdpMm2.mp4"
+      ],
+      "publishedAt": "2026-12-07T00:00:00.000Z",
+      "submittedOnDailyAt": "2026-12-08T00:00:00.000Z",
+      "title": "Nanolize Code with Agents",
+      "submittedOnDailyBy": {
+        "_id": "656db3f53dc1d277e5a64410",
+        "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/656db3f53dc1d277e5a64410/9kiY2K3MCRcBDk7MrkTBK.png",
+        "isPro": true,
+        "fullname": "Wei Huang",
+        "user": "AaronHuangWei",
+        "type": "user",
+        "name": "AaronHuangWei"
+      },
+      "summary": "Modern open-source libraries accumulate years of optional features, compatibility layers and scattered abstractions, and agent-written code accelerates this growth. This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code. Simply compressing line counts does not remove this structural clutter. We present nanolize, which rewrites software repositories across diverse domains and programming languages (preserving all features or a selected subset) into compact, behavior-preserving implementations that cut downstream token cost. nanolize separates rewriting from verification. An agent rewrites the repository from scratch using a behavioral specification of the original. Tests and baseline outputs on the original repository are strengthened and frozen as behavior checks before testing any new code, verifying that the rewrite preserves the selected behavior. Across nine open-source repositories, including Detectron2, a well-known, large-scale computer vision framework, nanolize reduces code size measured in tokens by 45.3% on average while passing all 715 frozen behavior checks. Across 14 additional repositories spanning seven languages (including C, C++, Rust and Go), code size falls by 58.8% on average, passing all 603 frozen checks. On separate downstream Detectron2 understanding tasks, agents use 36.5% fewer tokens with the rewrite than with the original.",
+      "upvotes": 30,
+      "discussionId": "6b1791278e1feba890ddd2b8",
+      "projectPage": "https://nvlabs.github.io/nanolize/",
+      "githubRepo": "https://github.com/NVlabs/nanolize",
+      "githubRepoAddedBy": "user",
+      "githubStars": 3958,
+      "organization": {
+        "_id": "60262b67268c201cdc8b7d43",
+        "name": "nvidia",
+        "fullname": "NVIDIA",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png"
+      }
+    },
+    "publishedAt": "2026-12-06T19:00:00.000Z",
+    "title": "Nanolize Code with Agents",
+    "summary": "Modern open-source libraries accumulate years of optional features, compatibility layers and scattered abstractions, and agent-written code accelerates this growth. This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code. Simply compressing line counts does not remove this structural clutter. We present nanolize, which rewrites software repositories across diverse domains and programming languages (preserving all features or a selected subset) into compact, behavior-preserving implementations that cut downstream token cost. nanolize separates rewriting from verification. An agent rewrites the repository from scratch using a behavioral specification of the original. Tests and baseline outputs on the original repository are strengthened and frozen as behavior checks before testing any new code, verifying that the rewrite preserves the selected behavior. Across nine open-source repositories, including Detectron2, a well-known, large-scale computer vision framework, nanolize reduces code size measured in tokens by 45.3% on average while passing all 715 frozen behavior checks. Across 14 additional repositories spanning seven languages (including C, C++, Rust and Go), code size falls by 58.8% on average, passing all 603 frozen checks. On separate downstream Detectron2 understanding tasks, agents use 36.5% fewer tokens with the rewrite than with the original.",
+    "mediaUrls": [
+      "https://cdn-uploads.huggingface.co/production/uploads/656db3f53dc1d277e5a64410/4RgfpQ9gTbcxYoxtdpMm2.mp4"
+    ],
+    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10354.png",
+    "numComments": 3,
+    "submittedBy": {
+      "_id": "656db3f53dc1d277e5a64410",
+      "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/656db3f53dc1d277e5a64410/9kiY2K3MCRcBDk7MrkTBK.png",
+      "fullname": "Wei Huang",
+      "name": "AaronHuangWei",
+      "type": "user",
+      "isPro": true,
+      "isHf": false,
+      "isHfAdmin": false,
+      "isMod": false,
+      "followerCount": 22,
+      "isUserFollowing": false
+    },
+    "organization": {
+      "_id": "60262b67268c201cdc8b7d43",
+      "name": "nvidia",
+      "fullname": "NVIDIA",
+      "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png"
+    },
+    "isAuthorParticipating": false
+  },
+  {
+    "paper": {
+      "id": "2509.22186",
+      "authors": [
+        {
+          "_id": "68d9ebf80177a6054b013a58",
+          "user": {
+            "_id": "650abbb71aece923f21d87fc",
+            "avatarUrl": "/avatars/650abbb71aece923f21d87fc.svg",
+            "isPro": false,
+            "fullname": "Junbo Niu",
+            "user": "Niujunbo2002",
+            "type": "user",
+            "name": "Niujunbo2002"
+          },
+          "name": "Junbo Niu",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2025-10-16T10:38:58.373Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a59",
+          "user": {
+            "_id": "6625ef13605f46d05c1d0031",
+            "avatarUrl": "/avatars/6625ef13605f46d05c1d0031.svg",
+            "isPro": false,
+            "fullname": "Zheng Liu",
+            "user": "starriver030515",
+            "type": "user",
+            "name": "starriver030515"
+          },
+          "name": "Zheng Liu",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2025-09-29T11:26:48.737Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a5a",
+          "user": {
+            "_id": "658b7d80de33432e4cd795d5",
+            "avatarUrl": "/avatars/658b7d80de33432e4cd795d5.svg",
+            "isPro": false,
+            "fullname": "gzc",
+            "user": "Chokoyo",
+            "type": "user",
+            "name": "Chokoyo"
+          },
+          "name": "Zhuangcheng Gu",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2025-10-01T10:25:10.432Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a5b",
+          "user": {
+            "_id": "63ae9ff5557befe297a76f90",
+            "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/1672388558183-noauth.jpeg",
+            "isPro": false,
+            "fullname": "Bin Wang",
+            "user": "wanderkid",
+            "type": "user",
+            "name": "wanderkid"
+          },
+          "name": "Bin Wang",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2025-09-29T05:58:46.158Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a5c",
+          "user": {
+            "_id": "66753c556f2ac48ee625d7d1",
+            "avatarUrl": "/avatars/66753c556f2ac48ee625d7d1.svg",
+            "isPro": false,
+            "fullname": "Linke Ouyang",
+            "user": "ouyanglinke",
+            "type": "user",
+            "name": "ouyanglinke"
+          },
+          "name": "Linke Ouyang",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2025-09-29T11:26:51.347Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a5d",
+          "name": "Zhiyuan Zhao",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a5e",
+          "name": "Tao Chu",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a5f",
+          "user": {
+            "_id": "65b8c55130839a0db8cdc496",
+            "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/65b8c55130839a0db8cdc496/REpRsa1ts84yjk1GyyfnT.png",
+            "isPro": false,
+            "fullname": "Tianyao He",
+            "user": "hotelll",
+            "type": "user",
+            "name": "hotelll"
+          },
+          "name": "Tianyao He",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2025-09-29T11:27:08.370Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a60",
+          "name": "Fan Wu",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a61",
+          "name": "Qintong Zhang",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a62",
+          "user": {
+            "_id": "63e9f81e74f940d171e4981a",
+            "avatarUrl": "/avatars/63e9f81e74f940d171e4981a.svg",
+            "isPro": false,
+            "fullname": "Jin Zhen Jiang",
+            "user": "jinzhenj",
+            "type": "user",
+            "name": "jinzhenj"
+          },
+          "name": "Zhenjiang Jin",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2026-08-18T08:45:04.886Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a63",
+          "name": "Guang Liang",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a64",
+          "name": "Rui Zhang",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a65",
+          "name": "Wenzheng Zhang",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a66",
+          "name": "Yuan Qu",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a67",
+          "name": "Zhifei Ren",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a68",
+          "user": {
+            "_id": "68231f20feab9d28e37f17e1",
+            "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/68231f20feab9d28e37f17e1/hikWkWYg1zmKfU3kLSKeu.jpeg",
+            "isPro": false,
+            "fullname": "Yuefeng Sun",
+            "user": "SunYuefeng",
+            "type": "user",
+            "name": "SunYuefeng"
+          },
+          "name": "Yuefeng Sun",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2025-09-29T11:27:04.835Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a69",
+          "name": "Yuanhong Zheng",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a6a",
+          "name": "Dongsheng Ma",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a6b",
+          "user": {
+            "_id": "693a79bc8ebf6a41017b4133",
+            "avatarUrl": "/avatars/693a79bc8ebf6a41017b4133.svg",
+            "isPro": false,
+            "fullname": "ShenYun",
+            "user": "ShenYunTzr",
+            "type": "user",
+            "name": "ShenYunTzr"
+          },
+          "name": "Zirui Tang",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2026-09-14T09:19:38.659Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a6c",
+          "name": "Boyu Niu",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a6d",
+          "name": "Ziyang Miao",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a6e",
+          "name": "Hejun Dong",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a6f",
+          "name": "Siyi Qian",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a70",
+          "user": {
+            "_id": "65411de281a8731a1c28293d",
+            "avatarUrl": "/avatars/65411de281a8731a1c28293d.svg",
+            "isPro": false,
+            "fullname": "junyuan",
+            "user": "Carkham",
+            "type": "user",
+            "name": "Carkham"
+          },
+          "name": "Junyuan Zhang",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2026-03-30T09:13:11.612Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a71",
+          "name": "Jingzhou Chen",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a72",
+          "name": "Fangdong Wang",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a73",
+          "user": {
+            "_id": "668f77a3b3991ac0c308a441",
+            "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/668f77a3b3991ac0c308a441/w5-9UAxi32HnrTjW9_fGC.jpeg",
+            "isPro": false,
+            "fullname": "xiaomeng zhao",
+            "user": "myhloli",
+            "type": "user",
+            "name": "myhloli"
+          },
+          "name": "Xiaomeng Zhao",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2025-09-30T06:36:34.780Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a74",
+          "name": "Liqun Wei",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a75",
+          "name": "Wei Li",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a76",
+          "name": "Shasha Wang",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a77",
+          "name": "Ruiliang Xu",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a78",
+          "name": "Yuanyuan Cao",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a79",
+          "name": "Lu Chen",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a7a",
+          "name": "Qianqian Wu",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a7b",
+          "name": "Huaiyu Gu",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a7c",
+          "name": "Lindong Lu",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a7d",
+          "name": "Keming Wang",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a7e",
+          "name": "Dechen Lin",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a7f",
+          "name": "Guanlin Shen",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a80",
+          "user": {
+            "_id": "64ef522242da8d2a897d62da",
+            "avatarUrl": "/avatars/64ef522242da8d2a897d62da.svg",
+            "isPro": false,
+            "fullname": "xuanhe zhou",
+            "user": "zhouxh19",
+            "type": "user",
+            "name": "zhouxh19"
+          },
+          "name": "Xuanhe Zhou",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2026-02-27T16:48:01.770Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a81",
+          "name": "Linfeng Zhang",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a82",
+          "user": {
+            "_id": "63859cf3b2906edaf83af9f0",
+            "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/63859cf3b2906edaf83af9f0/5R_rgm94DHYEk-oaBP_kB.jpeg",
+            "isPro": true,
+            "fullname": "Yuhang Zang",
+            "user": "yuhangzang",
+            "type": "user",
+            "name": "yuhangzang"
+          },
+          "name": "Yuhang Zang",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2025-09-29T05:58:52.431Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a83",
+          "name": "Xiaoyi Dong",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a84",
+          "user": {
+            "_id": "64b4eec4faa3181a5eab9c46",
+            "avatarUrl": "/avatars/64b4eec4faa3181a5eab9c46.svg",
+            "isPro": true,
+            "fullname": "Jiaqi Wang",
+            "user": "myownskyW7",
+            "type": "user",
+            "name": "myownskyW7"
+          },
+          "name": "Jiaqi Wang",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2025-09-29T05:58:49.303Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a85",
+          "name": "Bo Zhang",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a86",
+          "name": "Lei Bai",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a87",
+          "user": {
+            "_id": "64c9beb2904317f42de06dd8",
+            "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/64c9beb2904317f42de06dd8/he3rxfyzfwEd1vLuK6_o2.jpeg",
+            "isPro": false,
+            "fullname": "Pei Chu",
+            "user": "chupei",
+            "type": "user",
+            "name": "chupei"
+          },
+          "name": "Pei Chu",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2025-09-29T05:58:41.995Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a88",
+          "name": "Weijia Li",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a89",
+          "name": "Jiang Wu",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a8a",
+          "user": {
+            "_id": "643e60d96db6ba8c5ee177ad",
+            "avatarUrl": "/avatars/643e60d96db6ba8c5ee177ad.svg",
+            "isPro": false,
+            "fullname": "Lijun Wu",
+            "user": "apeters",
+            "type": "user",
+            "name": "apeters"
+          },
+          "name": "Lijun Wu",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2025-10-08T11:49:34.562Z",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a8b",
+          "name": "Zhenxiang Li",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a8c",
+          "name": "Guangyu Wang",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a8d",
+          "name": "Zhongying Tu",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a8e",
+          "name": "Chao Xu",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a8f",
+          "name": "Kai Chen",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a90",
+          "name": "Yu Qiao",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a91",
+          "name": "Bowen Zhou",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a92",
+          "name": "Dahua Lin",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a93",
+          "name": "Wentao Zhang",
+          "hidden": false
+        },
+        {
+          "_id": "68d9ebf80177a6054b013a94",
+          "name": "Conghui He",
+          "hidden": false
+        }
+      ],
+      "publishedAt": "2025-09-26T10:45:48.000Z",
+      "submittedOnDailyAt": "2025-09-29T00:00:00.000Z",
+      "title": "MinerU2.5: A Decoupled Vision-Language Model for Efficient\n  High-Resolution Document Parsing",
+      "submittedOnDailyBy": {
+        "_id": "6039478ab3ecf716b1a5fd4d",
+        "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6039478ab3ecf716b1a5fd4d/_Thy4E7taiSYBLKxEKJbT.jpeg",
+        "isPro": true,
+        "fullname": "taesiri",
+        "user": "taesiri",
+        "type": "user",
+        "name": "taesiri"
+      },
+      "summary": "We introduce MinerU2.5, a 1.2B-parameter document parsing vision-language\nmodel that achieves state-of-the-art recognition accuracy while maintaining\nexceptional computational efficiency. Our approach employs a coarse-to-fine,\ntwo-stage parsing strategy that decouples global layout analysis from local\ncontent recognition. In the first stage, the model performs efficient layout\nanalysis on downsampled images to identify structural elements, circumventing\nthe computational overhead of processing high-resolution inputs. In the second\nstage, guided by the global layout, it performs targeted content recognition on\nnative-resolution crops extracted from the original image, preserving\nfine-grained details in dense text, complex formulas, and tables. To support\nthis strategy, we developed a comprehensive data engine that generates diverse,\nlarge-scale training corpora for both pretraining and fine-tuning. Ultimately,\nMinerU2.5 demonstrates strong document parsing ability, achieving\nstate-of-the-art performance on multiple benchmarks, surpassing both\ngeneral-purpose and domain-specific models across various recognition tasks,\nwhile maintaining significantly lower computational overhead.",
+      "upvotes": 184,
+      "discussionId": "68d9ebf80177a6054b013a95",
+      "projectPage": "https://opendatalab.github.io/MinerU/",
+      "githubRepo": "https://github.com/opendatalab/MinerU",
+      "githubRepoAddedBy": "user",
+      "ai_summary": "MinerU2.5, a 1.2B-parameter document parsing vision-language model, achieves state-of-the-art recognition accuracy with computational efficiency through a coarse-to-fine parsing strategy.",
+      "ai_keywords": [
+        "document parsing",
+        "vision-language model",
+        "coarse-to-fine",
+        "two-stage parsing",
+        "layout analysis",
+        "content recognition",
+        "downsampled images",
+        "native-resolution crops",
+        "data engine",
+        "pretraining",
+        "fine-tuning",
+        "state-of-the-art performance",
+        "computational overhead"
+      ],
+      "ai_summary_model": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "githubStars": 87041
+    },
+    "publishedAt": "2025-09-26T06:45:48.000Z",
+    "title": "MinerU2.5: A Decoupled Vision-Language Model for Efficient\n  High-Resolution Document Parsing",
+    "summary": "We introduce MinerU2.5, a 1.2B-parameter document parsing vision-language\nmodel that achieves state-of-the-art recognition accuracy while maintaining\nexceptional computational efficiency. Our approach employs a coarse-to-fine,\ntwo-stage parsing strategy that decouples global layout analysis from local\ncontent recognition. In the first stage, the model performs efficient layout\nanalysis on downsampled images to identify structural elements, circumventing\nthe computational overhead of processing high-resolution inputs. In the second\nstage, guided by the global layout, it performs targeted content recognition on\nnative-resolution crops extracted from the original image, preserving\nfine-grained details in dense text, complex formulas, and tables. To support\nthis strategy, we developed a comprehensive data engine that generates diverse,\nlarge-scale training corpora for both pretraining and fine-tuning. Ultimately,\nMinerU2.5 demonstrates strong document parsing ability, achieving\nstate-of-the-art performance on multiple benchmarks, surpassing both\ngeneral-purpose and domain-specific models across various recognition tasks,\nwhile maintaining significantly lower computational overhead.",
+    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2509.22186.png",
+    "numComments": 2,
+    "submittedBy": {
+      "_id": "6039478ab3ecf716b1a5fd4d",
+      "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/6039478ab3ecf716b1a5fd4d/_Thy4E7taiSYBLKxEKJbT.jpeg",
+      "fullname": "taesiri",
+      "name": "taesiri",
+      "type": "user",
+      "isPro": true,
+      "isHf": false,
+      "isHfAdmin": false,
+      "isMod": false,
+      "followerCount": 417,
+      "isUserFollowing": false
+    },
+    "isAuthorParticipating": false
+  },
+  {
+    "paper": {
+      "id": "2610.14224",
+      "authors": [
+        {
+          "_id": "6acee61fabe004a210f25904",
+          "name": "Ruiyao Xu",
+          "hidden": false
+        },
+        {
+          "_id": "6acee61fabe004a210f25905",
+          "user": {
+            "_id": "64dbe2aa978d1f9fafe978e7",
+            "avatarUrl": "/avatars/64dbe2aa978d1f9fafe978e7.svg",
+            "isPro": false,
+            "fullname": "Yanfei Chen",
+            "user": "anmourchen",
+            "type": "user",
+            "name": "anmourchen"
+          },
+          "name": "Yanfei Chen",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2026-10-29T20:11:12.710Z",
+          "hidden": false
+        },
+        {
+          "_id": "6acee61fabe004a210f25906",
+          "name": "Zhongying CuiZhu",
+          "hidden": false
+        },
+        {
+          "_id": "6acee61fabe004a210f25907",
+          "name": "Bhavana Dalvi Mishra",
+          "hidden": false
+        },
+        {
+          "_id": "6acee61fabe004a210f25908",
+          "name": "Yifei Ming",
+          "hidden": false
+        },
+        {
+          "_id": "6acee61fabe004a210f25909",
+          "name": "Han Yu",
+          "hidden": false
+        },
+        {
+          "_id": "6acee61fabe004a210f2590a",
+          "user": {
+            "_id": "64c04feeb746fe51543c1b7a",
+            "avatarUrl": "/avatars/64c04feeb746fe51543c1b7a.svg",
+            "isPro": false,
+            "fullname": "Han",
+            "user": "Rujun",
+            "type": "user",
+            "name": "Rujun"
+          },
+          "name": "Rujun Han",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2026-12-01T14:01:09.895Z",
+          "hidden": false
+        },
+        {
+          "_id": "6acee61fabe004a210f2590b",
+          "name": "Chen-Yu Lee",
+          "hidden": false
+        },
+        {
+          "_id": "6acee61fabe004a210f2590c",
+          "name": "Tomas Pfister",
+          "hidden": false
+        }
+      ],
+      "publishedAt": "2026-10-09T00:00:00.000Z",
+      "submittedOnDailyAt": "2026-10-14T00:00:00.000Z",
+      "title": "Harness^2: Recursive Agent Harnessing for an Open World",
+      "submittedOnDailyBy": {
+        "_id": "66e477a352356419c4712065",
+        "avatarUrl": "/avatars/66e477a352356419c4712065.svg",
+        "isPro": true,
+        "fullname": "Ruiyao Xu",
+        "user": "ruiyaox",
+        "type": "user",
+        "name": "ruiyaox"
+      },
+      "summary": "LLM agents' capabilities depend not only on their underlying models but also on their execution harnesses. Recursive self-improvement (RSI) offers a promising approach to automatically evolve these harnesses. However, deploying RSI in open-world settings still faces two critical challenges. First, open-world tasks are typically unseen during the harness design phase and novel at test time, leaving no ground-truth verifiers to reliably guide online harness edits. Second, the RSI process remains highly task-specific and fails to generalize to novel scenarios. We introduce Harness^2, a plug-and-play, recursive agent harnessing framework that addresses these challenges through two connected levels of recursion. Task-level recursion refines the current task's harness using a contrastive Propose-Probe-Compose step that reliably guides edits without ground-truth verifiers, and can be scaled further via parallel or sequential recursion. Harnessing-level recursion then extracts experience from these edits to update a continual improvement harness, enabling the agent to better adapt to future tasks. Across three professional benchmarks and four model-harness configurations, a single step consistently improves GLM-5 and Gemini 3.5 Flash over their base harnesses, yielding gains of up to 11.5 points on WorkBuddy-Bench, 4.5 points on JobBench, and 11.8 percentage points on LAB, with further gains as the task-level recursion budget increases.",
+      "upvotes": 83,
+      "discussionId": "6acee61fabe004a210f2590d",
+      "projectPage": "https://harness2.github.io/",
+      "githubRepo": "https://github.com/google-research/harness2",
+      "githubRepoAddedBy": "user",
+      "ai_summary": "Harness² improves agent execution harnesses through recursive task-level refinement and continual harness-level learning, boosting performance across benchmarks without ground-truth verifiers.",
+      "ai_keywords": [
+        "recursive self-improvement",
+        "LLM agents",
+        "execution harnesses",
+        "Harness²",
+        "Propose-Probe-Compose",
+        "task-level recursion",
+        "harnessing-level recursion",
+        "continual improvement harness"
+      ],
+      "ai_summary_model": "thinkingmachines/Inkling-Small",
+      "githubStars": 33766,
+      "organization": {
+        "_id": "5e6aca39878b8b2bf9806447",
+        "name": "google",
+        "fullname": "Google",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png"
+      }
+    },
+    "publishedAt": "2026-10-08T20:00:00.000Z",
+    "title": "Harness^2: Recursive Agent Harnessing for an Open World",
+    "summary": "LLM agents' capabilities depend not only on their underlying models but also on their execution harnesses. Recursive self-improvement (RSI) offers a promising approach to automatically evolve these harnesses. However, deploying RSI in open-world settings still faces two critical challenges. First, open-world tasks are typically unseen during the harness design phase and novel at test time, leaving no ground-truth verifiers to reliably guide online harness edits. Second, the RSI process remains highly task-specific and fails to generalize to novel scenarios. We introduce Harness^2, a plug-and-play, recursive agent harnessing framework that addresses these challenges through two connected levels of recursion. Task-level recursion refines the current task's harness using a contrastive Propose-Probe-Compose step that reliably guides edits without ground-truth verifiers, and can be scaled further via parallel or sequential recursion. Harnessing-level recursion then extracts experience from these edits to update a continual improvement harness, enabling the agent to better adapt to future tasks. Across three professional benchmarks and four model-harness configurations, a single step consistently improves GLM-5 and Gemini 3.5 Flash over their base harnesses, yielding gains of up to 11.5 points on WorkBuddy-Bench, 4.5 points on JobBench, and 11.8 percentage points on LAB, with further gains as the task-level recursion budget increases.",
+    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2610.14224.png",
+    "numComments": 5,
+    "submittedBy": {
+      "_id": "66e477a352356419c4712065",
+      "avatarUrl": "/avatars/66e477a352356419c4712065.svg",
+      "fullname": "Ruiyao Xu",
+      "name": "ruiyaox",
+      "type": "user",
+      "isPro": true,
+      "isHf": false,
+      "isHfAdmin": false,
+      "isMod": false,
+      "followerCount": 2,
+      "isUserFollowing": false
+    },
+    "organization": {
+      "_id": "5e6aca39878b8b2bf9806447",
+      "name": "google",
+      "fullname": "Google",
+      "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/5dd96eb166059660ed1ee413/WtA3YYitedOr9n02eHfJe.png"
+    },
+    "isAuthorParticipating": false
+  },
+  {
+    "paper": {
+      "id": "2612.35593",
+      "authors": [
+        {
+          "_id": "6b2b34732fd4a7dd673a4372",
+          "name": "Chang Nie",
+          "hidden": false
+        },
+        {
+          "_id": "6b2b34732fd4a7dd673a4373",
+          "name": "Xiaoyu Liu",
+          "hidden": false
+        },
+        {
+          "_id": "6b2b34732fd4a7dd673a4374",
+          "name": "Yuhao Ji",
+          "hidden": false
+        },
+        {
+          "_id": "6b2b34732fd4a7dd673a4375",
+          "name": "Shaoqi Dong",
+          "hidden": false
+        },
+        {
+          "_id": "6b2b34732fd4a7dd673a4376",
+          "name": "Yuxuan Du",
+          "hidden": false
+        },
+        {
+          "_id": "6b2b34732fd4a7dd673a4377",
+          "name": "Chaoyou Fu",
+          "hidden": false
+        }
+      ],
+      "mediaUrls": [
+        "https://cdn-uploads.huggingface.co/production/uploads/653b268cd1041ca9188954da/YqAsExuqKLGmnW9OO5Wpj.mp4",
+        "https://cdn-uploads.huggingface.co/production/uploads/653b268cd1041ca9188954da/AiXkf34ogPwkaxMtzskGr.mp4"
+      ],
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "submittedOnDailyAt": "2026-12-23T00:00:00.000Z",
+      "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+      "submittedOnDailyBy": {
+        "_id": "653b268cd1041ca9188954da",
+        "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/653b268cd1041ca9188954da/5Qy0fyQdRCIUUAzV6fg1k.png",
+        "isPro": false,
+        "fullname": "Chaoyou Fu",
+        "user": "BradyFU",
+        "type": "user",
+        "name": "BradyFU"
+      },
+      "summary": "Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details. Coupling these designs enables responsive desktop collaboration and reliable long-horizon computer use. We conduct experiments to validate the effectiveness of MiniSkydive. On desktop tasks, MiniSkydive matches deliberative CUAs on OSWorld-Verified with 18.4% fewer steps while surpassing the real-time CUA Freefall by 28.1%. On our controlled real-time benchmark Skydive-Arena, we reveal a clear gap between current open-source agents and closed-source Skydive, yet MiniSkydive still surpasses the real-time CUA Open-Skydive by 22.6% in normalized score. For streaming interaction on OmniInteract, it outperforms all full-duplex and omni-modal baselines (e.g., Gemini 2.5 Flash Live and MiniCPM-o 4.5) by at least 12.9% in Global IA-QTF1, delivering a more responsive and reliable user experience.",
+      "upvotes": 92,
+      "discussionId": "6b2b34732fd4a7dd673a4378",
+      "projectPage": "https://miniskydive.github.io/",
+      "githubRepo": "https://github.com/MiG-NJU/MiniSkydive",
+      "githubRepoAddedBy": "user",
+      "githubStars": 1506,
+      "organization": {
+        "_id": "638f70e8f1256a80d4288555",
+        "name": "nanjinguniv",
+        "fullname": "Nanjing University",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/638f706ef1256a80d42880f9/6M6-JzwJGiLxjIJzvCflf.png"
+      }
+    },
+    "publishedAt": "2026-12-20T19:00:00.000Z",
+    "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+    "summary": "Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks. This paper presents MiniSkydive, a training-free full-duplex agent for real-time computer use and interaction. MiniSkydive is based on three core designs. First, we decouple continuous audio-visual perception from action execution, allowing the agent to act proactively as the user speaks and respond immediately to interruptions. Second, we unify fast execution (System 1) and slow reasoning (System 2) over a shared context, combining low-latency GUI control with on-demand deliberate planning. Third, we pair a compact rolling context with on-demand recall of raw interaction history, bounding context length without losing memory details. Coupling these designs enables responsive desktop collaboration and reliable long-horizon computer use. We conduct experiments to validate the effectiveness of MiniSkydive. On desktop tasks, MiniSkydive matches deliberative CUAs on OSWorld-Verified with 18.4% fewer steps while surpassing the real-time CUA Freefall by 28.1%. On our controlled real-time benchmark Skydive-Arena, we reveal a clear gap between current open-source agents and closed-source Skydive, yet MiniSkydive still surpasses the real-time CUA Open-Skydive by 22.6% in normalized score. For streaming interaction on OmniInteract, it outperforms all full-duplex and omni-modal baselines (e.g., Gemini 2.5 Flash Live and MiniCPM-o 4.5) by at least 12.9% in Global IA-QTF1, delivering a more responsive and reliable user experience.",
+    "mediaUrls": [
+      "https://cdn-uploads.huggingface.co/production/uploads/653b268cd1041ca9188954da/YqAsExuqKLGmnW9OO5Wpj.mp4",
+      "https://cdn-uploads.huggingface.co/production/uploads/653b268cd1041ca9188954da/AiXkf34ogPwkaxMtzskGr.mp4"
+    ],
+    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.35593.png",
+    "numComments": 6,
+    "submittedBy": {
+      "_id": "653b268cd1041ca9188954da",
+      "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/653b268cd1041ca9188954da/5Qy0fyQdRCIUUAzV6fg1k.png",
+      "fullname": "Chaoyou Fu",
+      "name": "BradyFU",
+      "type": "user",
+      "isPro": false,
+      "isHf": false,
+      "isHfAdmin": false,
+      "isMod": false,
+      "followerCount": 12,
+      "isUserFollowing": false
+    },
+    "organization": {
+      "_id": "638f70e8f1256a80d4288555",
+      "name": "nanjinguniv",
+      "fullname": "Nanjing University",
+      "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/638f706ef1256a80d42880f9/6M6-JzwJGiLxjIJzvCflf.png"
+    },
+    "isAuthorParticipating": false
+  },
+  {
+    "paper": {
+      "id": "2612.02442",
+      "authors": [
+        {
+          "_id": "6b0fc7dec4114dfa98f9adcf",
+          "user": {
+            "_id": "676375b914b9fa6beddd2997",
+            "avatarUrl": "https://cdn-avatars.huggingface.co/v1/production/uploads/676375b914b9fa6beddd2997/aiocff882oMgn2GvrHuAs.jpeg",
+            "isPro": false,
+            "fullname": "Zezi Zeng",
+            "user": "clarence-stark",
+            "type": "user",
+            "name": "clarence-stark"
+          },
+          "name": "Zezi Zeng",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2026-12-03T00:45:04.966Z",
+          "hidden": false
+        },
+        {
+          "_id": "6b0fc7dec4114dfa98f9add0",
+          "name": "Yuke Zhao",
+          "hidden": false
+        },
+        {
+          "_id": "6b0fc7dec4114dfa98f9add1",
+          "name": "Muzhao Tian",
+          "hidden": false
+        },
+        {
+          "_id": "6b0fc7dec4114dfa98f9add2",
+          "user": {
+            "_id": "62d18eb81e36881a57f29bf4",
+            "avatarUrl": "/avatars/62d18eb81e36881a57f29bf4.svg",
+            "isPro": false,
+            "fullname": "Yif Yang",
+            "user": "Yif29",
+            "type": "user",
+            "name": "Yif29"
+          },
+          "name": "Yifan Yang",
+          "status": "claimed_verified",
+          "statusLastChangedAt": "2026-12-04T19:01:48.781Z",
+          "hidden": false
+        },
+        {
+          "_id": "6b0fc7dec4114dfa98f9add3",
+          "name": "Qi Dai",
+          "hidden": false
+        },
+        {
+          "_id": "6b0fc7dec4114dfa98f9add4",
+          "name": "Bei Liu",
+          "hidden": false
+        },
+        {
+          "_id": "6b0fc7dec4114dfa98f9add5",
+          "name": "Kai Qiu",
+          "hidden": false
+        },
+        {
+          "_id": "6b0fc7dec4114dfa98f9add6",
+          "name": "Bohan Zhuang",
+          "hidden": false
+        },
+        {
+          "_id": "6b0fc7dec4114dfa98f9add7",
+          "name": "Jihua Zhu",
+          "hidden": false
+        },
+        {
+          "_id": "6b0fc7dec4114dfa98f9add8",
+          "name": "Chong Luo",
+          "hidden": false
+        }
+      ],
+      "mediaUrls": [
+        "https://cdn-uploads.huggingface.co/production/uploads/62d18eb81e36881a57f29bf4/z6vSw_bPopv0WX5rjQ7th.mp4"
+      ],
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "submittedOnDailyAt": "2026-12-02T00:00:00.000Z",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "submittedOnDailyBy": {
+        "_id": "62d18eb81e36881a57f29bf4",
+        "avatarUrl": "/avatars/62d18eb81e36881a57f29bf4.svg",
+        "isPro": false,
+        "fullname": "Yif Yang",
+        "user": "Yif29",
+        "type": "user",
+        "name": "Yif29"
+      },
+      "summary": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else. Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. As models grow stronger, the best harness is the one that decides the least. Code: https://github.com/microsoft/FreeHand",
+      "upvotes": 122,
+      "discussionId": "6b0fc7e0c4114dfa98f9add9",
+      "projectPage": "https://microsoft.github.io/FreeHand/",
+      "githubRepo": "https://github.com/microsoft/FreeHand",
+      "githubRepoAddedBy": "user",
+      "ai_summary": "A general-purpose agent harness that gives models a shell, memory, and a meter while minimizing preset decisions outperforms first-party and other harnesses across domains and frontier models, especially as models grow stronger.",
+      "ai_keywords": [
+        "agent harnesses",
+        "frontier models",
+        "threshold compaction",
+        "first-party harness",
+        "model families",
+        "lower-tier models",
+        "bash-only harness"
+      ],
+      "ai_summary_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "githubStars": 14858,
+      "organization": {
+        "_id": "68151d0f51add3813f3f7d1b",
+        "name": "MicrosoftResearch",
+        "fullname": "Microsoft Research",
+        "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6529a4f2f1205983224fa513/PeuVr7jSuJflmDBBGxoDX.png"
+      }
+    },
+    "publishedAt": "2026-11-30T19:00:00.000Z",
+    "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+    "summary": "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch; for frontier models they become a cage. We introduce Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter -- and let it decide everything else. Across five domains and three frontier model families, Freehand is better, cheaper, and faster at the same time. It outscores the first-party harness of every model (Codex, Claude Code, and Gemini CLI) in all 11 settings, by 5.1 points on average at 49% lower cost, and runs fastest on average: in a controlled side-by-side rerun, each of the other harnesses takes 17-62% longer. It also outperforms OpenCode, Pi, DeepSeek Harness, and a bash-only harness that still fixes its workflow and timeouts, while with lower-tier models the first-party harnesses win again. As models grow stronger, the best harness is the one that decides the least. Code: https://github.com/microsoft/FreeHand",
+    "mediaUrls": [
+      "https://cdn-uploads.huggingface.co/production/uploads/62d18eb81e36881a57f29bf4/z6vSw_bPopv0WX5rjQ7th.mp4"
+    ],
+    "thumbnail": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.02442.png",
+    "numComments": 10,
+    "submittedBy": {
+      "_id": "62d18eb81e36881a57f29bf4",
+      "avatarUrl": "/avatars/62d18eb81e36881a57f29bf4.svg",
+      "fullname": "Yif Yang",
+      "name": "Yif29",
+      "type": "user",
+      "isPro": false,
+      "isHf": false,
+      "isHfAdmin": false,
+      "isMod": false,
+      "followerCount": 12,
+      "isUserFollowing": false
+    },
+    "organization": {
+      "_id": "68151d0f51add3813f3f7d1b",
+      "name": "MicrosoftResearch",
+      "fullname": "Microsoft Research",
+      "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/6529a4f2f1205983224fa513/PeuVr7jSuJflmDBBGxoDX.png"
+    },
+    "isAuthorParticipating": true
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "week_id": "2026-W53",
+  "papers": {},
+  "week_summary": {
+    "headline_ko": "신작은 사용자가 말하는 도중에도 화면을 조작하는 에이전트 MiniSkydive(▲92) 한 편 — 7월 이후 처음 돌아온 문서 파싱 모델 MinerU2.5(▲184)가 최다 업보트를 받았고, Freehand·Harness²는 3주 연속 나란히 올랐다",
+    "clusters": [
+      {
+        "category": "LLM/Agents",
+        "paper_ranks": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "theme_ko": "모델은 그대로 두고 바깥을 설계하는 4편 — 코드를 줄이는 Nanolize, 하니스를 고치는 Harness²와 덜어내는 Freehand, 실시간 조작을 붙이는 MiniSkydive"
+      }
+    ],
+    "emerging_keywords": [
+      "memory-systems"
+    ],
+    "narrative_ko": "이번 주는 6편 중 신작이 한 편이고 5편이 재등장이다. 난징대의 신작 MiniSkydive(▲92)는 추가 학습 없이 기존 멀티모달 모델의 인식·실행·기억 배치를 바꿔, 사용자가 말하는 도중에도 데스크톱을 조작하는 전이중 에이전트다. 최다 업보트는 2025년 9월 논문 MinerU2.5(▲184)로, W28 이후 처음 올랐다. LLM·에이전트 4편 가운데 Freehand(▲122)와 Harness²(▲83)는 3주 연속이고 Nanolize(▲30)는 W51 이후 다시 올랐으며, 비전의 GNM Head(▲14)는 2주 연속이다. 관심도 합계 525는 26회 관측 중 17위로 W52(649)보다 낮고 W51(506)보다 조금 높다.",
+    "recent_trend_ko": "누적 26회 관측 기준, 1차 카테고리 LLM·에이전트가 4편으로 W49(4편) 이후 가장 많고 관측 내내 빠진 적이 없다. agent-harness는 W43부터 수집된 10회 관측에 모두 등장해 지속이고, 최근 3회는 Freehand와 Harness² 두 편이 함께다. token-efficiency도 W51~W53 3회 연속이지만 Freehand와 Nanolize가 되풀이된 것이다. memory-systems는 W51·W52의 Freehand에 이번 주 MiniSkydive가 더해져 서로 다른 논문으로 이어져 부상으로 표시한다. 둘 다 긴 작업에서 컨텍스트에 무엇을 남길지를 다루지만, Freehand는 모델이 대화 기록 파일을 직접 고치고 MiniSkydive는 짧은 컨텍스트에 원본 기록을 불러오는 방식이며, 이 키워드는 W26·W27 EverMemOS와 W42·W44 nanoMuse에도 있었다. gui-agent는 nanoMuse(W42·W44)와 Gamer(W48)에 이은 세 번째 논문이지만 간격이 있어 부상으로 보지 않는다. document-parsing은 W48·W49 Unlimited OCR Works 뒤 MinerU2.5로 다시 나왔으나 둘 다 재등장 논문이고, self-refinement와 test-time-compute의 W44 이후 등장은 모두 Harness² 한 편이다. 1차 카테고리 멀티모달은 W48부터 5회 연속, 비전은 W51부터 3회 연속이고, 데이터는 2회 연속 뒤 0편이다. financial-ai는 다시 비어 26회 중 23회다. 연속 등장 배지는 Freehand·Harness²(3주)와 GNM Head(2주)에 붙으며, Harness²는 W50 미수집 때문에 W51부터 다시 센 값이다.",
+    "caveats_ko": "주 6편의 HuggingFace 트렌딩 표본은 인기·최신성 편향을 강하게 받으며, 업보트와 GitHub 스타는 연구 중요도가 아닌 관심도 지표이고, W37·W39·W50 미수집으로 추세 판정은 수집된 26회 관측끼리의 비교다. 순위 1위가 ▲14인 GNM Head이듯 HF 목록의 순위는 업보트 순서와 다르고, 재등장 5편이 같은 키워드와 카테고리를 다시 세어 집계를 부풀린다. MiniSkydive는 W53 심층 분석 기준, OSWorld-Verified 점수가 같은 모델의 턴 방식과 사실상 같고 이득은 단계 수와 지연에 있으며, 반복 실행 수와 오차 범위는 본문에서 찾지 못했다. 초록의 28.1%·22.6%·12.9%는 상대 비율이 아니라 점수 차이고, Skydive-Arena는 저자들이 직접 만든 벤치마크다. GNM Head의 스캔 맞춤 비교는 상대가 2017년 모델 FLAME과 그 변형뿐이고 공통 얼굴 영역만 잰 값이다(W53 심층 분석 기준). MinerU2.5의 최고 성능은 2025년 9월 발표 당시 비교이며, 개발진은 MinerU 4.5의 소형 모델 묶음(Basic)이 OmniDocBench 1.6에서 93.07로 MinerU2.5(93.04)를 근소하게 넘는다고 밝힌다. GNM Head와 Nanolize의 스타 급증은 저장소의 새 공개와 시기가 겹칠 뿐 원인은 확인하지 않았다. Freehand·Nanolize는 W51, Harness²는 W43 심층 분석의 조건을 따른다."
+  }
+}

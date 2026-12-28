@@ -53,7 +53,8 @@ Claude Code에서 이 폴더를 열고:
 ```
 논문정리/                                  ← 프로젝트 루트 (이 폴더 전체가 자기완결형)
 ├─ README.md                             ← 이 문서
-├─ index.html                            ← 마스터 대시보드 (전체 주차/월)
+├─ index.html                            ← 마스터 대시보드 (연도 탭 → 월 → 주차)
+├─ 2026/index.html                       ← 연간 페이지 (연간 종합 + 자동 집계 차트)
 ├─ 2026.06/                              ← 월별 폴더 (점 구분)
 │  ├─ index.html                         ← 월간 인덱스 (+ 월말 종합 임베드)
 │  └─ 2026-W25_주간리포트.html            ← 주간 리포트
@@ -66,14 +67,16 @@ Claude Code에서 이 폴더를 열고:
 │  ├─ weeks/<주차>.json                  ← 주차별 원본+분석 기록 (불변)
 │  ├─ weeks/<주차>.raw.json              ← API 원본 응답 박제 (감사용)
 │  ├─ analysis/<주차>.patch.json         ← Claude가 작성하는 분석 패치
-│  └─ months/<YYYY.MM>.json              ← 월간 종합 트렌드 (월말 생성)
+│  ├─ months/<YYYY.MM>.json              ← 월간 종합 트렌드 (월말 생성)
+│  ├─ years/<YYYY>.json                  ← 연간 종합 (연말 생성)
+│  └─ years/<YYYY>.orgs.json             ← 논문별 주도 기관·라이선스·가중치 공개 (연간 산업 분석용)
 └─ .claude/
    ├─ launch.json                        ← 미리보기용 정적 서버 설정 (선택)
    └─ skills/ai-paper-trends/
       ├─ SKILL.md                        ← 주간 워크플로우 절차 (Claude의 지침)
       ├─ schema.json                     ← 논문 객체 데이터 명세
       ├─ scripts/                        ← fetch / merge / rollup / render
-      └─ templates/                      ← report / monthly / master_index / paper_card
+      └─ templates/                      ← report / monthly / yearly / master_index / paper_card
 ```
 
 ---
@@ -100,7 +103,7 @@ Claude Code에서 이 폴더를 열고:
    - `tier1` = 1차(초록 기반, 6편 전부) · `tier2` = 심층(arXiv 원문, 관심 논문만, 없으면 `null`).
    - 정확한 필드는 [`schema.json`](.claude/skills/ai-paper-trends/schema.json) 참조.
 2. **`index.json`** — `rollup.py`가 weeks 전체를 읽어 결정론적으로 만드는 **정량 신호 단일 출처**
-   (카테고리/키워드 추이, `paper_weeks`=논문별 등장 주차 이력, 논문-주차 매핑, 누적 합계).
+   (카테고리/키워드 추이, `paper_weeks`=논문별 등장 주차 이력, `per_year`=연도별 집계, 논문-주차 매핑, 누적 합계).
    차트·동향 추론·연속 등장(streak) 계산의 근거.
 3. **`taxonomy.json`** — 폐쇄형 1차 카테고리 10개(주차 간 비교용) + `keyword_aliases`(동의어 통합 사전).
 
@@ -214,6 +217,36 @@ py "$S/render.py" --root "$ROOT" --week <주차>
 ```
 
 `tag`는 리포트에서 **지속 / 부상 / 식어감** 색상 배지로 렌더된다.
+
+---
+
+## 📆 연도 분리와 연간 종합
+
+첫 화면은 **연도 탭**으로 나뉜다. 탭마다 그 해의 통계·키워드·월별 리포트만 보여 주고, 각 해는 전용 페이지(`<YYYY>/index.html`)를 갖는다.
+
+- **연도 기준은 월 폴더와 같다(그 주 월요일).** 주차 번호의 연도와 다를 수 있다. 예: 월요일이 12월 29일인 주는 앞 해에 속한다.
+- 새해 첫 리포트를 수집하면 새 탭과 연간 페이지가 **자동으로** 생기고 그 탭이 기본으로 열린다. 그 해의 마지막 주를 수집한 뒤에는 새해 탭이 '준비 중'으로 미리 보인다.
+- `index.html#y2026`처럼 주소로 특정 해를 바로 열 수 있다. 월간·주간 페이지의 '전체' 링크도 그 해의 탭으로 돌아간다.
+- 연속 등장 배지와 추세 판정은 연도와 무관하게 이어서 센다(W53 → W01도 연속).
+- 연간 페이지의 차트(주차별 관심도, 월별 카테고리, 키워드 지도, 오래 머문 논문)는 `rollup.py`의 `per_year`로 자동 집계된다. 글은 `_data/years/<YYYY>.json`이 있으면 임베드되고, 없으면 "연말에 생성됩니다" 안내가 나온다.
+
+```json
+{
+  "year": "2026",
+  "headline_ko": "그 해를 한 줄로 요약",
+  "synthesis": [ { "title": "흐름 제목", "tag": "persist | emerging | cooling (선택)",
+                   "lead": "핵심 한 문장", "body": "빈 줄로 문단 구분", "takeaway": "학습 포인트" } ],
+  "industry":  [ { "title": "산업 흐름 제목", "lead": "...", "body": "...", "takeaway": "..." } ],
+  "picks":     [ { "id": "arXiv ID", "why": "다시 읽을 이유" } ],
+  "watch":     [ "다음 해에 지켜볼 것" ],
+  "caveats_ko": "표본의 한계"
+}
+```
+
+`years/<YYYY>.orgs.json`은 `{ "<arXiv ID>": { "name", "lead_org", "org_type", "region", "industry_involved", "code", "code_license", "weights", "weights_license" } }` 형식이며,
+논문 첫 페이지·저장소·가중치 페이지를 직접 확인해 만든다. 있으면 산업 절에 발표 주체와 공개 정도 차트가 붙는다.
+
+차트에 긴 논문 제목 대신 본문에서 부르는 이름을 쓰려면 `_data/taxonomy.json`의 `paper_short_titles`에 `"콜론 앞 제목": "이름"`을 더한다.
 
 ---
 

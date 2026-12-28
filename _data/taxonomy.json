@@ -36,5 +36,24 @@
     "kv-cache":          ["kv cache", "key-value cache"],
     "tool-use":          ["tool use", "tool-calling", "function calling", "tool calling"],
     "document-parsing":  ["document parsing", "ocr", "document understanding"]
+  },
+  "paper_short_titles": {
+    "A decoder-only foundation model for time-series forecasting": "TimesFM",
+    "Geometric Context Transformer for Streaming 3D Reconstruction": "LingBot-Map",
+    "Infinite Worlds with Versatile Interactions": "LingBot-World 2",
+    "Scaling Mixture-of-Experts Video Pretraining for Embodied Intelligence": "LingBot-Video",
+    "Learning Heterogeneous Tactile Representation for General Dexterous Manipulation": "LingBot-Touch",
+    "Continuous Audio Language Models": "CALM",
+    "LongCat-Video Technical Report": "LongCat-Video",
+    "Native and Compact Structured Latents for 3D Generation": "TRELLIS.2",
+    "VibeVoice Technical Report": "VibeVoice",
+    "Securing the AI Agent": "AI-Infra-Guard",
+    "AuK Technical Report": "AuK",
+    "Efficient Memory Management for Large Language Model Serving with PagedAttention": "PagedAttention",
+    "The Other Half of the Memory Wall": "Edge0",
+    "PyTorch Distributed": "PyTorch DDP",
+    "Any Time, Any Space": "ATAS",
+    "MOSS-Image Technical Report": "MOSS-Image",
+    "Nanolize Code with Agents": "Nanolize"
   }
 }
